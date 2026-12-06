@@ -107,10 +107,10 @@ Stripe → **Developers → Webhooks → Add endpoint** →
    Production): `ADMIN_PASSWORD`, `GITHUB_TOKEN`, `STRIPE_SECRET_KEY` — див. розділ 1.
    З термінала: `vercel env add ADMIN_PASSWORD production`.
    Після змін — новий деплой: `vercel deploy --prod`.
-2. **Під'єднати GitHub** (Settings → Git → Connect Git Repository → `kgomasa2/loriashvili`).
-   Vercel попросить дати його GitHub-застосунку доступ до цього репозиторію.
-   Без цього «Опублікувати» в адмінці робить коміт, але сайт сам не оновлюється —
-   доводиться запускати `vercel deploy --prod` вручну.
+2. ~~Під'єднати GitHub~~ — зроблено 2026-12-07: репозиторій `kgomasa2/loriashvili`
+   під'єднано до проєкту (GitHub-застосунку Vercel додано доступ до цього репозиторію).
+   Кожен коміт у `master` — зокрема «Опублікувати» з адмінки — сам запускає
+   production-деплой; `vercel deploy --prod` вручну потрібен лише після зміни змінних.
 3. Пройти тестову покупку на адресі Vercel (розділ 2).
 4. Якщо є вебхук Stripe — його адреса `https://sofiyaloriashvili.vercel.app/api/stripe-webhook`.
 5. Коли все працює — видалити сайт на Netlify (Site configuration → Danger zone)
