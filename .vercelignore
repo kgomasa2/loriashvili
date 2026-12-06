@@ -1,0 +1,22 @@
+# Not part of the Vercel deployment.
+# (server/ and api/ must stay: the function needs them.)
+# NOTE: when this file exists Vercel no longer reads .gitignore, so secrets are listed here too.
+.env
+.env.*
+node_modules
+.claude
+
+# other hosts / local tooling
+netlify
+netlify.toml
+_headers
+dev-server.mjs
+cargo-export
+DEPLOY.md
+
+# full-size source photos: pages use the optimised copies in assets/
+shop_item
+projects/*/*.jpg
+projects/*/*.jpeg
+projects/*/*.JPG
+projects/*/*.png

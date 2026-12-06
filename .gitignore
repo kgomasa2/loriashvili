@@ -3,3 +3,13 @@
 node_modules/
 .netlify/
 *.log
+
+# Cargo export
+cargo-export/node_modules/
+cargo-export/out-preview/
+
+# Local secrets
+.env
+
+# Vercel CLI link
+.vercel

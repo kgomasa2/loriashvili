@@ -1,10 +1,58 @@
 # LORIASHVILI — static site on Netlify (no build step)
 [build]
   publish = "."
+  # The site is moving to Vercel (see vercel.json). Until the Netlify site is
+  # switched off, skip its builds so it stays frozen on the last version it has
+  # instead of deploying the shop without its Stripe / admin settings.
+  # Exit code 0 = "nothing to build". Remove this line to deploy on Netlify again.
+  ignore = "exit 0"
+
+# Backend (shop checkout + admin): netlify/functions/api.mjs -> server/api.mjs
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Products / projects created in the admin have no HTML file of their own:
+# any /shop/<slug>/ or /projects/<slug>/ without a real page gets the template,
+# which js/content.js fills from content/*.json. Real files always win.
+[[redirects]]
+  from = "/shop/*"
+  to = "/shop/item/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/projects/*"
+  to = "/projects/item/index.html"
+  status = 200
+
+# Server-side source is not part of the public site
+[[redirects]]
+  from = "/server/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/dev-server.mjs"
+  to = "/404.html"
+  status = 404
+  force = true
 
 # Keep the admin out of search engines
 [[headers]]
   for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+# Thank-you page is per-order: keep it out of search engines
+[[headers]]
+  for = "/shop/thanks/*"
   [headers.values]
     X-Robots-Tag = "noindex"
 
@@ -13,3 +61,9 @@
   for = "/content/*"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
+
+# Fonts may be loaded cross-origin (e.g. by the Cargo version of the site)
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"

@@ -84,25 +84,54 @@
     if (m[1]) fillListEl(m[1], site.exhibitions);
   }
 
-  /* ---- homepage project headings (title + hover preview image) ---- */
+  /* ---- homepage project headings (title + hover preview image) ----
+     The home collage has six hand-placed headings ("slots"); a project
+     claims one through its homeSlot. Unclaimed slots are hidden. */
+  var HOME_SLOTS = ["boyz", "only", "japan", "ukraine", "strip", "feet"];
   function fillProjects(projects) {
     if (!projects || !projects.items) return;
-    projects.items.forEach(function (p) {
-      var d = $(".d-p--" + p.key);
-      if (d) {
-        var span = d.querySelector("span") || d;
-        span.textContent = p.title;
-        if (p.image) d.setAttribute("data-img", p.image);
+    if (!$(".d-p") && !$(".m-p")) return;
+    HOME_SLOTS.forEach(function (slot) {
+      var p = projects.items.filter(function (x) {
+        return (x.homeSlot == null ? x.key : x.homeSlot) === slot;
+      })[0];
+      var d = $(".d-p--" + slot), mob = $(".m-p--" + slot);
+      if (!p) {
+        if (d) d.style.display = "none";
+        if (mob) mob.style.display = "none";
+        return;
       }
-      var mob = $(".m-p--" + p.key);
-      if (mob) mob.textContent = p.title;
+      var href = p.url || "/projects/";
+      if (d) {
+        (d.querySelector("span") || d).textContent = p.title;
+        if (p.image) d.setAttribute("data-img", abs(p.image));
+        d.setAttribute("data-href", href);
+      }
+      if (mob) { mob.textContent = p.title; mob.setAttribute("data-href", href); }
     });
   }
 
+  /* ---- projects listing (/projects/), desktop + mobile ---- */
+  function fontOf(p) { return esc(p.font || p.key || "boyz"); }
+  function projectBlockHTML(p) {
+    var media = '<div class="p-block__media"><img src="' + esc(abs(p.image)) + '" alt="' + esc(p.title) + '" loading="lazy"><span class="p-block__ovals"></span></div>' +
+      '<h2 class="p-block__name p-block__name--' + fontOf(p) + '">' + esc(p.title) + '</h2>';
+    return '<article class="p-block">' +
+      (p.url ? '<a class="p-block__link" href="' + esc(p.url) + '">' + media + '</a>' : media) +
+      '<div class="p-block__foot"><p class="p-block__bio">' + esc(p.bio) + '</p>' +
+      '<p class="p-block__specs">' + specsHTML(p.specs) + '</p></div></article>';
+  }
+  function fillProjectList(projects) {
+    if (!projects || !projects.items) return;
+    var html = projects.items.map(projectBlockHTML).join("");
+    $all(".p-list").forEach(function (l) { l.innerHTML = html; });
+  }
+
   /* ---- shop grid (/shop/), desktop + mobile ---- */
+  function soldOut(it) { return it.available === false || (typeof it.stock === "number" && it.stock <= 0); }
   function shopCardHTML(it) {
     var url = esc(it.url || "#");
-    return '<article class="s-card">' +
+    return '<article class="s-card' + (soldOut(it) ? ' is-sold' : '') + '">' +
       '<a class="s-card__link" href="' + url + '">' +
         '<div class="s-card__media"><img src="' + esc(abs(it.cover)) + '" alt="' + esc(it.name) + '" loading="lazy"><span class="s-card__ovals"></span></div>' +
         '<div class="s-card__row"><h3 class="s-card__name">' + esc(it.name) + '</h3><span class="s-card__price">' + esc(it.price) + '</span></div>' +
@@ -110,13 +139,24 @@
       '<div class="s-card__foot"><div class="s-card__meta">' +
         '<span class="s-card__pub">' + esc(it.publisher) + '</span>' +
         '<span class="s-card__specs">' + specsHTML(it.specs) + '</span></div>' +
-        '<a class="s-card__buy" href="' + url + '">BUY</a></div>' +
+        '<a class="s-card__buy" href="' + url + '">' + (soldOut(it) ? 'SOLD' : 'BUY') + '</a></div>' +
     '</article>';
   }
   function fillShopGrid(shop) {
     if (!shop || !shop.items) return;
     var html = shop.items.map(shopCardHTML).join("");
     $all(".s-grid").forEach(function (g) { g.innerHTML = html; });
+  }
+  /* decorative shop cards on the homepage: keep name + price in sync */
+  function fillHomeCards(shop) {
+    if (!shop || !shop.items) return;
+    $all(".d-card[data-href], .m-card[data-href]").forEach(function (card) {
+      var slug = (card.getAttribute("data-href") || "").split("/").filter(Boolean).pop();
+      var it = shop.items.filter(function (x) { return x.slug === slug; })[0];
+      if (!it) return;
+      setText($(".d-card__price, .m-card__price", card), it.price);
+      setText($(".d-card__name, .m-card__name", card), it.name);
+    });
   }
 
   /* ---- galleries (preset layouts, filled from JSON) ---- */
@@ -162,23 +202,37 @@
     var parts = location.pathname.split("/").filter(Boolean);
     return parts.length ? parts[parts.length - 1] : "";
   }
+  function isTemplate(kind) { return document.body.getAttribute("data-template") === kind; }
   function fillShopItem(shop) {
     if (!shop || !shop.items) return;
     var slug = slugFromPath();
     var it = shop.items.filter(function (x) { return x.slug === slug; })[0];
-    if (!it) return;
+    if (!it) { if (isTemplate("shop-item")) location.replace("/shop/"); return; }
+    document.title = it.name + " — SOFIYA LORIASHVILI";
     $all(".si-name").forEach(function (e) { e.textContent = it.name; });
     $all(".si-price").forEach(function (e) { e.textContent = it.price; });
     $all(".si-specs").forEach(function (e) { e.innerHTML = specsHTML(it.specs); });
     $all(".si-pub").forEach(function (e) { e.textContent = it.publisher; });
     $all(".si-hero").forEach(function (e) { if (it.hero) { e.src = abs(it.hero); e.alt = it.name; } });
-    if (SITE_EMAIL) {
-      $all(".si-buy").forEach(function (e) {
+    $all(".si-buy").forEach(function (e) {
+      if (soldOut(it)) {
+        // sold out: a plain, non-clickable plate
+        e.textContent = "SOLD OUT";
+        e.classList.add("is-sold");
+        e.removeAttribute("href");
+        e.removeAttribute("data-cart-add");
+      } else if (Number(it.amount) > 0) {
+        // BUY adds to the cart (js/cart.js listens for [data-cart-add])
+        e.setAttribute("href", "#cart");
+        e.setAttribute("data-cart-add", it.slug);
+      } else if (SITE_EMAIL) {
+        // no price set yet: order by e-mail, as before
         e.setAttribute("href", "mailto:" + SITE_EMAIL + "?subject=" + encodeURIComponent("Order: " + it.name));
-      });
-    }
+      }
+    });
     renderDesktopGallery($(".desktop .si-gallery"), it.gallery, it.galleryLayout);
     renderMobileGallery($(".mobile .si-m-gallery"), it.gallery);
+    document.body.classList.add("is-ready");
   }
 
   /* ---- project detail (/projects/<slug>/) ---- */
@@ -188,14 +242,26 @@
   }
   function fillProjectItem(projects) {
     if (!projects || !projects.items) return;
-    var it = projects.items.filter(function (x) { return x.url && samePath(x.url, location.pathname); })[0];
-    if (!it) return;
+    var slug = slugFromPath();
+    var it = projects.items.filter(function (x) { return x.url && samePath(x.url, location.pathname); })[0] ||
+             projects.items.filter(function (x) { return x.slug && x.slug === slug; })[0];
+    if (!it) { if (isTemplate("project")) location.replace("/projects/"); return; }
+    document.title = it.title + " — SOFIYA LORIASHVILI";
+    $all(".pd-hero").forEach(function (hero) {
+      var img = $(".p-block__media img", hero), name = $(".p-block__name", hero);
+      if (img && it.image) { img.src = abs(it.image); img.alt = it.title; }
+      if (name) { name.className = "p-block__name p-block__name--" + fontOf(it); name.textContent = it.title; }
+      if (it.bio != null) setText($(".p-block__bio", hero), it.bio);
+      var specs = $(".p-block__specs", hero);
+      if (specs && it.specs != null) specs.innerHTML = specsHTML(it.specs);
+    });
     renderDesktopGallery($(".desktop .pd-gallery"), it.gallery, it.galleryLayout);
     renderMobileGallery($(".mobile .pd-gallery"), it.gallery);
+    document.body.classList.add("is-ready");
   }
 
   /* ---- boot ---- */
-  Promise.all([
+  var ready = Promise.all([
     getJSON("/content/site.json").catch(function () { return null; }),
     getJSON("/content/projects.json").catch(function () { return null; }),
     getJSON("/content/shop.json").catch(function () { return null; })
@@ -207,8 +273,13 @@
       fillTextBlocks(site);
     }
     fillProjects(projects);
+    fillHomeCards(shop);
     if ($(".s-grid")) fillShopGrid(shop);
     if ($(".si-name")) fillShopItem(shop);
     if ($(".pd-gallery")) fillProjectItem(projects);
+    else if ($(".p-list")) fillProjectList(projects);
+    return { site: site, projects: projects, shop: shop };
   });
+  /* the cart (js/cart.js) reuses the already-fetched catalogue */
+  window.LorContent = ready;
 })();

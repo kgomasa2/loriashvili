@@ -2,8 +2,13 @@
   "items": [
     {
       "key": "boyz",
+      "slug": "4the_boyz",
       "title": "4 the boyz",
+      "font": "boyz",
+      "homeSlot": "boyz",
       "image": "/assets/art/couple.jpg",
+      "bio": "Sofiya Loriashvili is a contemporary artist who focuses on the intersection of painting, digital art, and experimental visual narratives. Her work often explores the transformation of classical forms through modern technical lenses, incorporating elements of mysticism, architectural rhythm, and anatomical deconstruction.",
+      "specs": "100 pages\nPerfect Bound 5.82 X 8.26\nEdition of 100 copies",
       "url": "/projects/4the_boyz/",
       "galleryLayout": "standard",
       "gallery": [
@@ -17,15 +22,26 @@
     },
     {
       "key": "only",
+      "slug": "only_you_and_me",
       "title": "only you and me",
+      "font": "only",
+      "homeSlot": "only",
       "image": "/assets/art/kingkong.jpg",
+      "bio": "Sofiya Loriashvili is a contemporary artist who focuses on the intersection of painting, digital art, and experimental visual narratives. Her work often explores the transformation of classical forms through modern technical lenses, incorporating elements of mysticism, architectural rhythm, and anatomical deconstruction.",
+      "specs": "100 pages\nPerfect Bound 5.82 X 8.26\nEdition of 100 copies",
       "url": "",
+      "galleryLayout": "standard",
       "gallery": []
     },
     {
       "key": "japan",
+      "slug": "japan",
       "title": "japan",
+      "font": "japan",
+      "homeSlot": "japan",
       "image": "/assets/art/mune.jpg",
+      "bio": "Sofiya Loriashvili is a contemporary artist who focuses on the intersection of painting, digital art, and experimental visual narratives. Her work often explores the transformation of classical forms through modern technical lenses, incorporating elements of mysticism, architectural rhythm, and anatomical deconstruction.",
+      "specs": "100 pages\nPerfect Bound 5.82 X 8.26\nEdition of 100 copies",
       "url": "/projects/japan/",
       "galleryLayout": "standard",
       "gallery": [
@@ -47,8 +63,13 @@
     },
     {
       "key": "ukraine",
+      "slug": "ukraine",
       "title": "FROM ukraine",
+      "font": "ukraine",
+      "homeSlot": "ukraine",
       "image": "/assets/art/dogs.jpg",
+      "bio": "Sofiya Loriashvili is a contemporary artist who focuses on the intersection of painting, digital art, and experimental visual narratives. Her work often explores the transformation of classical forms through modern technical lenses, incorporating elements of mysticism, architectural rhythm, and anatomical deconstruction.",
+      "specs": "100 pages\nPerfect Bound 5.82 X 8.26\nEdition of 100 copies",
       "url": "/projects/ukraine/",
       "galleryLayout": "standard",
       "gallery": [
@@ -75,8 +96,13 @@
     },
     {
       "key": "strip",
+      "slug": "strip",
       "title": "strip strip",
+      "font": "strip",
+      "homeSlot": "strip",
       "image": "/assets/art/staffie.jpg",
+      "bio": "Sofiya Loriashvili is a contemporary artist who focuses on the intersection of painting, digital art, and experimental visual narratives. Her work often explores the transformation of classical forms through modern technical lenses, incorporating elements of mysticism, architectural rhythm, and anatomical deconstruction.",
+      "specs": "100 pages\nPerfect Bound 5.82 X 8.26\nEdition of 100 copies",
       "url": "/projects/strip/",
       "galleryLayout": "standard",
       "gallery": [
@@ -96,9 +122,15 @@
     },
     {
       "key": "feet",
+      "slug": "feet",
       "title": "Feet",
+      "font": "feet",
+      "homeSlot": "feet",
       "image": "/assets/art/whisper.jpg",
+      "bio": "Sofiya Loriashvili is a contemporary artist who focuses on the intersection of painting, digital art, and experimental visual narratives. Her work often explores the transformation of classical forms through modern technical lenses, incorporating elements of mysticism, architectural rhythm, and anatomical deconstruction.",
+      "specs": "100 pages\nPerfect Bound 5.82 X 8.26\nEdition of 100 copies",
       "url": "",
+      "galleryLayout": "standard",
       "gallery": []
     }
   ]

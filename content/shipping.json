@@ -1,0 +1,74 @@
+{
+  "currency": "EUR",
+  "shipsFrom": "FR",
+  "defaultWeight": 300,
+  "packagingWeight": 50,
+  "freeFrom": null,
+  "excludedCountries": ["RU", "BY"],
+  "zones": [
+    {
+      "name": "France",
+      "countries": ["FR", "MC"],
+      "methods": [
+        {
+          "name": "La Poste — tracked letter",
+          "days": [2, 4],
+          "rates": [
+            { "upTo": 250, "price": 5 },
+            { "upTo": 500, "price": 7 },
+            { "upTo": 1000, "price": 9 },
+            { "upTo": 2000, "price": 11 }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "European Union",
+      "countries": ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"],
+      "methods": [
+        {
+          "name": "La Poste — tracked international",
+          "days": [4, 8],
+          "rates": [
+            { "upTo": 250, "price": 9 },
+            { "upTo": 500, "price": 13 },
+            { "upTo": 1000, "price": 19 },
+            { "upTo": 2000, "price": 24 }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Europe (non-EU)",
+      "countries": ["GB", "CH", "NO", "IS", "LI", "UA", "MD", "RS", "BA", "ME", "MK", "AL", "XK", "AD", "SM", "VA", "GI", "FO", "GG", "JE", "IM"],
+      "methods": [
+        {
+          "name": "La Poste — tracked international",
+          "days": [5, 12],
+          "rates": [
+            { "upTo": 250, "price": 10 },
+            { "upTo": 500, "price": 15 },
+            { "upTo": 1000, "price": 22 },
+            { "upTo": 2000, "price": 28 }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Rest of the world",
+      "countries": ["*"],
+      "methods": [
+        {
+          "name": "La Poste — tracked international",
+          "days": [7, 20],
+          "rates": [
+            { "upTo": 250, "price": 12 },
+            { "upTo": 500, "price": 18 },
+            { "upTo": 1000, "price": 30 },
+            { "upTo": 2000, "price": 40 }
+          ]
+        }
+      ]
+    }
+  ]
+}

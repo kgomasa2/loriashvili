@@ -117,3 +117,18 @@
   .si-m-gallery { display: flex; flex-direction: column; gap: 2rem; padding: 0 1.5rem; margin-top: 3rem; }
   .si-m-gallery img { display: block; width: 100%; height: auto; }
 }
+
+/* ============================================================
+   THANK-YOU PAGE (/shop/thanks/) — after a paid Stripe checkout
+   ============================================================ */
+.th-box   { width: 134.3rem; margin: 4rem auto 0; padding: 7rem 5rem 8rem; background: var(--grey); text-align: center; }
+.th-title { font-family: "Benzin", sans-serif; font-weight: 800; font-size: 12rem; letter-spacing: -0.36rem; line-height: 0.9; color: var(--red); text-transform: uppercase; }
+.th-text  { margin-top: 3rem; font-family: var(--arial); font-size: 2.2rem; letter-spacing: -0.066rem; line-height: 1.15; color: var(--red); }
+.th-back  { display: inline-flex; align-items: center; justify-content: center; height: 6.8rem; margin-top: 4rem; padding: 0 3rem; background: #fff; color: var(--red); font-family: "Benzin", sans-serif; font-weight: 800; font-size: 3rem; letter-spacing: -0.09rem; text-transform: uppercase; }
+.th-back:hover { background: var(--red); color: #fff; }
+@media (max-width: 767px) {
+  .th-box   { width: auto; margin: 3rem 1.5rem 0; padding: 4rem 2rem 4.5rem; }
+  .th-title { font-size: 5.2rem; letter-spacing: -0.16rem; }
+  .th-text  { margin-top: 2rem; font-size: 1.7rem; }
+  .th-back  { height: 4.8rem; margin-top: 2.5rem; padding: 0 2rem; font-size: 1.9rem; }
+}
