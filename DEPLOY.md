@@ -96,18 +96,25 @@ Stripe → **Developers → Webhooks → Add endpoint** →
 > некомерційного використання. Магазин з оплатою — комерція, тобто потрібен Pro
 > (платний, за кожного учасника команди). На Netlify такого обмеження немає.
 
-1. https://vercel.com/new → Import Git Repository → `kgomasa2/loriashvili`.
-   Framework Preset: **Other**; Build Command і Output Directory лишити порожніми.
-2. Settings → Environment Variables — ті самі змінні, що в розділі 1
-   (`STRIPE_SECRET_KEY`, `ADMIN_PASSWORD`, `GITHUB_TOKEN`), для середовища Production.
-   Після додавання — Redeploy.
-3. Перевірити на адресі `*.vercel.app`: `/shop/`, сторінку товару, корзину,
-   `/admin/`, тестову покупку. Окремо — відкрити неіснуючий `/shop/abc/`
-   (має перекинути на `/shop/`): це перевірка правил із `vercel.json`.
-4. Якщо є вебхук Stripe — змінити його адресу на `https://<новий-домен>/api/stripe-webhook`.
-5. Коли все працює: перенести домен (Settings → Domains) і тільки тоді вимкнути
-   сайт на Netlify (Site configuration → Danger zone, або просто від'єднати репозиторій,
-   щоб не було двох деплоїв на кожен коміт).
+Стан на 2026-12-07: проєкт створено й задеплоєно з комп'ютера через Vercel CLI —
+**https://sofiyaloriashvili.vercel.app** (проєкт `sofiyaloriashvili`). Сторінки, шаблони
+нових товарів/проєктів, `/api` і заголовки там перевірені. Netlify заморожений рядком
+`ignore = "exit 0"` у `netlify.toml`: він більше не збирає нові коміти.
+
+Що ще треба зробити:
+
+1. **Змінні середовища** (Vercel → проєкт → Settings → Environment Variables, середовище
+   Production): `ADMIN_PASSWORD`, `GITHUB_TOKEN`, `STRIPE_SECRET_KEY` — див. розділ 1.
+   З термінала: `vercel env add ADMIN_PASSWORD production`.
+   Після змін — новий деплой: `vercel deploy --prod`.
+2. **Під'єднати GitHub** (Settings → Git → Connect Git Repository → `kgomasa2/loriashvili`).
+   Vercel попросить дати його GitHub-застосунку доступ до цього репозиторію.
+   Без цього «Опублікувати» в адмінці робить коміт, але сайт сам не оновлюється —
+   доводиться запускати `vercel deploy --prod` вручну.
+3. Пройти тестову покупку на адресі Vercel (розділ 2).
+4. Якщо є вебхук Stripe — його адреса `https://sofiyaloriashvili.vercel.app/api/stripe-webhook`.
+5. Коли все працює — видалити сайт на Netlify (Site configuration → Danger zone)
+   і прибрати з репозиторію `netlify.toml` та `netlify/`.
 
 Відмінності від Netlify:
 - запит до функції — до 4,5 МБ; адмінка сама стискає фото, щоб вкладатися;
