@@ -31,12 +31,12 @@
 /* each project gets its own text colour (name, bio, specs) — keyed by the
    project's font modifier, so admin-added projects pick it up too */
 .p-block { --pc: var(--red); }
-.p-block:has(.p-block__name--boyz)    { --pc: #FA2935; }
-.p-block:has(.p-block__name--only)    { --pc: #2B3FF5; }
-.p-block:has(.p-block__name--japan)   { --pc: #E4139F; }
-.p-block:has(.p-block__name--ukraine) { --pc: #07953A; }
-.p-block:has(.p-block__name--strip)   { --pc: #7A2BE2; }
-.p-block:has(.p-block__name--feet)    { --pc: #FF7A00; }
+.p-block:has(.p-block__name--boyz)    { --pc: var(--blue); }
+.p-block:has(.p-block__name--only)    { --pc: var(--green); }
+.p-block:has(.p-block__name--japan)   { --pc: var(--pink); }
+.p-block:has(.p-block__name--ukraine) { --pc: var(--blue); }
+.p-block:has(.p-block__name--strip)   { --pc: var(--yellow); }
+.p-block:has(.p-block__name--feet)    { --pc: var(--red); }
 
 /* bio (left) + specs (right) */
 .p-block__foot { position: relative; margin-top: 1.4rem; min-height: 6rem; }
