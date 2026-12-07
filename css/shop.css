@@ -12,11 +12,11 @@
 
 .s-title { text-align: center; padding: 8.5rem 0 0; font-family: "Bitcount Prop Single", monospace; font-weight: 400; font-size: 29.1rem; letter-spacing: -0.874rem; line-height: 1; color: var(--red); text-transform: uppercase; }
 
-.s-grid { display: grid; grid-template-columns: repeat(2, 67.5rem); gap: 1.2rem; justify-content: center; margin-top: 2rem; }
+.s-grid { display: grid; grid-template-columns: repeat(2, 66.55rem); gap: 1.2rem; justify-content: center; margin-top: 2rem; }
 
 /* proportions from Figma node 170-538: cover ~59% of the card, roomy grey
    info area with title pinned to the top and published/specs/BUY to the bottom */
-.s-card { display: flex; flex-direction: column; width: 67.5rem; height: 84rem; background: var(--grey); }
+.s-card { display: flex; flex-direction: column; width: 66.55rem; height: 84rem; background: var(--grey); }
 
 .s-card__media { position: relative; width: 100%; height: 49.6rem; overflow: hidden; flex: 0 0 auto; }
 .s-card__media img { width: 100%; height: 100%; object-fit: cover; }
@@ -56,7 +56,7 @@
 .si-top   { display: grid; grid-template-columns: 82rem 1fr; gap: 1.2rem; align-items: stretch; width: 134.3rem; margin: 0 auto; padding-top: 10rem; }
 .si-media { background: var(--grey); }
 .si-hero  { display: block; width: 100%; height: 100%; object-fit: cover; }
-.si-info  { min-width: 0; display: flex; flex-direction: column; gap: 3rem; padding: 2.8rem; background: var(--grey); }
+.si-info  { min-width: 0; display: flex; flex-direction: column; gap: 3rem; padding: 2.2rem; background: var(--grey); }
 .si-head  { display: flex; flex-direction: column; gap: 1.6rem; }
 .si-name  { font-family: "Benzin", sans-serif; font-weight: 800; font-size: 6rem; letter-spacing: -0.18rem; line-height: 0.92; color: var(--red); text-transform: uppercase; overflow-wrap: break-word; }
 .si-price { font-family: "Benzin", sans-serif; font-weight: 800; font-size: 4.34rem; letter-spacing: -0.13rem; line-height: 1; color: var(--red); }
@@ -89,7 +89,7 @@
   mask: var(--ovals-m-wide) 0 0 / 100% 100% no-repeat;
   }
   .s-card:active .s-card__ovals { opacity: 1; }
-  .s-card__row  { padding: 1.2rem 1.5rem 0; }
+  .s-card__row  { padding: 1.5rem 1.5rem 0; }
   .s-card__foot { padding: 1rem 1.5rem 1.5rem; }
   .s-card__name, .s-card__price { font-size: 2.4rem; letter-spacing: -0.07rem; }
   .s-card__meta { gap: 1.5rem; }
@@ -104,7 +104,7 @@
   .si-frame { width: 100%; padding-bottom: 2rem; }
   .si-top { grid-template-columns: minmax(0, 1fr); gap: 0; width: auto; margin: 0 1.5rem; padding-top: 1.5rem; }
   .si-hero { height: auto; }
-  .si-info { gap: 2rem; padding: 1.8rem 1.6rem 1.6rem; }
+  .si-info { gap: 2rem; padding: 1.5rem; }
   .si-head { gap: 1rem; }
   .si-name { font-size: 3.6rem; letter-spacing: -0.11rem; }
   .si-price { font-size: 3rem; }
