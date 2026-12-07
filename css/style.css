@@ -394,6 +394,8 @@ ul { list-style: none; }
    falls back to the existing single-column styles.
    ============================================================ */
 .cms-gallery { position: static !important; height: auto !important; margin: 6rem auto 0; }
+/* shop item: the gallery follows the product card at the same 1.2rem gutter */
+.si-gallery.cms-gallery { margin-top: 1.2rem; }
 .cms-gallery .cms-g { display: block; }
 .cms-gallery .cms-g img { display: block; width: 100%; height: auto; }
 
@@ -402,8 +404,8 @@ ul { list-style: none; }
 .cms-gallery[data-layout="stack"] .cms-g { width: 100%; }
 
 /* --- preset: grid (two-column masonry) --- */
-.cms-gallery[data-layout="grid"] { column-count: 2; column-gap: 5rem; width: 122rem; max-width: 92%; }
-.cms-gallery[data-layout="grid"] .cms-g { break-inside: avoid; margin-bottom: 5rem; }
+.cms-gallery[data-layout="grid"] { column-count: 2; column-gap: 1.2rem; width: 122rem; max-width: 92%; }
+.cms-gallery[data-layout="grid"] .cms-g { break-inside: avoid; margin-bottom: 1.2rem; }
 
 /* --- preset: offset (editorial alternating scatter) --- */
 .cms-gallery[data-layout="offset"] { display: flex; flex-direction: column; gap: 7rem; width: 130rem; max-width: 94%; }
@@ -415,9 +417,9 @@ ul { list-style: none; }
 
 /* --- preset: standard (default) — landscape full-width, portraits 2-up,
        a lone portrait centred.  Orientation classes are set by content.js. --- */
-.cms-gallery[data-layout="standard"] { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 3rem; width: 134.3rem; max-width: 96%; }
+.cms-gallery[data-layout="standard"] { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 1.2rem; width: 134.3rem; max-width: 96%; }
 .cms-gallery[data-layout="standard"] .cms-g { width: 100%; }
-.cms-gallery[data-layout="standard"] .cms-g--port { width: calc((100% - 3rem) / 2); }
+.cms-gallery[data-layout="standard"] .cms-g--port { width: calc((100% - 1.2rem) / 2); }
 
 @media (max-width: 767px) {
   /* on phones every preset becomes a simple full-width column */

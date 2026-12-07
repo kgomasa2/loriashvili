@@ -70,7 +70,7 @@
 .si-back:hover { background: var(--red); color: var(--grey); }
 
 /* desktop scattered gallery — positions set inline per image */
-.si-gallery { position: relative; width: 144rem; margin: 5rem auto 0; }
+.si-gallery { position: relative; width: 144rem; margin: 1.2rem auto 0; }
 .si-g       { position: absolute; }
 .si-g img   { display: block; width: 100%; height: auto; }
 
@@ -113,7 +113,7 @@
   .si-back { height: 4.4rem; font-size: 1.6rem; }
   .s-foot-links a { padding: 1rem 0.6rem; }
   .s-foot-links { gap: 0.8rem; padding-top: 6rem; font-size: 1.7rem; }
-  .si-m-gallery { display: flex; flex-direction: column; gap: 2rem; padding: 0 1.5rem; margin-top: 3rem; }
+  .si-m-gallery { display: flex; flex-direction: column; gap: 1.5rem; padding: 0 1.5rem; margin-top: 1.5rem; }
   .si-m-gallery img { display: block; width: 100%; height: auto; }
 }
 
