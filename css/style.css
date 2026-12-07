@@ -318,8 +318,8 @@ ul { list-style: none; }
   .m-fbp { width: 22rem; height: auto; margin: 2rem auto; }
   .m-media { font-family: "Bangers", cursive; font-size: 9rem; letter-spacing: -0.27rem; line-height: 0.88; color: var(--red); text-transform: uppercase; margin-top: 1.5rem; text-align: center; }
   .m-exh { font-family: "Beau Rivage", cursive; font-size: 9rem; line-height: 0.88; color: var(--red); margin-top: 1.8rem; text-align: center; }
-  .m-list { font-family: var(--arial); font-size: 1.6rem; line-height: 1.15; margin-top: 0.8rem; text-align: center; }
-  .m-list li { margin-bottom: 0.7rem; }
+  .m-list { font-family: var(--arial); font-size: 1.6rem; line-height: 1.02; margin-top: 0.6rem; text-align: center; }
+  .m-list li { margin-bottom: 0.3rem; }
   /* GARDEN (swipeable carousel) */
   .m-garden { position: relative; width: 100%; height: 42rem; overflow: hidden; }
   .garden-dots { position: absolute; left: 0; right: 0; bottom: 1.4rem; display: flex; justify-content: center; gap: 0.8rem; pointer-events: none; }
