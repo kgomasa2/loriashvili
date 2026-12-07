@@ -323,6 +323,50 @@
       row.addEventListener("click", function (e) {
         if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
       }, true);
+
+      /* custom scrollbar: square grey thumb under the row (the native one is
+         hidden — browsers round it and ignore the colour on macOS) */
+      var bar = document.createElement("div"), thumb = document.createElement("i"), bdrag = null;
+      bar.className = "d-cards-bar";
+      bar.setAttribute("aria-hidden", "true");
+      bar.appendChild(thumb);
+      row.parentNode.insertBefore(bar, row.nextSibling);
+      function thumbW() { return bar.clientWidth * Math.min(1, row.clientWidth / Math.max(1, row.scrollWidth)); }
+      function paint() {
+        var m = max();
+        bar.hidden = m <= 1;
+        var tw = thumbW();
+        thumb.style.width = tw + "px";
+        thumb.style.transform = "translateX(" + (m > 0 ? row.scrollLeft / m * (bar.clientWidth - tw) : 0) + "px)";
+      }
+      function fromBar(clientX, grab) {
+        var r = bar.getBoundingClientRect(), tw = thumbW(), room = Math.max(1, r.width - tw);
+        return clamp((clientX - r.left - grab) / room * max());
+      }
+      row.addEventListener("scroll", paint, { passive: true });
+      window.addEventListener("resize", paint);
+      window.addEventListener("load", paint);
+      bar.addEventListener("pointerdown", function (e) {
+        if (e.button !== 0) return;
+        e.preventDefault();
+        var tr = thumb.getBoundingClientRect();
+        if (e.clientX >= tr.left && e.clientX <= tr.right) {
+          if (raf) { cancelAnimationFrame(raf); raf = 0; }
+          bdrag = { grab: e.clientX - tr.left };
+          bar.classList.add("is-dragging");
+          bar.setPointerCapture(e.pointerId);
+        } else {
+          go(fromBar(e.clientX, thumbW() / 2));        /* click on the track: glide there */
+        }
+      });
+      bar.addEventListener("pointermove", function (e) {
+        if (!bdrag) return;
+        row.scrollLeft = target = pos = fromBar(e.clientX, bdrag.grab);
+      });
+      function endBar() { bdrag = null; bar.classList.remove("is-dragging"); }
+      bar.addEventListener("pointerup", endBar);
+      bar.addEventListener("pointercancel", endBar);
+      paint();
     });
   }
 
