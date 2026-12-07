@@ -225,8 +225,11 @@
     wrap.setAttribute("aria-label", "Newsletter");
     wrap.innerHTML =
       '<div class="nl-pop">' +
+        '<button class="nl-pop__close" type="button" aria-label="Close">' +
+          '<svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 2l18 18M20 2L2 20" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg>' +
+        '</button>' +
         '<img class="nl-pop__logo" src="/assets/logo-header.svg" alt="SL">' +
-        '<h2 class="nl-pop__title">Can i have your e-mail?</h2>' +
+        '<h2 class="nl-pop__title">Can i have your <span>e-mail?</span></h2>' +
         '<p class="nl-pop__text">Since I keep getting banned from social media, leave me your email so I can still reach you — about new books, work, or upcoming shows.<br>XX</p>' +
         '<form class="nl-pop__form" novalidate>' +
           '<input class="nl-pop__input" type="email" placeholder="Your email" autocomplete="email" required>' +
@@ -246,6 +249,7 @@
     }
     function onKey(e) { if (e.key === "Escape") close(); }
     wrap.addEventListener("click", function (e) { if (e.target === wrap) close(); });
+    wrap.querySelector(".nl-pop__close").addEventListener("click", close);
     document.addEventListener("keydown", onKey);
     wrap.querySelector(".nl-pop__form").addEventListener("submit", function (e) {
       e.preventDefault();

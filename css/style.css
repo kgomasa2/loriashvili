@@ -156,7 +156,8 @@ ul { list-style: none; }
 .garden-nav--next { right: 1.2rem; }
 
 /* ---------------- PROJECTS ---------------- */
-.d-proj-label { position: absolute; left: 0; top: 283.5rem; width: 144rem; font-family: "e-Ukraine Head", sans-serif; font-weight: 500; font-size: 4.59rem; letter-spacing: -0.367rem; line-height: 5.5rem; color: var(--blue); text-transform: uppercase; text-align: center; }
+.d-proj-label { position: absolute; left: 50%; transform: translateX(-50%); top: 283.5rem; white-space: nowrap; z-index: 3; font-family: "e-Ukraine Head", sans-serif; font-weight: 500; font-size: 4.59rem; letter-spacing: -0.367rem; line-height: 5.5rem; color: var(--blue); text-transform: uppercase; text-align: center; }
+.d-proj-label:hover { color: var(--yellow); }
 .d-p { position: absolute; left: 0; width: 144rem; text-align: center; color: var(--blue); white-space: nowrap; text-transform: uppercase; z-index: 2; pointer-events: none; }
 /* the span itself ignores the pointer; its ::after is the hit area and
    ::before the green plate. js/main.js measures each heading's real ink box
@@ -206,14 +207,14 @@ ul { list-style: none; }
   mask: var(--ovals-card) 0 0 / 100% 100% no-repeat;
 }
 .d-card:hover .d-card__ovals { opacity: 1; }
-.d-card__row   { display: flex; justify-content: space-between; align-items: baseline; gap: 1.2rem; padding: 0.6rem 1.4rem 0; }
+.d-card__row   { display: flex; justify-content: space-between; align-items: baseline; gap: 1.2rem; padding: 1.8rem 1.8rem 0; }
 .d-card__name  { min-width: 0; max-width: 30rem; font-family: "Benzin", sans-serif; font-weight: 800; font-size: 3.481rem; letter-spacing: -0.104rem; line-height: 0.95; color: var(--red); text-transform: uppercase; overflow-wrap: break-word; }
 .d-card__price { flex: 0 0 auto; font-family: "Benzin", sans-serif; font-weight: 800; font-size: 3.481rem; letter-spacing: -0.104rem; line-height: 0.95; color: var(--red); }
-.d-card__foot  { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 1.2rem; padding: 1rem 1.4rem 1.8rem; }
+.d-card__foot  { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 1.2rem; padding: 1rem 1.8rem 1.8rem; }
 .d-card__meta  { display: flex; gap: 2.6rem; }
-.d-card__pub   { width: 12.3rem; font-family: var(--arial); font-size: 1.29rem; letter-spacing: -0.039rem; line-height: 1.2rem; color: var(--red); text-align: center; }
+.d-card__pub   { width: 12.3rem; font-family: var(--arial); font-size: 1.29rem; letter-spacing: -0.039rem; line-height: 1.2rem; color: var(--red); }
 .d-card__specs { width: 11rem;   font-family: var(--arial); font-size: 1.29rem; letter-spacing: -0.039rem; line-height: 1.2rem; color: var(--red); }
-.d-card__buy   { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: 14.5rem; height: 6.2rem; background: #fff; color: var(--red); font-family: "Benzin", sans-serif; font-weight: 800; font-size: 3.481rem; letter-spacing: -0.104rem; }
+.d-card__buy   { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; height: 5.6rem; padding: 0 2.6rem; background: #fff; color: var(--red); font-family: "Benzin", sans-serif; font-weight: 800; font-size: 2.6rem; letter-spacing: -0.078rem; line-height: 1; }
 .d-card__buy:hover { background: var(--red); color: #fff; }
 
 /* ---------------- TELEGRAM ---------------- */
@@ -244,16 +245,20 @@ ul { list-style: none; }
 /* no screen dim — just let the capsule float with a soft shadow */
 .nl-backdrop { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 16px; background: transparent; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
 .nl-backdrop.open { opacity: 1; pointer-events: auto; }
-/* wider capsule (ref node 149-979) — pill field + button */
-.nl-pop { width: clamp(320px, 94vw, 540px); max-height: 96vh; overflow: auto; background: var(--green); border-radius: 300px; padding: 70px 9% 78px; display: flex; flex-direction: column; align-items: center; text-align: center; box-shadow: 0 1.4rem 4rem rgba(0,0,0,0.28); transform: scale(0.9); transition: transform 0.3s ease; }
+/* square green card (was a capsule) + close cross in the top-right corner */
+.nl-pop { position: relative; width: clamp(320px, 94vw, 500px); max-height: 96vh; overflow: auto; background: var(--green); border-radius: 0; padding: 56px 36px 36px; display: flex; flex-direction: column; align-items: center; text-align: center; box-shadow: 0 1.4rem 4rem rgba(0,0,0,0.28); transform: scale(0.9); transition: transform 0.3s ease; }
 .nl-backdrop.open .nl-pop { transform: scale(1); }
+.nl-pop__close { position: absolute; top: 0; right: 0; width: 52px; height: 52px; padding: 0; border: 0; background: transparent; color: var(--red); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.nl-pop__close svg { width: 22px; height: 22px; display: block; }
+.nl-pop__close:hover { color: #fff; }
 .nl-pop__logo  { width: 112px; height: auto; }
-.nl-pop__title { margin-top: 10px; width: 100%; font-family: "EB Garamond SC", serif; font-size: 58px; letter-spacing: -4px; line-height: 0.74; color: var(--red); text-transform: uppercase; }
-.nl-pop__text  { margin-top: 16px; width: 66%; font-family: var(--arial); font-size: 13px; letter-spacing: -0.35px; line-height: 1.08; color: var(--red); }
-.nl-pop__form  { width: 100%; margin-top: 22px; display: flex; flex-direction: column; align-items: center; gap: 5px; }
-.nl-pop__input { width: 90%; height: 88px; border: 0; border-radius: 44px; background: #fff; text-align: center; font-family: var(--arial); font-size: 16px; letter-spacing: -0.35px; color: var(--red); outline: none; }
+.nl-pop__title { margin-top: 10px; width: 100%; font-family: "EB Garamond SC", serif; font-size: clamp(42px, 12.5vw, 58px); letter-spacing: -0.07em; line-height: 0.74; color: var(--red); text-transform: uppercase; }
+.nl-pop__title span { white-space: nowrap; }
+.nl-pop__text  { margin-top: 16px; width: 80%; font-family: var(--arial); font-size: 13px; letter-spacing: -0.35px; line-height: 1.08; color: var(--red); }
+.nl-pop__form  { width: 100%; margin-top: 24px; display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
+.nl-pop__input { width: 100%; height: 72px; border: 0; border-radius: 0; background: #fff; text-align: center; font-family: var(--arial); font-size: 16px; letter-spacing: -0.35px; color: var(--red); outline: none; }
 .nl-pop__input::placeholder { color: #9F9F9F; }
-.nl-pop__btn   { width: 90%; height: 88px; border: 0; border-radius: 44px; background: var(--red); color: var(--green); font-family: "Benzin", sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.5px; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
+.nl-pop__btn   { width: 100%; height: 72px; border: 0; border-radius: 0; background: var(--red); color: var(--green); font-family: "Benzin", sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.5px; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
 .nl-pop__btn:hover { background: #d81f2a; }
 
 
@@ -328,7 +333,7 @@ ul { list-style: none; }
 
   /* PROJECTS */
   .m-projects { background: var(--red); padding: 3rem 1.5rem 4rem; text-align: center; }
-  .m-proj-label { font-family: "e-Ukraine Head", sans-serif; font-weight: 500; font-size: 3rem; letter-spacing: -0.24rem; color: var(--blue); text-transform: uppercase; margin-bottom: 2rem; }
+  .m-proj-label { display: block; font-family: "e-Ukraine Head", sans-serif; font-weight: 500; font-size: 3rem; letter-spacing: -0.24rem; color: var(--blue); text-transform: uppercase; margin-bottom: 2rem; }
   .m-p { color: var(--blue); text-transform: uppercase; line-height: 0.85; margin-bottom: 0.5rem; white-space: nowrap; }
   .m-p sup { font-family: "e-Ukraine Head", sans-serif; font-weight: 500; font-size: 0.28em; vertical-align: 0.9em; margin-left: 0.15em; }
   .m-p--boyz    { font-family: "Benzin", sans-serif; font-weight: 800; font-size: 4.4rem; letter-spacing: -0.13rem; }
@@ -358,7 +363,7 @@ ul { list-style: none; }
   .m-card__foot { display: flex; justify-content: space-between; align-items: flex-end; padding: 1rem 1.5rem 1.5rem; }
   .m-card__pub { display: block; font-family: var(--arial); font-size: 1.3rem; color: var(--red); }
   .m-card__specs { display: block; font-family: var(--arial); font-size: 1.3rem; line-height: 1.25; color: var(--red); margin-top: 0.5rem; }
-  .m-card__buy { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: 9rem; height: 4rem; background: #fff; color: var(--red); font-family: "Benzin", sans-serif; font-weight: 800; font-size: 2.4rem; }
+  .m-card__buy { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; height: 4rem; padding: 0 1.6rem; background: #fff; color: var(--red); font-family: "Benzin", sans-serif; font-weight: 800; font-size: 1.9rem; line-height: 1; }
   .m-tg-check { position: relative; z-index: 2; }
   .m-telegram .tg-trail { width: 22rem; }
 
