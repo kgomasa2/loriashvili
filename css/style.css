@@ -407,35 +407,6 @@ ul { list-style: none; }
 }
 
 /* ============================================================
-   INCLUSIVE (monochrome) MODE
-   Eye toggle (injected by main.js, all pages, persisted).
-   White background + black text everywhere; photos keep colour,
-   decorative marks/logos are rendered solid black.
-   ============================================================ */
-.incl-toggle { position: fixed; right: 1.6rem; bottom: 1.6rem; z-index: 210; width: 3.5rem; height: 3.5rem; display: flex; align-items: center; justify-content: center; padding: 0; background: #fff; border: 0.2rem solid #000; border-radius: 0; color: #000; cursor: pointer; }
-.incl-toggle svg { width: 2.24rem; height: 2.24rem; display: block; }
-.incl-toggle:hover { background: #000; color: #fff; }
-.incl-toggle[aria-pressed="true"] { background: #000; color: #fff; }
-
-body.inclusive * { background-color: #fff !important; color: #000 !important; border-color: #000 !important; }
-body.inclusive .d-head { mix-blend-mode: normal !important; }
-body.inclusive .d-head__link { background-color: #000 !important; }
-/* pseudo-element plates + hover legibility */
-body.inclusive .d-p span::before { background: #000 !important; }
-body.inclusive .d-p span:hover { color: #fff !important; }
-body.inclusive .m-burger span { background: #000 !important; }
-/* decorative SVG marks -> greyscale (photos, which are <img> too, keep colour) */
-body.inclusive .d-head__logo img, body.inclusive .m-nav__logo img, body.inclusive .nl-pop__logo,
-body.inclusive .d-monogram, body.inclusive .m-monogram,
-body.inclusive .d-fbp, body.inclusive .m-fbp, body.inclusive .a-fbp,
-body.inclusive .d-about-s, body.inclusive .a-about-s,
-body.inclusive .d-foot-sofiya, body.inclusive .m-foot-sofiya, body.inclusive .a-foot-sofiya, body.inclusive .p-foot-sofiya, body.inclusive .s-foot-sofiya,
-body.inclusive .d-foot-word, body.inclusive .m-foot-word, body.inclusive .a-foot-word, body.inclusive .p-foot-word, body.inclusive .s-foot-word { filter: grayscale(1) contrast(1.4) !important; }
-/* toggle stays styled; pressed (inclusive on) shows the inverted black square */
-body.inclusive .incl-toggle { background: #000 !important; color: #fff !important; border-color: #000 !important; }
-body.inclusive .incl-toggle:hover { background: #fff !important; color: #000 !important; }
-
-/* ============================================================
    SHOP STATES (cart itself is styled in css/cart.css)
    ============================================================ */
 /* sold-out plate on the product page / greyed cover in the grid */

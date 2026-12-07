@@ -315,26 +315,6 @@
 
   /* (long card titles wrap to multiple lines at full size — handled in CSS) */
 
-  /* ---- 10. inclusive (monochrome) mode toggle ---- */
-  function initInclusive() {
-    var KEY = "incl_mode", on = false;
-    try { on = localStorage.getItem(KEY) === "1"; } catch (e) {}
-    document.body.classList.toggle("inclusive", on);
-    var btn = document.createElement("button");
-    btn.className = "incl-toggle";
-    btn.type = "button";
-    btn.setAttribute("aria-label", "Toggle inclusive high-contrast mode");
-    btn.setAttribute("aria-pressed", on ? "true" : "false");
-    btn.innerHTML = '<svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M24 13C13.5 13 5.2 20.4 2 24c3.2 3.6 11.5 11 22 11s18.8-7.4 22-11c-3.2-3.6-11.5-11-22-11zm0 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14z"/><circle cx="24" cy="24" r="3.4"/></svg>';
-    btn.addEventListener("click", function () {
-      on = !on;
-      document.body.classList.toggle("inclusive", on);
-      btn.setAttribute("aria-pressed", on ? "true" : "false");
-      try { localStorage.setItem(KEY, on ? "1" : "0"); } catch (e) {}
-    });
-    document.body.appendChild(btn);
-  }
-
   /* ---- 11. footer overscroll: pulling past the bottom stretches LORIASHVILI
              upward (SOFIYA + links ride on top of it); letting go springs it
              back with a damped spring. One rAF loop drives everything, so the
@@ -415,7 +395,6 @@
     initNewsletter();
     initHScroll();
     initClickThrough();
-    initInclusive();
     initFooterStretch();
     initHeroHead();
     document.querySelectorAll(".d-band--telegram, .m-telegram").forEach(initTrail);
