@@ -153,6 +153,20 @@
       if (prev) prev.addEventListener("click", function () { step(-1); });
       if (next) next.addEventListener("click", function () { step(1); });
 
+      /* dots: show there is more to swipe, and where you are */
+      if (car.classList.contains("m-garden")) {
+        var n = track.children.length, dots = document.createElement("div");
+        dots.className = "garden-dots";
+        for (var d = 0; d < n; d++) dots.appendChild(document.createElement("i"));
+        car.appendChild(dots);
+        var mark = function () {
+          var k = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+          Array.prototype.forEach.call(dots.children, function (dot, j) { dot.classList.toggle("on", j === k); });
+        };
+        track.addEventListener("scroll", mark, { passive: true });
+        mark();
+      }
+
       /* mouse: click-and-drag to pan (touch uses native scrolling) */
       var down = false, moved = false, startX = 0, startScroll = 0;
       track.querySelectorAll("img").forEach(function (im) { im.draggable = false; });
@@ -188,6 +202,13 @@
       document.body.style.overflow = open ? "hidden" : "";
     }
     burger.addEventListener("click", function () { setOpen(!overlay.classList.contains("open")); });
+    /* instagram / onlyfans / e-mail at the bottom, copied from the page footer */
+    var src = document.querySelector('.mobile [class$="foot-links"]');
+    if (src && !overlay.querySelector(".m-ov__social")) {
+      var soc = src.cloneNode(true);
+      soc.className = "m-ov__social";
+      overlay.appendChild(soc);
+    }
     var close = overlay.querySelector(".m-menu-overlay__close");
     if (close) close.addEventListener("click", function () { setOpen(false); });
     overlay.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { setOpen(false); }); });
@@ -373,12 +394,14 @@
   /* ---- 12. header colour: true red over the pink first screen,
              difference blend everywhere below it ---- */
   function initHeroHead() {
-    var head = document.querySelector(".d-head");
-    var hero = document.querySelector(".d-band--hero");
-    if (!head || !hero) return;
+    var pairs = [[".d-head", ".d-band--hero"], [".m-nav", ".m-hero"]].map(function (p) {
+      return [document.querySelector(p[0]), document.querySelector(p[1])];
+    }).filter(function (p) { return p[0] && p[1]; });
+    if (!pairs.length) return;
     function upd() {
-      var bottom = hero.getBoundingClientRect().bottom;
-      head.classList.toggle("is-on-hero", bottom > head.offsetHeight * 0.6);
+      pairs.forEach(function (p) {
+        p[0].classList.toggle("is-on-hero", p[1].getBoundingClientRect().bottom > p[0].offsetHeight * 0.6);
+      });
     }
     upd();
     window.addEventListener("scroll", upd, { passive: true });

@@ -73,4 +73,5 @@
 @media (max-width: 767px) {
   .cart-fab { left: 12px; bottom: 12px; height: 46px; padding: 0 14px; font-size: 17px; }
   .cart__title { font-size: 36px; }
+  .cart-select { font-size: 16px; }   /* under 16px iOS zooms the page in */
 }
