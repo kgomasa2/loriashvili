@@ -269,9 +269,9 @@ ul { list-style: none; }
 
   /* NAV — transparent bar: red two-oval logo + burger */
   /* stays on top while scrolling, so cart + menu are always one tap away */
-  .m-nav { display: flex; align-items: center; height: 5.6rem; background: var(--yellow); padding: 0 1.6rem; position: sticky; top: 0; z-index: 40; transition: background-color 0.25s ease; }
+  .m-nav { display: flex; align-items: center; height: 6.6rem; background: var(--yellow); padding: 0 1.6rem; position: sticky; top: 0; z-index: 40; transition: background-color 0.25s ease; }
   .m-nav.is-on-hero { background: var(--pink); }
-  .m-nav__logo { flex: 0 0 auto; height: 3.6rem; }
+  .m-nav__logo { flex: 0 0 auto; height: 5rem; }
   .m-nav__logo img { height: 100%; width: auto; }
   .m-burger { margin-left: auto; display: flex; flex-direction: column; justify-content: center; gap: 0.5rem; width: 4.4rem; height: 4.4rem; padding: 0.9rem 0.5rem; background: none; border: 0; cursor: pointer; }
   .m-burger span { display: block; width: 100%; height: 0.4rem; background: var(--red); border-radius: 0.2rem; }
@@ -283,21 +283,23 @@ ul { list-style: none; }
   .m-menu-overlay { position: fixed; inset: 0; z-index: 50; background: var(--yellow); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1rem; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
   .m-menu-overlay.open { opacity: 1; pointer-events: auto; }
   .m-menu-overlay__close { position: absolute; top: 1.4rem; right: 2rem; width: 4.4rem; height: 4.4rem; background: none; border: 0; color: var(--red); font-size: 4.4rem; line-height: 1; cursor: pointer; }
-  .m-ov__link { display: block; height: 5.4rem; font-size: 0; color: var(--red); background-color: currentColor; -webkit-mask: var(--word) 0 0 / 100% 100% no-repeat; mask: var(--word) 0 0 / 100% 100% no-repeat; }
+  .m-ov__link { display: block; height: 6.4rem; font-size: 0; color: var(--red); background-color: currentColor; -webkit-mask: var(--word) 0 0 / 100% 100% no-repeat; mask: var(--word) 0 0 / 100% 100% no-repeat; }
   .m-ov__link:active { opacity: 0.6; }
   .m-ov__link--proj    { --word: url("/assets/nav/projects.svg"); aspect-ratio: 4.2257; }
   .m-ov__link--shop    { --word: url("/assets/nav/shop.svg");     aspect-ratio: 2.4271; }
   .m-ov__link--about   { --word: url("/assets/nav/about.svg");    aspect-ratio: 2.433; }
   .m-ov__link--contact { --word: url("/assets/nav/contact.svg");  aspect-ratio: 5.2819; }
-  .m-menu-overlay { gap: 2.4rem; }
+  .m-menu-overlay { gap: 0.6rem; }
   .m-ov__social { position: absolute; left: 0; right: 0; bottom: calc(3rem + env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 1.2rem; font-family: var(--arial); font-size: 1.7rem; color: var(--red); }
   .m-ov__social a { padding: 1rem 0.6rem; }
 
   /* HERO */
   .m-hero { background: var(--pink); padding: 2.5rem 2rem 3.5rem; text-align: center; }
   .m-monogram { width: 12.7rem; height: auto; margin: 0 auto 1.4rem; }
-  .m-menu { display: flex; flex-direction: column; gap: 0.05rem; text-align: center; }
-  .m-menu a { position: relative; display: block; color: var(--grey-m); line-height: 0.85; }
+  .m-menu { display: flex; flex-direction: column; gap: 0; text-align: center; }
+  .m-menu a { position: relative; display: block; color: var(--grey-m); }
+  /* block spans: line height follows each word's own size, no strut gap */
+  .m-menu a span { display: block; line-height: 0.8; }
   .m-menu a i { display: none; }
   .m-menu__exh   span { font-family: "Beau Rivage", cursive; font-size: 9.7rem; }
   .m-menu__shop  span { font-family: "Bitcount Prop Single", monospace; font-size: 9.1rem; text-transform: uppercase; letter-spacing: -0.2rem; }
