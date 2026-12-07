@@ -114,7 +114,7 @@
   /* ---- projects listing (/projects/), desktop + mobile ---- */
   function fontOf(p) { return esc(p.font || p.key || "boyz"); }
   function projectBlockHTML(p) {
-    var media = '<div class="p-block__media"><img src="' + esc(abs(p.image)) + '" alt="' + esc(p.title) + '" loading="lazy"><span class="p-block__ovals"></span></div>' +
+    var media = '<div class="p-block__media"><img src="' + esc(abs(p.image)) + '" alt="' + esc(p.title) + '" loading="lazy"></div>' +
       '<h2 class="p-block__name p-block__name--' + fontOf(p) + '">' + esc(p.title) + '</h2>';
     return '<article class="p-block">' +
       (p.url ? '<a class="p-block__link" href="' + esc(p.url) + '">' + media + '</a>' : media) +
