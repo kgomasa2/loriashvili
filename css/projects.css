@@ -20,7 +20,7 @@
 .p-block__media img { width: 100%; height: 100%; object-fit: cover; }
 
 /* project name (font per project) */
-.p-block__name { margin-top: 0.6rem; line-height: 1; color: var(--pc, var(--red)); text-transform: uppercase; white-space: nowrap; }
+.p-block__name { margin-top: 0.6rem; line-height: 1; color: var(--red); text-transform: uppercase; white-space: nowrap; }
 .p-block__name--boyz    { font-family: "Benzin", sans-serif; font-weight: 800; font-size: 8.3rem; letter-spacing: -0.249rem; }
 .p-block__name--only    { font-family: "Bayon", sans-serif; font-size: 9.5rem; letter-spacing: -0.285rem; }
 .p-block__name--japan   { font-family: "Babylonica", cursive; font-size: 10rem; letter-spacing: -0.3rem; text-transform: none; }
@@ -28,20 +28,10 @@
 .p-block__name--strip   { font-family: "Casino", cursive; font-size: 9.2rem; letter-spacing: -0.276rem; }
 .p-block__name--feet    { font-family: "Beau Rivage", cursive; font-size: 14.7rem; letter-spacing: -0.441rem; text-transform: none; }
 
-/* each project gets its own text colour (name, bio, specs) — keyed by the
-   project's font modifier, so admin-added projects pick it up too */
-.p-block { --pc: var(--red); }
-.p-block:has(.p-block__name--boyz)    { --pc: var(--blue); }
-.p-block:has(.p-block__name--only)    { --pc: var(--green); }
-.p-block:has(.p-block__name--japan)   { --pc: var(--pink); }
-.p-block:has(.p-block__name--ukraine) { --pc: var(--blue); }
-.p-block:has(.p-block__name--strip)   { --pc: var(--yellow); }
-.p-block:has(.p-block__name--feet)    { --pc: var(--red); }
-
 /* bio (left) + specs (right) */
 .p-block__foot { position: relative; margin-top: 1.4rem; min-height: 6rem; }
-.p-block__bio { width: 89rem; font-family: var(--arial); font-size: 1.8rem; letter-spacing: -0.054rem; line-height: 1.6rem; color: var(--pc, var(--red)); }
-.p-block__specs { position: absolute; left: 107.1rem; top: 0; width: 11.9rem; font-family: var(--arial); font-size: 1.61rem; letter-spacing: -0.048rem; line-height: 1.5rem; color: var(--pc, var(--red)); }
+.p-block__bio { width: 89rem; font-family: var(--arial); font-size: 1.8rem; letter-spacing: -0.054rem; line-height: 1.6rem; color: var(--red); }
+.p-block__specs { position: absolute; left: 107.1rem; top: 0; width: 11.9rem; font-family: var(--arial); font-size: 1.61rem; letter-spacing: -0.048rem; line-height: 1.5rem; color: var(--red); }
 
 /* footer (same wordmarks as home/about) */
 .p-foot-links { display: flex; gap: 4.7rem; padding: 20rem 0 0 2.3rem; font-family: var(--arial); font-size: 1.6rem; letter-spacing: -0.048rem; color: var(--red); }
