@@ -24,13 +24,8 @@
 /* hover: red plate with two oval windows over the cover */
 .s-card__ovals {
   position: absolute; inset: 0; background: var(--red); opacity: 0; transition: opacity 0.25s ease; pointer-events: none;
-  -webkit-mask:
-    radial-gradient(ellipse 21.7% 45.3% at 28.7% 50%, transparent 98%, #000 100%),
-    radial-gradient(ellipse 21.7% 45.3% at 71.9% 50%, transparent 98%, #000 100%);
-  mask:
-    radial-gradient(ellipse 21.7% 45.3% at 28.7% 50%, transparent 98%, #000 100%),
-    radial-gradient(ellipse 21.7% 45.3% at 71.9% 50%, transparent 98%, #000 100%);
-  -webkit-mask-composite: source-in; mask-composite: intersect;
+  -webkit-mask: var(--ovals-wide) 0 0 / 100% 100% no-repeat;
+  mask: var(--ovals-wide) 0 0 / 100% 100% no-repeat;
 }
 .s-card:hover .s-card__ovals { opacity: 1; }
 
@@ -85,13 +80,8 @@
   .s-card { width: 100%; height: auto; }
   .s-card__media { height: 26rem; }
   .s-card__ovals {
-    -webkit-mask:
-      radial-gradient(ellipse 22% 44% at 29% 50%, transparent 98%, #000 100%),
-      radial-gradient(ellipse 22% 44% at 71% 50%, transparent 98%, #000 100%);
-    mask:
-      radial-gradient(ellipse 22% 44% at 29% 50%, transparent 98%, #000 100%),
-      radial-gradient(ellipse 22% 44% at 71% 50%, transparent 98%, #000 100%);
-    -webkit-mask-composite: source-in; mask-composite: intersect;
+    -webkit-mask: var(--ovals-m-wide) 0 0 / 100% 100% no-repeat;
+  mask: var(--ovals-m-wide) 0 0 / 100% 100% no-repeat;
   }
   .s-card:active .s-card__ovals { opacity: 1; }
   .s-card__row  { padding: 1.2rem 1.5rem 0; }

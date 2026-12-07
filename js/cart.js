@@ -11,6 +11,8 @@
   var KEY = "lor_cart", KEY_COUNTRY = "lor_country", MAX_QTY = 20;
   var shop = null, settings = null, core = null;
   var els = {}, busy = false, message = "";
+  var BAG = '<svg viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">' +
+    '<path d="M4.5 14.5h31l-2.2 27H6.7z"/><path d="M13.5 19.5v-8a6.5 6.5 0 0 1 13 0v8"/></svg>';
 
   /* ---------- storage ---------- */
   function read() {
@@ -113,12 +115,30 @@
     css.rel = "stylesheet"; css.href = "/css/cart.css";
     document.head.appendChild(css);
 
-    els.fab = document.createElement("button");
-    els.fab.type = "button";
-    els.fab.className = "cart-fab";
-    els.fab.setAttribute("aria-label", "Open cart");
-    els.fab.innerHTML = 'Cart <span class="cart-fab__count">0</span>';
-    els.fab.addEventListener("click", open);
+    /* bag icon in the header's top-right corner (desktop header + mobile bar);
+       a floating button only on a page without either header */
+    els.btns = [];
+    [[".d-head", "d-head__cart"], [".m-nav", "m-nav__cart"]].forEach(function (pair) {
+      var host = document.querySelector(pair[0]);
+      if (!host) return;
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = pair[1];
+      b.setAttribute("aria-label", "Open cart");
+      b.innerHTML = BAG + "<b></b>";
+      b.addEventListener("click", open);
+      var burger = host.querySelector(".m-burger");
+      if (burger) host.insertBefore(b, burger); else host.appendChild(b);
+      els.btns.push(b);
+    });
+    if (!els.btns.length) {
+      els.fab = document.createElement("button");
+      els.fab.type = "button";
+      els.fab.className = "cart-fab";
+      els.fab.setAttribute("aria-label", "Open cart");
+      els.fab.innerHTML = 'Cart <span class="cart-fab__count">0</span>';
+      els.fab.addEventListener("click", open);
+    }
 
     els.backdrop = document.createElement("div");
     els.backdrop.className = "cart-backdrop";
@@ -154,14 +174,19 @@
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
 
-    document.body.appendChild(els.fab);
+    if (els.fab) document.body.appendChild(els.fab);
     document.body.appendChild(els.backdrop);
     document.body.appendChild(els.cart);
   }
 
   function updateFab(bump) {
-    if (!els.fab) return;
     var n = count();
+    (els.btns || []).forEach(function (b) {
+      b.querySelector("b").textContent = n > 0 ? n : "";
+      b.setAttribute("aria-label", n > 0 ? "Open cart, " + n + (n === 1 ? " item" : " items") : "Open cart");
+      if (bump) { b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump"); }
+    });
+    if (!els.fab) return;
     els.fab.querySelector(".cart-fab__count").textContent = n;
     els.fab.classList.toggle("show", n > 0);
     if (bump) {
@@ -292,11 +317,10 @@
       add(b.getAttribute("data-cart-add"));
     });
 
-    if (count() > 0 || /[?&]cart=open/.test(location.search)) {
-      build();
-      updateFab();
-      if (/[?&]cart=open/.test(location.search)) open();
-    }
+    // the header bag icon is always there; the drawer is built with it
+    build();
+    updateFab();
+    if (/[?&]cart=open/.test(location.search)) open();
     // another tab changed the cart
     window.addEventListener("storage", function (e) { if (e.key === KEY) { build(); render(); } });
     // back from Stripe via the browser's Back button: re-enable the button

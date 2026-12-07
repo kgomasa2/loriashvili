@@ -20,13 +20,8 @@
 .p-block__media img { width: 100%; height: 100%; object-fit: cover; }
 .p-block__ovals {
   position: absolute; inset: 0; background: var(--red); opacity: 0; transition: opacity 0.25s ease; pointer-events: none;
-  -webkit-mask:
-    radial-gradient(ellipse 21.7% 45.3% at 28.8% 50%, transparent 98%, #000 100%),
-    radial-gradient(ellipse 21.7% 45.3% at 71.9% 50%, transparent 98%, #000 100%);
-  mask:
-    radial-gradient(ellipse 21.7% 45.3% at 28.8% 50%, transparent 98%, #000 100%),
-    radial-gradient(ellipse 21.7% 45.3% at 71.9% 50%, transparent 98%, #000 100%);
-  -webkit-mask-composite: source-in; mask-composite: intersect;
+  -webkit-mask: var(--ovals-wide) 0 0 / 100% 100% no-repeat;
+  mask: var(--ovals-wide) 0 0 / 100% 100% no-repeat;
 }
 .p-block:hover .p-block__ovals { opacity: 1; }
 
@@ -69,13 +64,8 @@
   .p-block + .p-block { margin-top: 4rem; }
   .p-block__media { height: 24rem; }
   .p-block__media .p-block__ovals {
-    -webkit-mask:
-      radial-gradient(ellipse 22% 44% at 29% 50%, transparent 98%, #000 100%),
-      radial-gradient(ellipse 22% 44% at 71% 50%, transparent 98%, #000 100%);
-    mask:
-      radial-gradient(ellipse 22% 44% at 29% 50%, transparent 98%, #000 100%),
-      radial-gradient(ellipse 22% 44% at 71% 50%, transparent 98%, #000 100%);
-    -webkit-mask-composite: source-in; mask-composite: intersect;
+    -webkit-mask: var(--ovals-m-wide) 0 0 / 100% 100% no-repeat;
+  mask: var(--ovals-m-wide) 0 0 / 100% 100% no-repeat;
   }
   .p-block:active .p-block__ovals { opacity: 1; }
   .p-block__name { margin-top: 0.8rem; white-space: normal; }

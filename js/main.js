@@ -62,26 +62,54 @@
     }, offset);
   }
 
-  /* ---- 3. project heading hover -> preview photo ---- */
+  /* ---- 3. project headings: plate + hit area fitted to the real letters,
+             hover -> preview photo sitting right on top of the plate ---- */
+  /* Measures each heading's ink box (canvas text metrics against the span's
+     own baseline) and stores it in em, so it stays right at any width. */
+  function fitInk(spans) {
+    var ctx = document.createElement("canvas").getContext("2d");
+    spans.forEach(function (s) {
+      var cs = getComputedStyle(s);
+      var fs = parseFloat(cs.fontSize);
+      if (!fs) return;
+      ctx.font = cs.fontStyle + " " + cs.fontWeight + " " + fs + "px " + cs.fontFamily;
+      var txt = s.textContent;
+      if (cs.textTransform === "uppercase") txt = txt.toUpperCase();
+      var m = ctx.measureText(txt);
+      if (!m.actualBoundingBoxAscent && !m.actualBoundingBoxDescent) return;
+      var mk = document.createElement("b");
+      mk.style.cssText = "display:inline-block;width:0;height:0;margin:0;padding:0;vertical-align:baseline";
+      s.appendChild(mk);
+      var base = mk.offsetTop;             /* baseline, from the span's top edge */
+      s.removeChild(mk);
+      var top = base - m.actualBoundingBoxAscent;
+      var h = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
+      s.style.setProperty("--ink-t", (top / fs).toFixed(4) + "em");
+      s.style.setProperty("--ink-h", (h / fs).toFixed(4) + "em");
+    });
+  }
+
   function initProjects() {
     var photo = document.querySelector(".d-proj-photo");
     if (!photo) return;
     var img = photo.querySelector("img");
-    var heads = document.querySelectorAll(".d-p[data-img]");
-    var imgs = [];
-    heads.forEach(function (h) { imgs.push(h.getAttribute("data-img")); });
-    preload(imgs);
-    heads.forEach(function (h) {
-      var target = h.querySelector("span") || h;
+    var heads = Array.prototype.slice.call(document.querySelectorAll(".d-p[data-img]"));
+    var spans = heads.map(function (h) { return h.querySelector("span") || h; });
+    preload(heads.map(function (h) { return h.getAttribute("data-img"); }));
+
+    fitInk(spans);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitInk(spans); });
+
+    heads.forEach(function (h, k) {
+      var target = spans[k];
       target.addEventListener("mouseenter", function () {
+        heads.forEach(function (o) { if (o !== h) o.classList.remove("active"); });
         img.src = h.getAttribute("data-img");
-        // the green plate is centred on the text (~0.8em tall); sit the preview
-        // directly above the plate's top edge, with only a hair of a gap
-        var remPx = parseFloat(getComputedStyle(document.documentElement).fontSize) || 10;
-        var fs = parseFloat(getComputedStyle(target).fontSize) || 0;
-        var plateTop = h.offsetTop + h.offsetHeight / 2 - fs * 0.42;
-        // sit the preview flush against the plate's top edge (no gap)
-        photo.style.top = (plateTop - photo.offsetHeight + remPx * 0.1) + "px";
+        /* top edge of the green plate (::before), relative to the canvas */
+        var frame = photo.offsetParent || document.body;
+        var plate = getComputedStyle(target, "::before");
+        var plateTop = target.getBoundingClientRect().top - frame.getBoundingClientRect().top + (parseFloat(plate.top) || 0);
+        photo.style.top = (plateTop - photo.offsetHeight) + "px";
         photo.classList.add("show");
         h.classList.add("active");
       });
@@ -207,19 +235,69 @@
     });
   }
 
-  /* ---- 7. horizontal wheel scroll for the homepage card carousel ---- */
+  /* ---- 7. homepage card carousel: smooth horizontal scrolling ----
+     - vertical wheel / trackpad is turned into horizontal motion, eased with
+       a lerp instead of 100px jumps; at either end the page scrolls on
+     - sideways trackpad swipes and the scrollbar stay native
+     - mouse: grab-and-drag with momentum; a drag never fires a card click */
   function initHScroll() {
     document.querySelectorAll(".d-cards").forEach(function (row) {
+      var target = row.scrollLeft, pos = target, raf = 0, drag = null, moved = false;
+      function max() { return Math.max(0, row.scrollWidth - row.clientWidth); }
+      function clamp(v) { return Math.max(0, Math.min(max(), v)); }
+      /* the eased position is kept as a float of our own: scrollLeft rounds,
+         and tiny steps would otherwise never arrive */
+      function tick() {
+        var d = target - pos;
+        if (Math.abs(d) < 0.5) { pos = target; row.scrollLeft = pos; raf = 0; return; }
+        pos += d * 0.16;
+        row.scrollLeft = pos;
+        raf = requestAnimationFrame(tick);
+      }
+      function go(v) {
+        target = clamp(v);
+        if (!raf) { pos = row.scrollLeft; raf = requestAnimationFrame(tick); }
+      }
       row.addEventListener("wheel", function (e) {
-        if (!e.deltaY) return;
-        var max = row.scrollWidth - row.clientWidth;
-        if (max <= 1) return;
-        var atStart = row.scrollLeft <= 0;
-        var atEnd = row.scrollLeft >= max - 1;
-        if ((e.deltaY < 0 && atStart) || (e.deltaY > 0 && atEnd)) return;
-        row.scrollLeft += e.deltaY;
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { target = row.scrollLeft; return; }   /* native sideways */
+        var dy = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? row.clientWidth : 1);
+        if (!dy || max() <= 1) return;
+        if (!raf) target = row.scrollLeft;
+        if ((dy < 0 && target <= 0.5) || (dy > 0 && target >= max() - 0.5)) return;      /* let the page go on */
         e.preventDefault();
+        go(target + dy * 1.1);
       }, { passive: false });
+      /* scrollbar / native swipes: keep the target in step when we're idle */
+      row.addEventListener("scroll", function () { if (!raf && !drag) target = row.scrollLeft; }, { passive: true });
+
+      row.querySelectorAll("img, a").forEach(function (el) { el.draggable = false; });
+      row.addEventListener("pointerdown", function (e) {
+        if (e.pointerType !== "mouse" || e.button !== 0) return;
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        drag = { x: e.clientX, left: row.scrollLeft, lastX: e.clientX, lastT: e.timeStamp, v: 0 };
+        moved = false;
+      });
+      window.addEventListener("pointermove", function (e) {
+        if (!drag) return;
+        var dx = e.clientX - drag.x;
+        if (!moved && Math.abs(dx) > 5) { moved = true; row.classList.add("is-dragging"); }
+        if (!moved) return;
+        var dt = Math.max(1, e.timeStamp - drag.lastT);
+        drag.v = 0.8 * ((drag.lastX - e.clientX) / dt) + 0.2 * drag.v;   /* px per ms */
+        drag.lastX = e.clientX; drag.lastT = e.timeStamp;
+        row.scrollLeft = clamp(drag.left - dx);
+      });
+      window.addEventListener("pointerup", function () {
+        if (!drag) return;
+        var v = drag.v; drag = null;
+        row.classList.remove("is-dragging");
+        target = row.scrollLeft;
+        if (moved) go(row.scrollLeft + v * 260);                        /* momentum */
+      });
+      /* swallow the click that ends a drag */
+      row.addEventListener("click", function (e) {
+        if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
+      }, true);
     });
   }
 
@@ -257,50 +335,74 @@
     document.body.appendChild(btn);
   }
 
-  /* ---- 11. footer overscroll: LORIASHVILI stretches up, SOFIYA rides up with it,
-             then it quickly springs back down. SOFIYA itself never scales. ---- */
+  /* ---- 11. footer overscroll: pulling past the bottom stretches LORIASHVILI
+             upward (SOFIYA + links ride on top of it); letting go springs it
+             back with a damped spring. One rAF loop drives everything, so the
+             motion stays continuous whatever the wheel / trackpad sends. ---- */
   function initFooterStretch() {
     var word = document.querySelector('[class$="foot-word"]');       /* LORIASHVILI */
-    /* SOFIYA + the social links ride up together so nothing gets covered */
     var risers = document.querySelectorAll('[class$="foot-sofiya"], [class$="foot-links"]');
     if (!word) return;
-    word.style.transformOrigin = "center bottom";
-    word.style.willChange = "transform";
-    risers.forEach(function (el) { el.style.transformOrigin = "center bottom"; el.style.willChange = "transform"; });
-    var baseH = word.getBoundingClientRect().height;
-    var cur = 0, active = false, relTimer = null;
-    function atBottom() {
-      return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    var MAX = 0.26;                       /* max extra height, as a share of the wordmark */
+    var all = [word].concat(Array.prototype.slice.call(risers));
+    all.forEach(function (el) { el.style.transformOrigin = "center bottom"; el.style.willChange = "transform"; });
+    var baseH = 0, pull = 0, x = 0, v = 0, raf = 0, lastInput = 0, touchY = null;
+
+    function atBottom() { return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2; }
+    /* rubber band: the further you pull, the harder it gets */
+    function goal() { return MAX * (1 - Math.exp(-pull / 420)); }
+    function paint() {
+      word.style.transform = "scaleY(" + (1 + x).toFixed(4) + ")";
+      var rise = "translateY(" + (-baseH * x).toFixed(2) + "px)";
+      risers.forEach(function (el) { el.style.transform = rise; });
     }
-    function apply(s, spring) {
-      var tr = spring ? "transform 0.9s cubic-bezier(0.17,1.12,0.28,1)" : "none";
-      word.style.transition = tr;
-      word.style.transform = "scaleY(" + (1 + s) + ")";
-      var rise = "translateY(" + (-(baseH * s)) + "px)";   /* rise exactly with the wordmark's top */
-      risers.forEach(function (el) { el.style.transition = tr; el.style.transform = rise; });
+    function frame(now) {
+      /* nothing new from the wheel for a moment = let go */
+      if (touchY === null && now - lastInput > 110) pull = 0;
+      var g = goal();
+      var k = pull > 0 ? 0.22 : 0.08, c = pull > 0 ? 0.62 : 0.76;   /* follow fast, return with a small bounce */
+      v = (v + (g - x) * k) * c;
+      x += v;
+      if (pull === 0 && Math.abs(x) < 0.0005 && Math.abs(v) < 0.0005) { x = 0; v = 0; paint(); raf = 0; return; }
+      paint();
+      raf = requestAnimationFrame(frame);
     }
-    function release() { active = false; cur = 0; apply(0, true); }
-    window.addEventListener("resize", function () { if (!active && cur === 0) baseH = word.getBoundingClientRect().height; });
+    function kick() {
+      if (!baseH) baseH = word.getBoundingClientRect().height;
+      if (!raf) raf = requestAnimationFrame(frame);
+    }
+    window.addEventListener("resize", function () { if (!raf) baseH = word.getBoundingClientRect().height; });
     window.addEventListener("wheel", function (e) {
       if (e.deltaY > 0 && atBottom()) {
-        active = true;
-        cur = Math.min(0.22, cur + e.deltaY * 0.0009);    /* a modest stretch, capped */
-        apply(cur, false);
-        clearTimeout(relTimer);
-        relTimer = setTimeout(release, 60);               /* stretch, then quickly drop back down */
-      } else if (active && e.deltaY < 0) {
-        clearTimeout(relTimer);
-        release();
+        pull = Math.min(pull + e.deltaY * (e.deltaMode === 1 ? 32 : 1), 2400);
+        lastInput = e.timeStamp || performance.now();
+        kick();
+      } else if (e.deltaY < 0 && pull > 0) {
+        pull = 0;
       }
     }, { passive: true });
-    /* touch: pull past the bottom on phones */
-    var startY = 0;
-    window.addEventListener("touchstart", function (e) { startY = e.touches[0].clientY; }, { passive: true });
+    window.addEventListener("touchstart", function (e) { touchY = e.touches[0].clientY; }, { passive: true });
     window.addEventListener("touchmove", function (e) {
-      var dy = startY - e.touches[0].clientY;
-      if (dy > 0 && atBottom()) { active = true; cur = Math.min(0.22, dy * 0.0013); apply(cur, false); }
+      if (touchY === null) return;
+      var dy = touchY - e.touches[0].clientY;
+      if (dy > 0 && atBottom()) { pull = dy * 1.6; kick(); }
     }, { passive: true });
-    window.addEventListener("touchend", function () { if (active) release(); }, { passive: true });
+    window.addEventListener("touchend", function () { touchY = null; pull = 0; }, { passive: true });
+  }
+
+  /* ---- 12. header colour: true red over the pink first screen,
+             difference blend everywhere below it ---- */
+  function initHeroHead() {
+    var head = document.querySelector(".d-head");
+    var hero = document.querySelector(".d-band--hero");
+    if (!head || !hero) return;
+    function upd() {
+      var bottom = hero.getBoundingClientRect().bottom;
+      head.classList.toggle("is-on-hero", bottom > head.offsetHeight * 0.6);
+    }
+    upd();
+    window.addEventListener("scroll", upd, { passive: true });
+    window.addEventListener("resize", upd);
   }
 
   /* ---- boot ---- */
@@ -315,6 +417,7 @@
     initClickThrough();
     initInclusive();
     initFooterStretch();
+    initHeroHead();
     document.querySelectorAll(".d-band--telegram, .m-telegram").forEach(initTrail);
   }
 
