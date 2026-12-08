@@ -7,6 +7,7 @@
    Environment variables
      STRIPE_SECRET_KEY      sk_test_… / sk_live_… (or a restricted key)
      STRIPE_WEBHOOK_SECRET  whsec_…   (optional: stock countdown)
+     SHIPPO_API_KEY         shippo_live_…  (optional: live carrier rates, see shippo.mjs)
      ADMIN_PASSWORD         password for /admin/
      GITHUB_TOKEN           fine-grained token, Contents: read & write
      GITHUB_REPO            owner/name   (default kgomasa2/loriashvili)
@@ -15,6 +16,7 @@
 import core from "../js/shop-core.js";
 import { stripe, StripeError, verifyWebhook, hmacHex, safeEqual } from "./stripe.mjs";
 import { getStorage, CONTENT_FILES, isUploadPath } from "./storage.mjs";
+import { liveRates, shippoConfigured } from "./shippo.mjs";
 
 const COOKIE = "lor_admin";
 const SESSION_DAYS = 30;
@@ -46,8 +48,9 @@ async function siteJSON(request, env, name) {
    POST /api/checkout  { items: [{ slug, qty }], country }
    Prices, weights and shipping are recomputed here from the
    site's own content — nothing the browser sends is trusted.
+   `quote` replaces the table's shipping quote (live carrier rates).
    ------------------------------------------------------------ */
-export function buildCheckoutParams({ shop, settings, items, country, origin }) {
+export function buildCheckoutParams({ shop, settings, items, country, origin, quote }) {
   const currency = core.currencyOf(settings);
   const bySlug = {};
   (shop.items || []).forEach((it) => { bySlug[it.slug] = it; });
@@ -72,7 +75,7 @@ export function buildCheckoutParams({ shop, settings, items, country, origin }) 
 
   country = String(country || "").toUpperCase();
   if (core.shippableCountries(settings).indexOf(country) < 0) return { error: "no_shipping", country };
-  const q = core.quote(settings, country, lines);
+  const q = quote || core.quote(settings, country, lines);
   if (!q.ok) return { error: "no_shipping", country };
 
   const https = /^https:/.test(origin);
@@ -118,22 +121,57 @@ export function buildCheckoutParams({ shop, settings, items, country, origin }) 
     allow_promotion_codes: true,
     success_url: `${origin}/shop/thanks/?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}/shop/?cart=open`,
-    metadata: { items: itemsMeta, country, weight_g: String(Math.round(q.weight)) },
+    metadata: { items: itemsMeta, country, weight_g: String(Math.round(q.weight)), shipping_source: q.source || "table" },
     payment_intent_data: { description: summary, metadata: { items: itemsMeta, country } }
   };
   return { params, quote: q, lines };
 }
 
-async function checkout(request, env) {
+/* The table in shipping.json decides WHERE we ship and is always the
+   fallback; with "liveRates" on and a Shippo key, the price comes from the
+   carrier instead. Free shipping (freeFrom) wins over both. */
+async function withLiveRates(env, settings, built) {
+  const q = built.quote;
+  if (!settings.liveRates || !shippoConfigured(env) || q.free) return { ...q, source: "table" };
+  const tableDays = q.methods[0] && q.methods[0].days;
+  const live = await liveRates(env, {
+    country: built.country, grams: q.weight, lines: built.lines,
+    currency: core.currencyOf(settings), fallbackDays: tableDays
+  });
+  if (live.methods) return { ...q, methods: live.methods, source: "shippo" };
+  console.error("shippo:", built.country, q.weight + "g", live.error, live.detail || "");
+  return { ...q, source: "table", liveError: live.error };
+}
+
+async function loadCart(request, env) {
   const body = await readJSON(request);
-  if (!body) return fail(400, "bad_request");
+  if (!body) return { response: fail(400, "bad_request") };
   let shop, settings;
   try {
     [shop, settings] = await Promise.all([siteJSON(request, env, "shop"), siteJSON(request, env, "shipping")]);
-  } catch (e) { return fail(502, "content_unavailable"); }
+  } catch (e) { return { response: fail(502, "content_unavailable") }; }
 
   const origin = env.SITE_URL || new URL(request.url).origin;
-  const built = buildCheckoutParams({ shop, settings, items: body.items, country: body.country, origin });
+  const args = { shop, settings, items: body.items, country: body.country, origin };
+  const built = buildCheckoutParams(args);
+  if (built.error) return { response: fail(400, built.error, built) };
+  built.country = String(body.country || "").toUpperCase();
+  const quote = await withLiveRates(env, settings, built);
+  return { args, quote };
+}
+
+/* POST /api/quote { items, country } -> what shipping will cost at checkout */
+async function quoteRoute(request, env) {
+  const cart = await loadCart(request, env);
+  if (cart.response) return cart.response;
+  const q = cart.quote;
+  return json({ ok: true, source: q.source, weight: q.weight, subtotal: q.subtotal, methods: q.methods });
+}
+
+async function checkout(request, env) {
+  const cart = await loadCart(request, env);
+  if (cart.response) return cart.response;
+  const built = buildCheckoutParams({ ...cart.args, quote: cart.quote });
   if (built.error) return fail(400, built.error, built);
   try {
     const session = await stripe(env, "POST", "/v1/checkout/sessions", built.params);
@@ -370,6 +408,7 @@ export async function handle(request, env) {
   const method = request.method;
   try {
     if (path === "/api/checkout" && method === "POST") return await checkout(request, env);
+    if (path === "/api/quote" && method === "POST") return await quoteRoute(request, env);
     if (path === "/api/stripe-webhook" && method === "POST") return await webhook(request, env);
 
     if (path.startsWith("/api/admin")) {

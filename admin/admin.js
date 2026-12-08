@@ -647,6 +647,8 @@
       h("div", { class: "grid3" },
         field("Вага товару, якщо не вказана, г", num(sh, "defaultWeight", { step: "1", oninput: retouch })),
         field("Вага упаковки, г", num(sh, "packagingWeight", { step: "1", oninput: retouch }), "Додається до кожного замовлення.")),
+      h("label", { class: "chk" }, h("input", { type: "checkbox", checked: !!sh.liveRates, onchange: function (e) { sh.liveRates = e.target.checked; touched(); } }),
+        "Живі тарифи перевізника (Shippo): ціну доставки рахує Colissimo для країни й ваги замовлення. Таблиці нижче — запасний варіант, якщо Shippo не відповів, і список країн, куди відправляємо."),
       h("div", { class: "f" }, h("span", { class: "f__l" }, "Не відправляємо в"), chips(sh.excludedCountries),
         button("Змінити список", function () {
           countryPicker("Країни, куди не відправляємо", sh.excludedCountries, {}, function (out) { sh.excludedCountries = out; touched(); render(); });

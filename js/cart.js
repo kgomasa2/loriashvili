@@ -196,6 +196,34 @@
     }
   }
 
+  /* ---------- live shipping price (POST /api/quote) ----------
+     One request per cart + country; while it is on its way the drawer shows
+     "calculating…", and if it fails the table price stays. */
+  var live = { key: "", done: false, methods: null, timer: 0 };
+  function liveQuote(c) {
+    var key = c + "|" + JSON.stringify(read());
+    if (live.key === key) return live;
+    clearTimeout(live.timer);
+    live = { key: key, done: false, methods: null, timer: 0 };
+    var mine = live;
+    var finish = function (methods) {
+      if (live !== mine) return;          // the cart changed meanwhile
+      mine.done = true; mine.methods = methods;
+      render();
+    };
+    // a short pause so that tapping + + + asks once
+    mine.timer = setTimeout(function () {
+      fetch("/api/quote", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ items: read(), country: c })
+      }).then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) { finish(d && d.ok && d.methods && d.methods.length ? d.methods : null); })
+        .catch(function () { finish(null); });
+    }, 250);
+    return mine;
+  }
+
   function daysText(d) {
     if (!Array.isArray(d) || !d.length) return "";
     var a = Math.min.apply(null, d), b = Math.max.apply(null, d);
@@ -243,18 +271,25 @@
       .sort(function (a, b) { return a.name.localeCompare(b.name); })
       .map(function (o) { return '<option value="' + o.code + '"' + (o.code === c ? ' selected' : '') + '>' + esc(o.name) + '</option>'; })
       .join("");
+    /* live carrier rates: the table gives the estimate, the server the real price */
+    var pending = false;
+    if (settings.liveRates && q.ok && !q.free && valid) {
+      var lq = liveQuote(c);
+      if (lq.methods) q.methods = lq.methods;
+      else pending = !lq.done;
+    }
     var best = q.ok ? q.methods[0] : null;
-    var shipLabel = best
+    var shipLabel = pending ? 'Shipping <small>calculating…</small>' : best
       ? esc(best.name) + (daysText(best.days) ? ' <small>' + esc(daysText(best.days)) + (q.methods.length > 1 ? " · more options at checkout" : "") + '</small>' : '')
       : 'We do not ship there yet';
 
     els.foot.innerHTML =
       '<div class="cart-row"><span>Subtotal</span><span>' + esc(money(q.subtotal)) + '</span></div>' +
       '<div class="cart-row cart-row--ship"><span>Ship to</span><span class="cart-ship"><select class="cart-select" aria-label="Shipping country">' + options + '</select></span></div>' +
-      '<div class="cart-row"><span class="cart-row__label">' + shipLabel + '</span><span>' + (best ? (best.price > 0 ? esc(money(best.price)) : "Free") : "—") + '</span></div>' +
-      '<div class="cart-row cart-row--total"><span>Total</span><span>' + esc(money(q.subtotal + (best ? best.price : 0))) + '</span></div>' +
+      '<div class="cart-row"><span class="cart-row__label">' + shipLabel + '</span><span>' + (pending ? "…" : best ? (best.price > 0 ? esc(money(best.price)) : "Free") : "—") + '</span></div>' +
+      '<div class="cart-row cart-row--total"><span>Total</span><span>' + (pending ? "…" : esc(money(q.subtotal + (best ? best.price : 0)))) + '</span></div>' +
       '<p class="cart__msg" role="status">' + esc(message) + '</p>' +
-      '<button type="button" class="cart__checkout" data-act="checkout"' + (best && valid && !busy ? '' : ' disabled') + '>' + (busy ? 'One moment…' : 'Checkout') + '</button>' +
+      '<button type="button" class="cart__checkout" data-act="checkout"' + (best && valid && !busy && !pending ? '' : ' disabled') + '>' + (busy ? 'One moment…' : 'Checkout') + '</button>' +
       '<p class="cart__fine">Secure payment by Stripe — card, Apple Pay, Google Pay.<br>Address is entered on the next step.</p>';
   }
 

@@ -26,6 +26,7 @@
 | `GITHUB_REPO` | `kgomasa2/loriashvili` (за замовчуванням) | ні |
 | `GITHUB_BRANCH` | `master` (за замовчуванням) | ні |
 | `STRIPE_WEBHOOK_SECRET` | `whsec_…` — лише якщо потрібен автоматичний облік залишків | ні |
+| `SHIPPO_API_KEY` | `shippo_live_…` — живі тарифи Colissimo через Shippo (вмикаються галочкою у вкладці «Доставка»); без ключа працює таблиця | ні |
 
 Після зміни змінних — **Deploys → Trigger deploy**, інакше функція їх не побачить.
 

@@ -4,6 +4,7 @@
   "defaultWeight": 200,
   "packagingWeight": 0,
   "freeFrom": null,
+  "liveRates": true,
   "excludedCountries": [
     "RU",
     "BY",
