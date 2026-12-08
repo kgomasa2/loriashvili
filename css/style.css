@@ -68,19 +68,19 @@ ul { list-style: none; }
    with one shared baseline and equal cap height), painted through a mask in
    the link's colour: no font-swap jump, every word on exactly one line.
    The link text stays in the DOM for screen readers (font-size 0). */
-.d-head__nav { position: absolute; left: 87.8rem; top: 1.4rem; display: flex; align-items: flex-start; gap: 1rem; z-index: 6; }
-.d-head__link { display: block; height: 3rem; font-size: 0; color: var(--red); background-color: currentColor; -webkit-mask: var(--word) 0 0 / 100% 100% no-repeat; mask: var(--word) 0 0 / 100% 100% no-repeat; }
+.d-head__nav { position: absolute; left: 87.8rem; top: 1.4rem; display: flex; align-items: flex-start; gap: 0.8rem; z-index: 6; }
+.d-head__link { display: block; height: 2.85rem; font-size: 0; color: var(--red); background-color: currentColor; -webkit-mask: var(--word) 0 0 / 100% 100% no-repeat; mask: var(--word) 0 0 / 100% 100% no-repeat; }
 .d-head__link:hover { opacity: 0.6; }
 .d-head__link--proj    { --word: url("/assets/nav/projects.svg"); aspect-ratio: 4.2257; }
 .d-head__link--shop    { --word: url("/assets/nav/shop.svg");     aspect-ratio: 2.4271; }
 .d-head__link--about   { --word: url("/assets/nav/about.svg");    aspect-ratio: 2.433; }
-.d-head__link--contact { --word: url("/assets/nav/contact.svg");  aspect-ratio: 5.2819; }
+.d-head__link--contact { --word: url("/assets/nav/contact.svg");  aspect-ratio: 6.4495; }
 /* cart: bag icon in the top-right corner (button injected by js/cart.js);
    inherits the header's difference blend so it reads like the nav links */
 .d-head__cart { position: absolute; left: 136.4rem; top: 0.3rem; width: 4rem; height: 4rem; padding: 0; background: none; border: 0; color: var(--red); cursor: pointer; pointer-events: auto; z-index: 6; }
 .d-head__cart:hover { opacity: 0.6; }
 .d-head__cart svg, .m-nav__cart svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.d-head__cart b, .m-nav__cart b { position: absolute; left: 0; right: 0; bottom: 8%; text-align: center; font-family: "Benzin", sans-serif; font-weight: 800; font-size: 1.7rem; letter-spacing: -0.05rem; line-height: 1; font-style: normal; }
+.d-head__cart b, .m-nav__cart b { position: absolute; left: 0; right: 0; bottom: 8%; text-align: center; font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 1.7rem; letter-spacing: -0.05rem; line-height: 1; font-style: normal; }
 .d-head__cart b:empty, .m-nav__cart b:empty { display: none; }
 .d-head__cart.bump, .m-nav__cart.bump { animation: cart-bump 0.35s ease; }
 @keyframes cart-bump { 40% { transform: scale(1.18); } }
@@ -126,7 +126,7 @@ ul { list-style: none; }
 .d-hero-bio { position: absolute; left: 14.1rem; top: 67.36rem; width: 124.5rem; font-family: var(--arial); font-size: 1.8rem; letter-spacing: -0.054rem; color: var(--red); text-align: center; line-height: 1.7rem; }
 
 /* ---------------- ABOUT ---------------- */
-.d-sofiya { position: absolute; left: 40.9rem; top: 82.2rem; font-family: "Casino", cursive; font-size: 22.139rem; letter-spacing: -0.443rem; line-height: 22.1rem; color: var(--red); text-transform: uppercase; white-space: nowrap; }
+.d-sofiya { position: absolute; left: 72rem; transform: translateX(-50%); top: 82.2rem; font-family: "Staatliches Dots", cursive; font-size: 22.139rem; letter-spacing: -0.443rem; line-height: 22.1rem; color: var(--red); text-transform: uppercase; white-space: nowrap; }
 .d-bio { position: absolute; left: 2.8rem; top: 100.1rem; width: 138.4rem; font-family: var(--arial); font-size: 1.8rem; letter-spacing: -0.054rem; color: var(--red); text-align: center; line-height: 1.7rem; }
 .d-fbp { position: absolute; }
 .d-fbp--about { left: 55.6rem; top: 104.6rem; width: 36.8rem; }
@@ -139,7 +139,7 @@ ul { list-style: none; }
 .d-exh { position: absolute; left: 45.5rem; top: 137.7rem; font-family: "Beau Rivage", cursive; font-size: 17.002rem; letter-spacing: -0.51rem; line-height: 22.8rem; color: var(--red); }
 .d-exh-list { position: absolute; left: 52.2rem; top: 154.9rem; width: 51.2rem; font-family: var(--arial); font-size: 1.8rem; letter-spacing: -0.054rem; color: var(--red); line-height: 1.5rem; text-align: center; }
 
-.d-h--about-label { left: 16.1rem; top: 178.4rem; font-family: "Casino", cursive; font-size: 5.481rem; letter-spacing: -0.11rem; line-height: 5.5rem; color: var(--yellow); text-transform: uppercase; }
+.d-h--about-label { left: 16.1rem; top: 178.4rem; font-family: "Staatliches Dots", cursive; font-size: 5.481rem; letter-spacing: -0.11rem; line-height: 5.5rem; color: var(--yellow); text-transform: uppercase; }
 .d-h--about-label i { left: 15rem; top: 0; color: var(--yellow); }
 
 /* ---------------- GARDEN (full-bleed swipeable carousel) ---------------- */
@@ -168,11 +168,11 @@ ul { list-style: none; }
 .d-p span::before { content: ""; position: absolute; left: -0.05em; right: -0.05em; top: calc(var(--ink-t) - 0.04em); height: calc(var(--ink-h) + 0.08em); background: var(--green); z-index: -1; transform: scaleX(0); transform-origin: center; transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .d-p span:hover::before, .d-p.active span::before { transform: scaleX(1); }
 .d-p.active { z-index: 6; }
-.d-p--boyz    { top: 283.07rem; font-family: "Benzin", sans-serif; font-weight: 800; font-size: 13.851rem; letter-spacing: -0.416rem; line-height: 19.1rem; }
+.d-p--boyz    { top: 283.07rem; font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 13.851rem; letter-spacing: -0.416rem; line-height: 19.1rem; }
 .d-p--only    { top: 297.27rem; font-family: "Bayon", sans-serif; font-size: 16.581rem; letter-spacing: -0.497rem; line-height: 13.3rem; }
 .d-p--japan   { top: 309.47rem; font-family: "Babylonica", cursive; font-size: 16.581rem; letter-spacing: -0.497rem; line-height: 13.3rem; }
-.d-p--ukraine { top: 321.37rem; font-family: "Cochin", serif; font-size: 16.452rem; letter-spacing: -0.494rem; line-height: 13.2rem; }
-.d-p--strip   { top: 336.37rem; font-family: "Casino", cursive; font-size: 17.383rem; letter-spacing: -0.521rem; line-height: 13.9rem; }
+.d-p--ukraine { top: 321.37rem; font-family: "Quattrocento", serif; font-size: 16.452rem; letter-spacing: -0.494rem; line-height: 13.2rem; }
+.d-p--strip   { top: 336.37rem; font-family: "Staatliches Dots", cursive; font-size: 17.383rem; letter-spacing: -0.521rem; line-height: 13.9rem; }
 .d-p--feet    { top: 347.27rem; font-family: "Beau Rivage", cursive; font-size: 20rem; letter-spacing: -0.6rem; line-height: 14rem; text-transform: none; }
 
 /* project preview photo (top-right, shown on heading hover) */
@@ -211,13 +211,13 @@ ul { list-style: none; }
 }
 .d-card:hover .d-card__ovals { opacity: 1; }
 .d-card__row   { display: flex; justify-content: space-between; align-items: baseline; gap: 1.2rem; padding: 2.2rem 2.2rem 0; }
-.d-card__name  { min-width: 0; max-width: 30rem; font-family: "Benzin", sans-serif; font-weight: 800; font-size: 3.481rem; letter-spacing: -0.104rem; line-height: 0.95; color: var(--red); text-transform: uppercase; overflow-wrap: break-word; }
-.d-card__price { flex: 0 0 auto; font-family: "Benzin", sans-serif; font-weight: 800; font-size: 3.481rem; letter-spacing: -0.104rem; line-height: 0.95; color: var(--red); }
+.d-card__name  { min-width: 0; max-width: 30rem; font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 3.481rem; letter-spacing: -0.104rem; line-height: 0.95; color: var(--red); text-transform: uppercase; overflow-wrap: break-word; }
+.d-card__price { flex: 0 0 auto; font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 3.481rem; letter-spacing: -0.104rem; line-height: 0.95; color: var(--red); }
 .d-card__foot  { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 1.2rem; padding: 1rem 2.2rem 2.2rem; }
 .d-card__meta  { display: flex; gap: 2.6rem; }
 .d-card__pub   { width: 12.3rem; font-family: var(--arial); font-size: 1.29rem; letter-spacing: -0.039rem; line-height: 1.2rem; color: var(--red); }
 .d-card__specs { width: 11rem;   font-family: var(--arial); font-size: 1.29rem; letter-spacing: -0.039rem; line-height: 1.2rem; color: var(--red); }
-.d-card__buy   { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; height: 5.6rem; padding: 0 2.6rem; background: #fff; color: var(--red); font-family: "Benzin", sans-serif; font-weight: 800; font-size: 2.6rem; letter-spacing: -0.078rem; line-height: 1; }
+.d-card__buy   { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; height: 5.6rem; padding: 0 2.6rem; background: #fff; color: var(--red); font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 2.6rem; letter-spacing: -0.078rem; line-height: 1; }
 .d-card__buy:hover { background: var(--red); color: #fff; }
 
 /* ---------------- TELEGRAM ---------------- */
@@ -261,7 +261,7 @@ ul { list-style: none; }
 .nl-pop__form  { width: 100%; margin-top: 24px; display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
 .nl-pop__input { width: 100%; height: 72px; border: 0; border-radius: 0; background: #fff; text-align: center; font-family: var(--arial); font-size: 16px; letter-spacing: -0.35px; color: var(--red); outline: none; }
 .nl-pop__input::placeholder { color: #9F9F9F; }
-.nl-pop__btn   { width: 100%; height: 72px; border: 0; border-radius: 0; background: var(--red); color: var(--green); font-family: "Benzin", sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.5px; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
+.nl-pop__btn   { width: 100%; height: 72px; border: 0; border-radius: 0; background: var(--red); color: var(--green); font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 22px; letter-spacing: -0.5px; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
 .nl-pop__btn:hover { background: #d81f2a; }
 
 
@@ -296,7 +296,7 @@ ul { list-style: none; }
   .m-ov__link--proj    { --word: url("/assets/nav/projects.svg"); aspect-ratio: 4.2257; }
   .m-ov__link--shop    { --word: url("/assets/nav/shop.svg");     aspect-ratio: 2.4271; }
   .m-ov__link--about   { --word: url("/assets/nav/about.svg");    aspect-ratio: 2.433; }
-  .m-ov__link--contact { --word: url("/assets/nav/contact.svg");  aspect-ratio: 5.2819; }
+  .m-ov__link--contact { --word: url("/assets/nav/contact.svg");  aspect-ratio: 6.4495; height: 5.25rem; } /* Panchang is wider: same width as before, fits 375px */
   .m-menu-overlay { gap: 0.6rem; }
   .m-ov__social { position: absolute; left: 0; right: 0; bottom: calc(3rem + env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 1.2rem; font-family: var(--arial); font-size: 1.7rem; color: var(--red); }
   .m-ov__social a { padding: 1rem 0.6rem; }
@@ -320,7 +320,7 @@ ul { list-style: none; }
 
   /* ABOUT */
   .m-about { background: var(--blue); padding: 3rem 2rem 4rem; color: var(--red); text-align: center; }
-  .m-sofiya { font-family: "Casino", cursive; font-size: 12rem; letter-spacing: -0.24rem; line-height: 0.85; color: var(--red); text-transform: uppercase; }
+  .m-sofiya { font-family: "Staatliches Dots", cursive; font-size: 12rem; letter-spacing: -0.24rem; line-height: 0.85; color: var(--red); text-transform: uppercase; }
   .m-about-oval { width: 14rem; height: 16.8rem; border-radius: 50%; overflow: hidden; margin: 1.5rem auto; position: relative; }
   .m-bio { font-family: var(--arial); font-size: 1.7rem; line-height: 0.95; }
   .m-fbp { width: 22rem; height: auto; margin: 2rem auto; }
@@ -339,11 +339,11 @@ ul { list-style: none; }
   .m-proj-label { display: block; font-family: "e-Ukraine Head", sans-serif; font-weight: 500; font-size: 3rem; letter-spacing: -0.24rem; color: var(--blue); text-transform: uppercase; margin-bottom: 2rem; }
   .m-p { color: var(--blue); text-transform: uppercase; line-height: 0.85; margin-bottom: 0.5rem; white-space: nowrap; }
   .m-p sup { font-family: "e-Ukraine Head", sans-serif; font-weight: 500; font-size: 0.28em; vertical-align: 0.9em; margin-left: 0.15em; }
-  .m-p--boyz    { font-family: "Benzin", sans-serif; font-weight: 800; font-size: 4.4rem; letter-spacing: -0.13rem; }
+  .m-p--boyz    { font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 4.4rem; letter-spacing: -0.13rem; }
   .m-p--only    { font-family: "Bayon", sans-serif; font-size: 4.9rem; letter-spacing: -0.15rem; }
   .m-p--japan   { font-family: "Babylonica", cursive; font-size: 6.5rem; }
-  .m-p--ukraine { font-family: "Cochin", serif; font-size: 4.3rem; letter-spacing: -0.14rem; }
-  .m-p--strip   { font-family: "Casino", cursive; font-size: 5.4rem; letter-spacing: -0.16rem; }
+  .m-p--ukraine { font-family: "Quattrocento", serif; font-size: 4.3rem; letter-spacing: -0.14rem; }
+  .m-p--strip   { font-family: "Staatliches Dots", cursive; font-size: 5.4rem; letter-spacing: -0.16rem; }
   .m-p--feet    { font-family: "Beau Rivage", cursive; font-size: 11rem; text-transform: none; margin-bottom: 0; }
 
   /* SHOP */
@@ -362,11 +362,11 @@ ul { list-style: none; }
   mask: var(--ovals-m-card) 0 0 / 100% 100% no-repeat; }
   .m-card:active .d-card__ovals { opacity: 1; }
   .m-card__row { display: flex; justify-content: space-between; align-items: baseline; padding: 1.5rem 1.5rem 0; }
-  .m-card__name, .m-card__price { font-family: "Benzin", sans-serif; font-weight: 800; font-size: 2.2rem; letter-spacing: -0.07rem; color: var(--red); text-transform: uppercase; }
+  .m-card__name, .m-card__price { font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 2.2rem; letter-spacing: -0.07rem; color: var(--red); text-transform: uppercase; }
   .m-card__foot { display: flex; justify-content: space-between; align-items: flex-end; padding: 1rem 1.5rem 1.5rem; }
   .m-card__pub { display: block; font-family: var(--arial); font-size: 1.3rem; color: var(--red); }
   .m-card__specs { display: block; font-family: var(--arial); font-size: 1.3rem; line-height: 1.25; color: var(--red); margin-top: 0.5rem; }
-  .m-card__buy { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; height: 4rem; padding: 0 1.6rem; background: #fff; color: var(--red); font-family: "Benzin", sans-serif; font-weight: 800; font-size: 1.9rem; line-height: 1; }
+  .m-card__buy { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; height: 4rem; padding: 0 1.6rem; background: #fff; color: var(--red); font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 1.9rem; line-height: 1; }
   .m-tg-check { position: relative; z-index: 2; }
   .m-telegram .tg-trail { width: 22rem; }
 

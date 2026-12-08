@@ -24,8 +24,8 @@
 
   var FILES = ["site", "projects", "shop", "shipping"];
   var FONTS = [
-    { id: "boyz", label: "Benzin" }, { id: "only", label: "Bayon" }, { id: "japan", label: "Babylonica" },
-    { id: "ukraine", label: "Cochin" }, { id: "strip", label: "Casino" }, { id: "feet", label: "Beau Rivage" }
+    { id: "boyz", label: "Panchang" }, { id: "only", label: "Bayon" }, { id: "japan", label: "Babylonica" },
+    { id: "ukraine", label: "Quattrocento" }, { id: "strip", label: "Staatliches Dots" }, { id: "feet", label: "Beau Rivage" }
   ];
   var LAYOUTS_SHOP = [["stack", "Стрічка — фото одне під одним"], ["grid", "Сітка — дві колонки"], ["offset", "Колаж зі зсувом"], ["standard", "Авто — вертикальні по два в ряд"]];
   var CURRENCIES = ["EUR", "USD", "GBP", "CHF", "PLN", "UAH", "JPY"];

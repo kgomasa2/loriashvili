@@ -15,7 +15,7 @@
 }
 
 /* heading + intro */
-.a-sofiya { position: absolute; left: 40.9rem; top: 11.4rem; font-family: "Casino", cursive; font-size: 22.139rem; letter-spacing: -0.443rem; line-height: 22.1rem; color: var(--red); text-transform: uppercase; white-space: nowrap; }
+.a-sofiya { position: absolute; left: 72rem; transform: translateX(-50%); top: 11.4rem; font-family: "Staatliches Dots", cursive; font-size: 22.139rem; letter-spacing: -0.443rem; line-height: 22.1rem; color: var(--red); text-transform: uppercase; white-space: nowrap; }
 .a-bio { position: absolute; left: 2.8rem; top: 29.3rem; width: 138.4rem; font-family: var(--arial); font-size: 1.8rem; letter-spacing: -0.054rem; color: var(--red); text-align: center; line-height: 1.7rem; }
 .a-fbp { position: absolute; left: 55.6rem; top: 33.8rem; width: 36.8rem; }
 
@@ -30,7 +30,7 @@
 .a-exh-list { position: absolute; left: 52.2rem; top: 92.6rem; width: 51.2rem; font-family: var(--arial); font-size: 1.8rem; letter-spacing: -0.054rem; color: var(--red); line-height: 1.5rem; text-align: center; }
 
 /* contact pill */
-.a-contact { position: absolute; left: 34.9rem; top: 142.7rem; width: 34.5rem; height: 11.9rem; display: flex; align-items: center; justify-content: center; background: var(--red); border-radius: 0; font-family: "Benzin", sans-serif; font-weight: 800; font-size: 3.14rem; letter-spacing: -0.094rem; color: var(--yellow); text-transform: uppercase; }
+.a-contact { position: absolute; left: 34.9rem; top: 142.7rem; width: 34.5rem; height: 11.9rem; display: flex; align-items: center; justify-content: center; background: var(--red); border-radius: 0; font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 3.14rem; letter-spacing: -0.094rem; color: var(--yellow); text-transform: uppercase; }
 .a-contact:hover { background: var(--green); }
 
 /* footer */
@@ -46,5 +46,5 @@
   .am-about { background: var(--yellow); }
   .am-about .m-sofiya { text-align: center; }
   .am-about .m-about-oval { margin: 2rem auto; }
-  .am-contact { display: flex; align-items: center; justify-content: center; width: 26rem; height: 6.4rem; margin: 3.5rem auto 0; background: var(--red); border-radius: 0; font-family: "Benzin", sans-serif; font-weight: 800; font-size: 2.6rem; letter-spacing: -0.08rem; color: var(--yellow); text-transform: uppercase; }
+  .am-contact { display: flex; align-items: center; justify-content: center; width: 26rem; height: 6.4rem; margin: 3.5rem auto 0; background: var(--red); border-radius: 0; font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 2.6rem; letter-spacing: -0.08rem; color: var(--yellow); text-transform: uppercase; }
 }

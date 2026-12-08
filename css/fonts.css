@@ -1,7 +1,7 @@
 /* ============================================================
    LORIASHVILI — font faces
    Exact families used in the Figma "trashbin" / Desktop-6 frame.
-   Self-hosted from /fonts. Google-licensed (OFL) + system-extracted.
+   OFL fonts are self-hosted from /fonts; Panchang comes from Fontshare's CDN.
    ============================================================ */
 
 /* Script — hero "Exhibitions", "Feet", about "Exhibitions" */
@@ -11,18 +11,31 @@
   font-weight: 400; font-display: swap;
 }
 
-/* Serif caps — project "FROM UKRAINE" */
+/* Serif caps — project "FROM UKRAINE" (Quattrocento, OFL — fonts/OFL-Quattrocento.txt) */
 @font-face {
-  font-family: "Cochin";
-  src: url("../fonts/Cochin-Regular.ttf") format("truetype");
+  font-family: "Quattrocento";
+  src: url("../fonts/Quattrocento-Regular.ttf") format("truetype");
   font-weight: 400 500; font-display: swap;
+  /* Cochin's vertical metrics, so baselines stay where they were */
+  ascent-override: 89.7%; descent-override: 25%; line-gap-override: 0%;
 }
 
-/* Heavy grotesque — nav, "4 THE BOYZ", CHIKEN WING, BUY, $60 */
+/* Wide heavy grotesque — "4 THE BOYZ", CHIKEN WING, BUY, $60.
+   Panchang (Fontshare, ITF Free Font License): free for commercial web use, but the
+   licence forbids putting the font file in a public repository, so it is served from
+   Fontshare's CDN instead of /fonts. If the URL ever 404s, take the current one from
+   https://api.fontshare.com/v2/css?f[]=panchang@800 */
 @font-face {
-  font-family: "Benzin";
-  src: url("../fonts/Benzin-ExtraBold.ttf") format("truetype");
+  font-family: "Panchang";
+  src: url("https://cdn.fontshare.com/wf/BBOB5VAX4DF6FK5U27HLFW2VBLISCNKC/MIAKLBXTHJJTUKTXLTZZ76B3RNR3JBSO/BYZ4XKAY33UX3C5BSZV4BEIU2HQF4PD7.woff2") format("woff2"),
+       url("https://cdn.fontshare.com/wf/BBOB5VAX4DF6FK5U27HLFW2VBLISCNKC/MIAKLBXTHJJTUKTXLTZZ76B3RNR3JBSO/BYZ4XKAY33UX3C5BSZV4BEIU2HQF4PD7.woff") format("woff");
   font-weight: 800; font-display: swap;
+  /* Panchang is ~11% wider than Benzin: scaled to 90% so words take Benzin's width and
+     every card, button and headline keeps its layout. The overrides are Benzin's
+     vertical metrics (76.2 / 23.8 / 37.7) divided by 0.9, because size-adjust scales
+     them too, so line boxes and baselines stay where they were. */
+  size-adjust: 90%;
+  ascent-override: 84.67%; descent-override: 26.44%; line-gap-override: 41.89%;
 }
 
 /* Pixel / dot variable — hero "SHOP", shop marquee "SHOp" (many weights) */
@@ -39,11 +52,15 @@
   font-weight: 400; font-display: swap;
 }
 
-/* Vegas display — "SOFIYA", "about", "STRIP STRIP" */
+/* Vegas marquee — "SOFIYA", "about", "STRIP STRIP".
+   Staatliches (OFL — fonts/OFL-Staatliches.txt) with bulb holes punched along every
+   stroke by tools/dot-font.py. */
 @font-face {
-  font-family: "Casino";
-  src: url("../fonts/Casino.ttf") format("truetype");
+  font-family: "Staatliches Dots";
+  src: url("../fonts/StaatlichesDots-Regular.woff2") format("woff2");
   font-weight: 400; font-display: swap;
+  /* Casino's vertical metrics, so baselines stay where they were */
+  ascent-override: 75%; descent-override: 25%; line-gap-override: 0%;
 }
 
 /* Grotesque light — hero "TELEGRAM", "CHECK MY TELEGRAM" */

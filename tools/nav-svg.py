@@ -1,7 +1,9 @@
 # Builds assets/nav/*.svg: header nav words as outlines on one shared baseline.
-# Usage: python3 tools/nav-svg.py . assets/nav   (needs fontTools + hb-shape from harfbuzz)
+# Usage: PANCHANG_TTF=/path/Panchang-Extrabold.ttf python3 tools/nav-svg.py . assets/nav
+#   (needs fontTools + hb-shape from harfbuzz). Panchang comes from fontshare.com and must
+#   NOT be committed (its licence forbids public repositories), hence the env var.
 # Prints the aspect ratios to copy into .d-head__link--* in css/style.css.
-import json, subprocess, sys
+import json, os, subprocess, sys
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 from fontTools.pens.svgPathPen import SVGPathPen
@@ -13,12 +15,12 @@ WORDS = [  # key, font, text, variations, tracking (em)
   ("projects", "fonts/EBGaramondSC08-Regular.otf", "PROJECTS", None, -0.03),
   ("shop",     "fonts/BitcountPropSingle-VF.ttf",  "SHOP",     "wght=800", -0.03),
   ("about",    "fonts/BeauRivage-Regular.ttf",     "About",    None, -0.03, 1.4),
-  ("contact",  "fonts/Benzin-ExtraBold.ttf",       "CONTACT",  None, -0.03),
+  ("contact",  os.environ["PANCHANG_TTF"],         "CONTACT",  None, -0.03),
 ]
 res = []
 for w in WORDS:
     key, path, text, var, track = w[:5]; size = w[5] if len(w) > 5 else 1.0
-    fp = f"{ROOT}/{path}"
+    fp = path if os.path.isabs(path) else f"{ROOT}/{path}"
     cmd = ["hb-shape", "--output-format=json", "--no-glyph-names", fp, text]
     if var: cmd.insert(1, f"--variations={var}")
     glyphs = json.loads(subprocess.check_output(cmd))

@@ -21,11 +21,11 @@
 
 /* project name (font per project) */
 .p-block__name { margin-top: 0.6rem; line-height: 1; color: var(--red); text-transform: uppercase; white-space: nowrap; }
-.p-block__name--boyz    { font-family: "Benzin", sans-serif; font-weight: 800; font-size: 8.3rem; letter-spacing: -0.249rem; }
+.p-block__name--boyz    { font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 8.3rem; letter-spacing: -0.249rem; }
 .p-block__name--only    { font-family: "Bayon", sans-serif; font-size: 9.5rem; letter-spacing: -0.285rem; }
 .p-block__name--japan   { font-family: "Babylonica", cursive; font-size: 10rem; letter-spacing: -0.3rem; text-transform: none; }
-.p-block__name--ukraine { font-family: "Cochin", serif; font-weight: 500; font-size: 8rem; letter-spacing: -0.24rem; }
-.p-block__name--strip   { font-family: "Casino", cursive; font-size: 9.2rem; letter-spacing: -0.276rem; }
+.p-block__name--ukraine { font-family: "Quattrocento", serif; font-weight: 500; font-size: 8rem; letter-spacing: -0.24rem; }
+.p-block__name--strip   { font-family: "Staatliches Dots", cursive; font-size: 9.2rem; letter-spacing: -0.276rem; }
 .p-block__name--feet    { font-family: "Beau Rivage", cursive; font-size: 14.7rem; letter-spacing: -0.441rem; text-transform: none; }
 
 /* bio (left) + specs (right) */
