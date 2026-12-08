@@ -130,6 +130,9 @@ select.in { appearance: none; -webkit-appearance: none; padding-right: 30px; bac
 /* ---- text lists ---- */
 .tl { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; align-items: flex-start; }
 .tl__row { display: flex; gap: 4px; align-self: stretch; }
+.tl__row--url { flex-wrap: wrap; padding-bottom: 6px; border-bottom: 1px solid rgba(0,0,0,.08); }
+.tl__row--url > :first-child { flex: 1 1 100%; }
+.tl__row--url > :nth-child(2) { flex: 1 1 0; min-width: 0; font-size: 12px; }
 .tl > .btn { order: -1; margin-bottom: 4px; }
 
 /* ---- shipping ---- */

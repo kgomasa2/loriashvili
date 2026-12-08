@@ -137,6 +137,11 @@ ul { list-style: none; }
 .d-media { position: absolute; left: 99.9rem; top: 124.8rem; font-family: "Bangers", cursive; font-size: 18.004rem; letter-spacing: -0.54rem; line-height: 19.2rem; color: var(--red); text-transform: uppercase; }
 .d-media-list { position: absolute; left: 99.9rem; top: 141.6rem; width: 41.6rem; font-family: var(--arial); font-size: 1.8rem; letter-spacing: -0.054rem; color: var(--red); line-height: 1.5rem; text-align: center; }
 .d-exh { position: absolute; left: 45.5rem; top: 137.7rem; font-family: "Beau Rivage", cursive; font-size: 17.002rem; letter-spacing: -0.51rem; line-height: 22.8rem; color: var(--red); }
+/* media / exhibition links: plain text until hovered */
+.d-media-list a, .a-media-list a, .d-exh-list a, .a-exh-list a, .m-list a { color: inherit; text-decoration: none; }
+.d-media-list a:hover, .a-media-list a:hover, .d-exh-list a:hover, .a-exh-list a:hover, .m-list a:hover,
+.d-media-list a:focus-visible, .a-media-list a:focus-visible, .d-exh-list a:focus-visible, .a-exh-list a:focus-visible, .m-list a:focus-visible {
+  text-decoration: underline; text-decoration-thickness: 0.1em; text-underline-offset: 0.15em; }
 .d-exh-list { position: absolute; left: 52.2rem; top: 154.9rem; width: 51.2rem; font-family: var(--arial); font-size: 1.8rem; letter-spacing: -0.054rem; color: var(--red); line-height: 1.5rem; text-align: center; }
 
 .d-h--about-label { left: 16.1rem; top: 178.4rem; font-family: "Staatliches Dots", cursive; font-size: 5.481rem; letter-spacing: -0.11rem; line-height: 5.5rem; color: var(--yellow); text-transform: uppercase; }

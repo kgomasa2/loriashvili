@@ -536,14 +536,15 @@
   /* =========================================================
      ABOUT
      ========================================================= */
-  function textList(arr, placeholder) {
+  function textList(arr, placeholder, withUrl) {
     var box = h("div", { class: "tl" });
     function draw() {
       box.innerHTML = "";
       arr.forEach(function (row, i) {
         if (typeof row !== "object" || !row) arr[i] = row = { text: String(row || "") };
-        box.appendChild(h("div", { class: "tl__row" },
+        box.appendChild(h("div", { class: "tl__row" + (withUrl ? " tl__row--url" : "") },
           text(row, "text", { placeholder: placeholder }),
+          withUrl ? text(row, "url", { placeholder: "https://… (посилання, необов'язково)" }) : null,
           button("↑", function () { if (move(arr, i, i - 1)) { touched(); draw(); } }, "btn--mini", { disabled: i === 0 }),
           button("↓", function () { if (move(arr, i, i + 1)) { touched(); draw(); } }, "btn--mini", { disabled: i === arr.length - 1 }),
           button("✕", function () { arr.splice(i, 1); touched(); draw(); }, "btn--mini btn--danger")));
@@ -570,7 +571,7 @@
           field("Telegram", text(site.links, "telegram", { placeholder: "https://t.me/…" })),
           field("OnlyFans", text(site.links, "onlyfans", { placeholder: "https://onlyfans.com/…" })))),
       h("div", { class: "col" },
-        card("Media", h("p", { class: "f__h" }, "Найновіше — зверху."), textList(site.media, "Dazed — My Book")),
+        card("Media", h("p", { class: "f__h" }, "Найновіше — зверху."), textList(site.media, "Dazed — My Book", true)),
         card("Exhibitions", h("p", { class: "f__h" }, "Найновіше — зверху."), textList(site.exhibitions, "Назва виставки — місце, дата")))));
   }
 

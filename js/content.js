@@ -43,7 +43,13 @@
     ul.innerHTML = "";
     items.forEach(function (t) {
       var li = document.createElement("li");
-      li.textContent = itemText(t);
+      var url = t && typeof t === "object" && /^https?:\/\//i.test(t.url || "") ? t.url : "";
+      if (url) {
+        var a = document.createElement("a");
+        a.href = url; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = itemText(t);
+        li.appendChild(a);
+      } else li.textContent = itemText(t);
       ul.appendChild(li);
     });
   }
