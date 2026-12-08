@@ -193,11 +193,13 @@ ul { list-style: none; }
 /* horizontally scrollable card carousel */
 .d-cards { position: absolute; top: 387.2rem; left: 4.85rem; width: 134.3rem; height: 63rem; padding: 1rem 0; display: flex; align-items: flex-start; gap: 1.2rem; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
 .d-cards::-webkit-scrollbar { display: none; }
-/* our own scrollbar under the cards (main.js): square grey thumb, draggable */
-.d-cards-bar { position: absolute; top: 450.2rem; left: 4.85rem; width: 134.3rem; height: 0.8rem; z-index: 2; cursor: pointer; touch-action: none; }
-.d-cards-bar[hidden] { display: none; }
-.d-cards-bar i { position: absolute; top: 0; left: 0; height: 100%; background: var(--grey); will-change: transform; }
-.d-cards-bar.is-dragging { cursor: grabbing; }
+/* arrows under the cards (main.js), left and right — the garden carousel's glyphs */
+.d-cards-nav { position: absolute; top: 450.4rem; z-index: 2; padding: 0.6rem; background: none; border: 0; color: var(--yellow); cursor: pointer; transition: opacity 0.2s ease; }
+.d-cards-nav svg { display: block; width: 6rem; height: auto; fill: currentColor; }
+.d-cards-nav--prev { left: 4.25rem; }
+.d-cards-nav--next { right: 4.25rem; }
+.d-cards-nav[hidden] { display: none; }
+.d-cards-nav:disabled { opacity: 0.35; cursor: default; }
 .d-cards.is-dragging, .d-cards.is-dragging * { cursor: grabbing !important; user-select: none; }
 /* card layout mirrors the shop-page card (Figma 169-495): cover on top,
    title + price row, then published/specs + white BUY pinned to the bottom */

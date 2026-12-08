@@ -311,7 +311,7 @@
         e.preventDefault();
         go(target + dy * 1.1);
       }, { passive: false });
-      /* scrollbar / native swipes: keep the target in step when we're idle */
+      /* native swipes: keep the target in step when we're idle */
       row.addEventListener("scroll", function () { if (!raf && !drag) target = row.scrollLeft; }, { passive: true });
 
       row.querySelectorAll("img, a").forEach(function (el) { el.draggable = false; });
@@ -343,48 +343,36 @@
         if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
       }, true);
 
-      /* custom scrollbar: square grey thumb under the row (the native one is
-         hidden — browsers round it and ignore the colour on macOS) */
-      var bar = document.createElement("div"), thumb = document.createElement("i"), bdrag = null;
-      bar.className = "d-cards-bar";
-      bar.setAttribute("aria-hidden", "true");
-      bar.appendChild(thumb);
-      row.parentNode.insertBefore(bar, row.nextSibling);
-      function thumbW() { return bar.clientWidth * Math.min(1, row.clientWidth / Math.max(1, row.scrollWidth)); }
-      function paint() {
-        var m = max();
-        bar.hidden = m <= 1;
-        var tw = thumbW();
-        thumb.style.width = tw + "px";
-        thumb.style.transform = "translateX(" + (m > 0 ? row.scrollLeft / m * (bar.clientWidth - tw) : 0) + "px)";
+      /* arrows under the row, left and right (same glyphs as the garden
+         carousel): one card per click, dimmed at either end */
+      var PREV = '<svg viewBox="0 0 596 374" aria-hidden="true"><path d="M596 0Q561 76 518 120Q475 164 415 187Q475 209 518 253.5Q561 298 596 374H579Q545 298 494 253Q443 208 372 187Q443 166 494 121Q545 76 579 0ZM224 0Q181 92 181 187Q181 282 224 374H207Q173 298 122 253Q71 208 0 187Q71 166 122 121Q173 76 207 0ZM319 179V195H171V179ZM506 0Q471 76 428 120Q385 164 325 187Q385 209 428 253.5Q471 298 506 374H489Q455 298 404 253Q353 208 282 187Q353 166 404 121Q455 76 489 0Z"/></svg>';
+      var NEXT = '<svg viewBox="0 0 596 374" aria-hidden="true"><path d="M0 0H17Q52 76 102.5 121Q153 166 224 187Q153 208 102.5 253Q52 298 17 374H0Q35 298 78 253.5Q121 209 181 187Q121 164 78 120Q35 76 0 0ZM372 0H389Q424 76 474.5 121Q525 166 596 187Q525 208 474.5 253Q424 298 389 374H372Q415 282 415 187Q415 92 372 0ZM277 179H425V195H277ZM90 0H107Q142 76 192.5 121Q243 166 314 187Q243 208 192.5 253Q142 298 107 374H90Q125 298 168 253.5Q211 209 271 187Q211 164 168 120Q125 76 90 0Z"/></svg>';
+      function arrow(dir, label, svg) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "d-cards-nav d-cards-nav--" + dir;
+        b.setAttribute("aria-label", label);
+        b.innerHTML = svg;
+        row.parentNode.insertBefore(b, row.nextSibling);
+        return b;
       }
-      function fromBar(clientX, grab) {
-        var r = bar.getBoundingClientRect(), tw = thumbW(), room = Math.max(1, r.width - tw);
-        return clamp((clientX - r.left - grab) / room * max());
+      var next = arrow("next", "Next books", NEXT), prev = arrow("prev", "Previous books", PREV);
+      function step() {
+        var c = row.querySelector(".d-card");
+        if (!c) return row.clientWidth * 0.8;
+        return c.offsetWidth + (parseFloat(getComputedStyle(row).columnGap) || 0);
+      }
+      prev.addEventListener("click", function () { go((raf ? target : row.scrollLeft) - step()); });
+      next.addEventListener("click", function () { go((raf ? target : row.scrollLeft) + step()); });
+      function paint() {
+        var m = max(), x = raf ? target : row.scrollLeft;
+        prev.hidden = next.hidden = m <= 1;
+        prev.disabled = x <= 1;
+        next.disabled = x >= m - 1;
       }
       row.addEventListener("scroll", paint, { passive: true });
       window.addEventListener("resize", paint);
       window.addEventListener("load", paint);
-      bar.addEventListener("pointerdown", function (e) {
-        if (e.button !== 0) return;
-        e.preventDefault();
-        var tr = thumb.getBoundingClientRect();
-        if (e.clientX >= tr.left && e.clientX <= tr.right) {
-          if (raf) { cancelAnimationFrame(raf); raf = 0; }
-          bdrag = { grab: e.clientX - tr.left };
-          bar.classList.add("is-dragging");
-          bar.setPointerCapture(e.pointerId);
-        } else {
-          go(fromBar(e.clientX, thumbW() / 2));        /* click on the track: glide there */
-        }
-      });
-      bar.addEventListener("pointermove", function (e) {
-        if (!bdrag) return;
-        row.scrollLeft = target = pos = fromBar(e.clientX, bdrag.grab);
-      });
-      function endBar() { bdrag = null; bar.classList.remove("is-dragging"); }
-      bar.addEventListener("pointerup", endBar);
-      bar.addEventListener("pointercancel", endBar);
       paint();
     });
   }
