@@ -28,6 +28,11 @@
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
   function specsHTML(s) { return esc(s).replace(/\r?\n/g, "<br>"); }
+  /* description: blank line = new paragraph, single newline = line break */
+  function descHTML(s) {
+    return String(s || "").split(/\r?\n\s*\r?\n/).filter(function (p) { return p.trim(); })
+      .map(function (p) { return "<p>" + specsHTML(p.trim()) + "</p>"; }).join("");
+  }
   function setText(el, t) { if (el && t != null) el.textContent = t; }
   function itemText(t) {
     if (t && typeof t === "object") return t.text != null ? t.text : (t.item != null ? t.item : "");
@@ -156,6 +161,9 @@
       if (!it) return;
       setText($(".d-card__price, .m-card__price", card), it.price);
       setText($(".d-card__name, .m-card__name", card), it.name);
+      setText($(".d-card__pub, .m-card__pub", card), it.publisher);
+      var sp = $(".d-card__specs, .m-card__specs", card);
+      if (sp && it.specs != null) sp.innerHTML = specsHTML(it.specs);
     });
   }
 
@@ -213,6 +221,7 @@
     $all(".si-price").forEach(function (e) { e.textContent = it.price; });
     $all(".si-specs").forEach(function (e) { e.innerHTML = specsHTML(it.specs); });
     $all(".si-pub").forEach(function (e) { e.textContent = it.publisher; });
+    $all(".si-desc").forEach(function (e) { e.innerHTML = descHTML(it.description); });
     $all(".si-hero").forEach(function (e) { if (it.hero) { e.src = abs(it.hero); e.alt = it.name; } });
     $all(".si-buy").forEach(function (e) {
       if (soldOut(it)) {

@@ -399,7 +399,7 @@
     var items = S.content.shop.items;
     append(main, pageHead("Товари", "Порядок у списку — порядок на сторінці магазину. Натисніть на товар, щоб редагувати.",
       button("+ Додати товар", function () {
-        items.unshift({ slug: "", name: "", amount: null, price: "", weight: null, stock: null, available: true, publisher: "", specs: "", cover: "", hero: "", url: "", galleryLayout: "stack", gallery: [], _new: true });
+        items.unshift({ slug: "", name: "", amount: null, price: "", weight: null, stock: null, available: true, publisher: "", specs: "", description: "", cover: "", hero: "", url: "", galleryLayout: "stack", gallery: [], _new: true });
         touched(); go("shop", 0);
       }, "btn--primary")));
     if (!items.length) main.appendChild(h("p", { class: "empty" }, "Товарів ще немає."));
@@ -435,7 +435,8 @@
         h("label", { class: "chk" }, h("input", { type: "checkbox", checked: it.available !== false, onchange: function (e) { it.available = e.target.checked; touched(); } }), "Товар у продажу (зніміть галочку, щоб тимчасово прибрати кнопку BUY)")),
       card("Опис",
         field("Видавець / підпис", text(it, "publisher", { placeholder: "published by PAPERWORK" })),
-        field("Характеристики", area(it, "specs", 5, { placeholder: "100 pages\nPerfect Bound\n5.82 X 8.26\nEdition of 100 copies" }), "Кожна характеристика з нового рядка.")),
+        field("Характеристики", area(it, "specs", 5, { placeholder: "100 pages\nPerfect Bound\n5.82 X 8.26\nEdition of 100 copies" }), "Кожна характеристика з нового рядка."),
+        field("Текст про книжку", area(it, "description", 8), "Показується на сторінці товару під характеристиками. Порожній рядок — новий абзац. Можна лишити порожнім.")),
       card("Адреса сторінки",
         field("sofiyaloriashvili…/shop/…/", slugIn = text(it, "slug", { disabled: !it._new, oninput: function () {} }),
           it._new ? "Створюється з назви. Після публікації адресу краще не міняти — на неї вже можуть бути посилання." : "Адресу опублікованого товару змінити не можна.")));
