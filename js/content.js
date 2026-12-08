@@ -164,6 +164,7 @@
       setText($(".d-card__pub, .m-card__pub", card), it.publisher);
       var sp = $(".d-card__specs, .m-card__specs", card);
       if (sp && it.specs != null) sp.innerHTML = specsHTML(it.specs);
+      setText($(".d-card__buy, .m-card__buy", card), soldOut(it) ? "SOLD" : "BUY");
     });
   }
 
@@ -234,6 +235,11 @@
         // BUY adds to the cart (js/cart.js listens for [data-cart-add])
         e.setAttribute("href", "#cart");
         e.setAttribute("data-cart-add", it.slug);
+      } else if (it.buyUrl) {
+        // sold by the publisher: BUY opens their shop
+        e.setAttribute("href", it.buyUrl);
+        e.setAttribute("target", "_blank");
+        e.setAttribute("rel", "noopener");
       } else if (SITE_EMAIL) {
         // no price set yet: order by e-mail, as before
         e.setAttribute("href", "mailto:" + SITE_EMAIL + "?subject=" + encodeURIComponent("Order: " + it.name));

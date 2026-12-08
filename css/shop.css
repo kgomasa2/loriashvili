@@ -35,6 +35,10 @@
 .s-card__name  { min-width: 0; max-width: 38rem; font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 4.34rem; letter-spacing: -0.13rem; line-height: 0.78; color: var(--red); text-transform: uppercase; overflow-wrap: break-word; }
 .s-card__price { flex: 0 0 auto; font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 4.34rem; letter-spacing: -0.13rem; line-height: 0.78; color: var(--red); }
 
+/* no price (sold by the publisher / sold out): the title may use the whole row */
+.s-card__price:empty { display: none; }
+.s-card__row:has(.s-card__price:empty) .s-card__name { max-width: none; }
+
 .s-card__foot { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 1.4rem; padding: 1rem 2.2rem 2.2rem; }
 .s-card__meta { display: flex; gap: 8rem; }
 .s-card__pub   { width: 15.3rem; font-family: var(--arial); font-size: 1.61rem; letter-spacing: -0.048rem; line-height: 1.5rem; color: var(--red); }
@@ -64,6 +68,7 @@
 .si-pub, .si-specs { font-family: var(--arial); font-size: 1.6rem; letter-spacing: -0.048rem; line-height: 1.12; color: var(--red); }
 .si-desc  { font-family: var(--arial); font-size: 1.4rem; letter-spacing: -0.02rem; line-height: 1.22; color: var(--red); }
 .si-desc:empty { display: none; }
+.si-price:empty, .si-specs:empty { display: none; }
 .si-desc p + p { margin-top: 0.7rem; }
 .si-actions { margin-top: auto; display: flex; gap: 1rem; }   /* BUY + BACK side by side: saves a row */
 .si-buy, .si-back { display: flex; align-items: center; justify-content: center; height: 6rem; padding: 0 2.4rem; font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 2.8rem; letter-spacing: -0.096rem; line-height: 1; text-transform: uppercase; transition: background 0.2s ease, color 0.2s ease; }

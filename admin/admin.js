@@ -399,7 +399,7 @@
     var items = S.content.shop.items;
     append(main, pageHead("Товари", "Порядок у списку — порядок на сторінці магазину. Натисніть на товар, щоб редагувати.",
       button("+ Додати товар", function () {
-        items.unshift({ slug: "", name: "", amount: null, price: "", weight: null, stock: null, available: true, publisher: "", specs: "", description: "", cover: "", hero: "", url: "", galleryLayout: "stack", gallery: [], _new: true });
+        items.unshift({ slug: "", name: "", amount: null, price: "", weight: null, stock: null, available: true, buyUrl: "", publisher: "", specs: "", description: "", cover: "", hero: "", url: "", galleryLayout: "stack", gallery: [], _new: true });
         touched(); go("shop", 0);
       }, "btn--primary")));
     if (!items.length) main.appendChild(h("p", { class: "empty" }, "Товарів ще немає."));
@@ -432,7 +432,8 @@
           field("Ціна, " + cur(), num(it, "amount", { nullable: true, placeholder: "60", step: "0.01" })),
           field("Вага, грамів", num(it, "weight", { nullable: true, placeholder: String(S.content.shipping.defaultWeight || 300), step: "1" }), "Від ваги залежить ціна доставки."),
           field("Залишок, шт.", num(it, "stock", { nullable: true, placeholder: "не рахувати", step: "1" }), "Порожньо — без обліку. 0 — «Sold out».")),
-        h("label", { class: "chk" }, h("input", { type: "checkbox", checked: it.available !== false, onchange: function (e) { it.available = e.target.checked; touched(); } }), "Товар у продажу (зніміть галочку, щоб тимчасово прибрати кнопку BUY)")),
+        h("label", { class: "chk" }, h("input", { type: "checkbox", checked: it.available !== false, onchange: function (e) { it.available = e.target.checked; touched(); } }), "Товар у продажу (зніміть галочку, щоб тимчасово прибрати кнопку BUY)"),
+        field("Купити у видавця (посилання)", text(it, "buyUrl", { placeholder: "https://…" }), "Якщо книжку продає видавець: лишіть ціну порожньою і вставте посилання — кнопка BUY відкриє його сайт.")),
       card("Опис",
         field("Видавець / підпис", text(it, "publisher", { placeholder: "published by PAPERWORK" })),
         field("Характеристики", area(it, "specs", 5, { placeholder: "100 pages\nPerfect Bound\n5.82 X 8.26\nEdition of 100 copies" }), "Кожна характеристика з нового рядка."),
