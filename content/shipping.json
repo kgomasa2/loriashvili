@@ -6,7 +6,8 @@
   "freeFrom": null,
   "excludedCountries": [
     "RU",
-    "BY"
+    "BY",
+    "US"
   ],
   "zones": [
     {
