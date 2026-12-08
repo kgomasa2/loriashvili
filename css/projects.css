@@ -2,8 +2,9 @@
    LORIASHVILI — Projects page (Figma "trashbin" node 149-773 / Desktop-8)
    Canvas 1440 wide, grey #B5B5B5.  Reuses css/style.css (vars, reset,
    .d-head, burger overlay).  1rem = 10 design px.
-   Vertical stack of full-width image blocks; the red plate with two
-   oval windows is the HOVER state of each block.
+   Listing: a stack of full-width cover photos, 1.2rem apart; each project's
+   title (in its own font) appears centred over the photo on hover.
+   The .p-block rules below are for the single project page (/projects/<slug>/).
    ============================================================ */
 
 /* ---------------- DESKTOP ---------------- */
@@ -11,7 +12,24 @@
 
 .p-title { text-align: center; padding: 12.5rem 0 0; font-family: "EB Garamond SC", serif; font-size: 19.6rem; letter-spacing: -1.568rem; line-height: 1; color: var(--red); text-transform: uppercase; }
 
-.p-list { margin-top: 2rem; }
+.p-list { margin-top: 3rem; }
+
+/* ---- listing: cover + hover title ---- */
+.p-item { width: 134.3rem; margin: 0 auto; }
+.p-item + .p-item { margin-top: 1.2rem; }
+.p-item__in { position: relative; display: block; height: 76.1rem; overflow: hidden; background: #d9d9d9; color: var(--red); }
+.p-item__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.p-item__name { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); margin: 0; padding: 0 2rem; text-align: center; line-height: 1; white-space: nowrap; text-transform: uppercase; color: var(--red); pointer-events: none; opacity: 0; transition: opacity 0.25s ease; }
+.p-item__in:hover .p-item__name, .p-item__in:focus-visible .p-item__name { opacity: 1; }
+/* touch screens have no hover: keep the titles visible */
+@media (hover: none) { .p-item__name { opacity: 1; } }
+/* same fonts as the home Projects band, scaled to the photo */
+.p-item__name--boyz    { font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 11.8rem; letter-spacing: -0.354rem; }
+.p-item__name--only    { font-family: "Bayon", sans-serif; font-size: 14.1rem; letter-spacing: -0.423rem; }
+.p-item__name--japan   { font-family: "Babylonica", cursive; font-size: 14.1rem; letter-spacing: -0.423rem; }
+.p-item__name--ukraine { font-family: "Quattrocento", serif; font-size: 14rem; letter-spacing: -0.42rem; }
+.p-item__name--strip   { font-family: "Staatliches Dots", cursive; font-size: 14.8rem; letter-spacing: -0.443rem; }
+.p-item__name--feet    { font-family: "Beau Rivage", cursive; font-size: 17rem; letter-spacing: -0.51rem; text-transform: none; }
 .p-block { position: relative; width: 134.3rem; margin: 0 auto; }
 .p-block + .p-block { margin-top: 9rem; }
 
@@ -53,6 +71,16 @@
   .p-frame { width: 100%; padding-bottom: 2rem; }
   .p-title { padding-top: 3rem; font-size: 8rem; letter-spacing: -0.32rem; }
   .p-list { margin-top: 1.5rem; }
+  .p-item { width: auto; margin: 0 1.5rem; }
+  .p-item + .p-item { margin-top: 1.5rem; }
+  .p-item__in { height: 24rem; }
+  .p-item__name { padding: 0 1rem; }
+  .p-item__name--boyz    { font-size: 3.8rem; letter-spacing: -0.11rem; }
+  .p-item__name--only    { font-size: 4.9rem; letter-spacing: -0.15rem; }
+  .p-item__name--japan   { font-size: 6.5rem; letter-spacing: 0; }
+  .p-item__name--ukraine { font-size: 4.3rem; letter-spacing: -0.14rem; }
+  .p-item__name--strip   { font-size: 5.4rem; letter-spacing: -0.16rem; }
+  .p-item__name--feet    { font-size: 11rem; letter-spacing: 0; }
   .p-block { width: 100%; padding: 0 1.5rem; }
   .p-block + .p-block { margin-top: 4rem; }
   .p-block__media { height: 24rem; }

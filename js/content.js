@@ -114,12 +114,12 @@
   /* ---- projects listing (/projects/), desktop + mobile ---- */
   function fontOf(p) { return esc(p.font || p.key || "boyz"); }
   function projectBlockHTML(p) {
-    var media = '<div class="p-block__media"><img src="' + esc(abs(p.image)) + '" alt="' + esc(p.title) + '" loading="lazy"></div>' +
-      '<h2 class="p-block__name p-block__name--' + fontOf(p) + '">' + esc(p.title) + '</h2>';
-    return '<article class="p-block">' +
-      (p.url ? '<a class="p-block__link" href="' + esc(p.url) + '">' + media + '</a>' : media) +
-      '<div class="p-block__foot"><p class="p-block__bio">' + esc(p.bio) + '</p>' +
-      '<p class="p-block__specs">' + specsHTML(p.specs) + '</p></div></article>';
+    /* cover photo; the title (in the project's own font) shows on hover */
+    var inner = '<img class="p-item__img" src="' + esc(abs(p.image)) + '" alt="" loading="lazy">' +
+      '<h2 class="p-item__name p-item__name--' + fontOf(p) + '">' + esc(p.title) + '</h2>';
+    return '<article class="p-item">' +
+      (p.url ? '<a class="p-item__in" href="' + esc(p.url) + '">' + inner + '</a>' : '<div class="p-item__in">' + inner + '</div>') +
+      '</article>';
   }
   function fillProjectList(projects) {
     if (!projects || !projects.items) return;
