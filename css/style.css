@@ -211,8 +211,8 @@ ul { list-style: none; }
 }
 .d-card:hover .d-card__ovals { opacity: 1; }
 .d-card__row   { display: flex; justify-content: space-between; align-items: baseline; gap: 1.2rem; padding: 2.2rem 2.2rem 0; }
-.d-card__name  { min-width: 0; max-width: 30rem; font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 3.481rem; letter-spacing: -0.104rem; line-height: 0.95; color: var(--red); text-transform: uppercase; overflow-wrap: break-word; }
-.d-card__price { flex: 0 0 auto; font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 3.481rem; letter-spacing: -0.104rem; line-height: 0.95; color: var(--red); }
+.d-card__name  { min-width: 0; max-width: 30rem; font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 3.481rem; letter-spacing: -0.104rem; line-height: 0.78; color: var(--red); text-transform: uppercase; overflow-wrap: break-word; }
+.d-card__price { flex: 0 0 auto; font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 3.481rem; letter-spacing: -0.104rem; line-height: 0.78; color: var(--red); }
 .d-card__foot  { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 1.2rem; padding: 1rem 2.2rem 2.2rem; }
 .d-card__meta  { display: flex; gap: 2.6rem; }
 .d-card__pub   { width: 12.3rem; font-family: var(--arial); font-size: 1.29rem; letter-spacing: -0.039rem; line-height: 1.2rem; color: var(--red); }
@@ -362,7 +362,7 @@ ul { list-style: none; }
   mask: var(--ovals-m-card) 0 0 / 100% 100% no-repeat; }
   .m-card:active .d-card__ovals { opacity: 1; }
   .m-card__row { display: flex; justify-content: space-between; align-items: baseline; padding: 1.5rem 1.5rem 0; }
-  .m-card__name, .m-card__price { font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 2.2rem; letter-spacing: -0.07rem; color: var(--red); text-transform: uppercase; }
+  .m-card__name, .m-card__price { font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 2.2rem; letter-spacing: -0.07rem; line-height: 0.78; color: var(--red); text-transform: uppercase; }
   .m-card__foot { display: flex; justify-content: space-between; align-items: flex-end; padding: 1rem 1.5rem 1.5rem; }
   .m-card__pub { display: block; font-family: var(--arial); font-size: 1.3rem; color: var(--red); }
   .m-card__specs { display: block; font-family: var(--arial); font-size: 1.3rem; line-height: 1.25; color: var(--red); margin-top: 0.5rem; }

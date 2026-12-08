@@ -32,8 +32,8 @@
 .s-card__link { display: flex; flex-direction: column; color: inherit; }
 .s-card__row  { display: flex; justify-content: space-between; align-items: baseline; gap: 1.4rem; padding: 2.2rem 2.2rem 0; }
 /* long titles wrap to a narrow column (up to ~3 lines) at full size — no shrinking */
-.s-card__name  { min-width: 0; max-width: 38rem; font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 4.34rem; letter-spacing: -0.13rem; line-height: 0.95; color: var(--red); text-transform: uppercase; overflow-wrap: break-word; }
-.s-card__price { flex: 0 0 auto; font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 4.34rem; letter-spacing: -0.13rem; line-height: 0.95; color: var(--red); }
+.s-card__name  { min-width: 0; max-width: 38rem; font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 4.34rem; letter-spacing: -0.13rem; line-height: 0.78; color: var(--red); text-transform: uppercase; overflow-wrap: break-word; }
+.s-card__price { flex: 0 0 auto; font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 4.34rem; letter-spacing: -0.13rem; line-height: 0.78; color: var(--red); }
 
 .s-card__foot { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 1.4rem; padding: 1rem 2.2rem 2.2rem; }
 .s-card__meta { display: flex; gap: 8rem; }
@@ -58,7 +58,7 @@
 .si-hero  { display: block; width: 100%; height: 100%; object-fit: cover; }
 .si-info  { min-width: 0; display: flex; flex-direction: column; gap: 3rem; padding: 2.2rem; background: var(--grey); }
 .si-head  { display: flex; flex-direction: column; gap: 1.6rem; }
-.si-name  { font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 6rem; letter-spacing: -0.18rem; line-height: 0.92; color: var(--red); text-transform: uppercase; overflow-wrap: break-word; }
+.si-name  { font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 6rem; letter-spacing: -0.18rem; line-height: 0.78; color: var(--red); text-transform: uppercase; overflow-wrap: break-word; }
 .si-price { font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 4.34rem; letter-spacing: -0.13rem; line-height: 1; color: var(--red); }
 .si-meta  { display: flex; flex-direction: column; gap: 1.4rem; }
 .si-pub, .si-specs { font-family: var(--arial); font-size: 1.8rem; letter-spacing: -0.054rem; line-height: 1.12; color: var(--red); }
