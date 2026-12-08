@@ -8,6 +8,7 @@
      STRIPE_SECRET_KEY      sk_test_… / sk_live_… (or a restricted key)
      STRIPE_WEBHOOK_SECRET  whsec_…   (optional: stock countdown)
      SHIPPO_API_KEY         shippo_live_…  (optional: live carrier rates, see shippo.mjs)
+     KIT_API_KEY            Kit v4 API key (newsletter sign-up, see newsletter.mjs)
      ADMIN_PASSWORD         password for /admin/
      GITHUB_TOKEN           fine-grained token, Contents: read & write
      GITHUB_REPO            owner/name   (default kgomasa2/loriashvili)
@@ -17,6 +18,7 @@ import core from "../js/shop-core.js";
 import { stripe, StripeError, verifyWebhook, hmacHex, safeEqual } from "./stripe.mjs";
 import { getStorage, CONTENT_FILES, isUploadPath } from "./storage.mjs";
 import { liveRates, shippoConfigured } from "./shippo.mjs";
+import { subscribe } from "./newsletter.mjs";
 
 const COOKIE = "lor_admin";
 const SESSION_DAYS = 30;
@@ -181,6 +183,24 @@ async function checkout(request, env) {
     console.error("checkout:", e.message);
     return fail(502, "stripe_error", { message: e.message });
   }
+}
+
+/* ------------------------------------------------------------
+   POST /api/subscribe  { email }   newsletter pop-up -> Kit
+   "website" is a field no person sees: whoever fills it in is a bot,
+   and gets the same answer as everybody else.
+   ------------------------------------------------------------ */
+async function subscribeRoute(request, env) {
+  if (!sameOrigin(request)) return fail(403, "bad_origin");
+  const body = await readJSON(request);
+  if (!body) return fail(400, "bad_request");
+  if (body.website) return json({ ok: true });
+  const out = await subscribe(env, body.email, env.SITE_URL || new URL(request.url).origin);
+  if (out.ok) return json({ ok: true });
+  if (out.error === "invalid_email") return fail(400, "invalid_email");
+  if (out.error === "not_configured") return fail(503, "newsletter_not_configured");
+  console.error("newsletter:", out.error, out.status || "", out.detail || "");
+  return fail(502, "newsletter_error");
 }
 
 /* ------------------------------------------------------------
@@ -409,6 +429,7 @@ export async function handle(request, env) {
   try {
     if (path === "/api/checkout" && method === "POST") return await checkout(request, env);
     if (path === "/api/quote" && method === "POST") return await quoteRoute(request, env);
+    if (path === "/api/subscribe" && method === "POST") return await subscribeRoute(request, env);
     if (path === "/api/stripe-webhook" && method === "POST") return await webhook(request, env);
 
     if (path.startsWith("/api/admin")) {

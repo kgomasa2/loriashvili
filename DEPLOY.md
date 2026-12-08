@@ -27,6 +27,8 @@
 | `GITHUB_BRANCH` | `master` (за замовчуванням) | ні |
 | `STRIPE_WEBHOOK_SECRET` | `whsec_…` — лише якщо потрібен автоматичний облік залишків | ні |
 | `SHIPPO_API_KEY` | `shippo_live_…` — живі тарифи Colissimo через Shippo (вмикаються галочкою у вкладці «Доставка»); без ключа працює таблиця | ні |
+| `KIT_API_KEY` | ключ API v4 з Kit (kit.com → Settings → Developer) — попап розсилки зберігає адреси в Kit | для розсилки |
+| `KIT_FORM_ID` | номер форми в Kit, до якої додавати нових підписників | ні |
 
 Після зміни змінних — **Deploys → Trigger deploy**, інакше функція їх не побачить.
 

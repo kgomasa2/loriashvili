@@ -233,8 +233,10 @@
         '<p class="nl-pop__text">Since I keep getting banned from social media, leave me your email so I can still reach you — about new books, work, or upcoming shows.<br>XX</p>' +
         '<form class="nl-pop__form" novalidate>' +
           '<input class="nl-pop__input" type="email" placeholder="Your email" autocomplete="email" required>' +
+          '<input class="nl-pop__hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
           '<button class="nl-pop__btn" type="submit">Continue</button>' +
         '</form>' +
+        '<p class="nl-pop__msg" role="status"></p>' +
       '</div>';
     document.body.appendChild(wrap);
     document.body.style.overflow = "hidden";
@@ -255,8 +257,25 @@
       e.preventDefault();
       var input = wrap.querySelector(".nl-pop__input");
       if (!input.value || input.validity.typeMismatch || !input.validity.valid) { input.focus(); return; }
-      /* no backend yet — acknowledge and dismiss */
-      close();
+      var btn = wrap.querySelector(".nl-pop__btn"), msg = wrap.querySelector(".nl-pop__msg");
+      if (btn.disabled) return;
+      btn.disabled = true; btn.textContent = "One moment…"; msg.textContent = "";
+      var retry = function (text) { btn.disabled = false; btn.textContent = "Continue"; msg.textContent = text; };
+      fetch("/api/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: input.value.trim(), website: wrap.querySelector(".nl-pop__hp").value })
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, data: d }; });
+      }).then(function (res) {
+        if (res.ok) {
+          wrap.querySelector(".nl-pop__form").style.display = "none";
+          msg.textContent = "Thank you — you are on the list. XX";
+          msg.classList.add("nl-pop__msg--done");
+          setTimeout(close, 2200);
+        } else if (res.data.error === "invalid_email") { retry("This e-mail does not look right."); input.focus(); }
+        else retry("Could not save your e-mail right now. Please try again later.");
+      }).catch(function () { retry("No connection. Please try again."); });
     });
   }
 
