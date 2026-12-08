@@ -475,6 +475,38 @@
     window.addEventListener("resize", upd);
   }
 
+  /* ---- 13. rubber-band colour: pulling past the top (or bottom) shows the
+             root background, so keep <html> the colour of whatever is at that
+             edge of the screen (pink hero on the homepage, green shop, …)
+             instead of the body's yellow ---- */
+  function initEdgeColour() {
+    var root = document.documentElement, last = "", queued = false;
+    function opaqueAt(y) {
+      var els = document.elementsFromPoint(window.innerWidth / 2, y);
+      for (var i = 0; i < els.length; i++) {
+        var c = getComputedStyle(els[i]).backgroundColor;
+        var m = c.match(/rgba?\(([^)]+)\)/);
+        if (!m) continue;
+        var a = m[1].split(",");
+        if (a.length < 4 || parseFloat(a[3]) === 1) return c;
+      }
+      return "";
+    }
+    function upd() {
+      queued = false;
+      var max = root.scrollHeight - window.innerHeight;
+      var nearTop = window.scrollY < max / 2;
+      var c = opaqueAt(nearTop ? 1 : window.innerHeight - 1);
+      if (c && c !== last) { root.style.backgroundColor = c; last = c; }
+    }
+    function q() { if (!queued) { queued = true; requestAnimationFrame(upd); } }
+    upd();
+    window.addEventListener("scroll", q, { passive: true });
+    window.addEventListener("resize", q);
+    window.addEventListener("load", q);
+    document.addEventListener("transitionend", q);   // e.g. the mobile header fading to pink
+  }
+
   /* ---- boot ---- */
   function boot() {
     document.querySelectorAll("[data-scramble]").forEach(initScramble);
@@ -487,6 +519,7 @@
     initClickThrough();
     initFooterStretch();
     initHeroHead();
+    initEdgeColour();
     document.querySelectorAll(".d-band--telegram, .m-telegram").forEach(initTrail);
   }
 
