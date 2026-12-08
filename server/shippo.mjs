@@ -19,6 +19,7 @@
 const API = "https://api.goshippo.com";
 const TIMEOUT_MS = 8000;
 const CACHE_MS = 6 * 60 * 60 * 1000;
+const FAIL_CACHE_MS = 20 * 60 * 1000;        // do not ask again at once for a country the carrier refused
 const MAX_PARCEL_G = 30000;
 
 const DEFAULT_FROM = { name: "Sofiya Loriashvili", street1: "1 rue de Rivoli", city: "Paris", zip: "75001", country: "FR", phone: "+33140000000" };
@@ -67,9 +68,10 @@ function sender(env) {
 }
 
 function shipmentBody(env, { country, countryName, grams, lines, currency }) {
-  /* no sample address: the country's own name as the city, no postcode —
-     the carrier prices by country, and if it refuses, the table is used */
-  const d = DEST[country] || [countryName || country, ""];
+  /* no sample address: the country's own name as the city and a dummy
+     postcode (Colissimo insists on one) — the carrier prices by country,
+     and if it refuses, the table is used */
+  const d = DEST[country] || [countryName || country, "00000"];
   const from = sender(env);
   const body = {
     address_from: { ...from, state: from.state || "" },
@@ -111,7 +113,9 @@ export async function liveRates(env, { country, countryName, grams, lines, curre
 
   const key = [country, Math.round(grams), currency].join("|");
   const hit = cache.get(key);
-  if (hit && Date.now() - hit.at < CACHE_MS) return { methods: hit.methods, cached: true };
+  if (hit && Date.now() - hit.at < (hit.methods ? CACHE_MS : FAIL_CACHE_MS)) {
+    return hit.methods ? { methods: hit.methods, cached: true } : { error: "no_rate", detail: "(cached)" };
+  }
 
   const carriers = String(env.SHIPPO_CARRIERS || "colissimo").toLowerCase().split(",").map((s) => s.trim()).filter(Boolean);
   const ctl = new AbortController();
@@ -156,9 +160,13 @@ export async function liveRates(env, { country, countryName, grams, lines, curre
     .slice(0, 3);
 
   if (!methods.length) {
-    const msgs = (data.messages || []).map((m) => `${m.source || ""}: ${m.text || ""}`).join(" | ");
+    /* only what our own carriers said: Shippo also reports every carrier that does not apply */
+    const msgs = (data.messages || [])
+      .filter((m) => carriers.some((c) => String(m.source || "").toLowerCase().indexOf(c) >= 0))
+      .map((m) => `${m.source}: ${m.text || ""}`).filter((v, i, a) => a.indexOf(v) === i).join(" | ");
     const others = (data.rates || []).map((r) => r.provider).filter((v, i, a) => a.indexOf(v) === i).join(",");
-    return { error: "no_rate", detail: (`status=${data.status || "?"} carriers=[${others}] ${msgs}`).slice(0, 800) };
+    cache.set(key, { at: Date.now(), methods: null });
+    return { error: "no_rate", detail: (`status=${data.status || "?"} rates from [${others}] ${msgs}`).slice(0, 400) };
   }
   cache.set(key, { at: Date.now(), methods });
   return { methods };
