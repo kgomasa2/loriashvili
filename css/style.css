@@ -171,8 +171,9 @@ ul { list-style: none; }
    boxes overlap on purpose, the ink boxes barely do. */
 .d-p span { position: relative; display: inline-block; cursor: pointer; pointer-events: none; --ink-t: 0.12em; --ink-h: 0.76em; }
 .d-p span::after { content: ""; position: absolute; left: -0.05em; right: -0.05em; top: calc(var(--ink-t) - 0.03em); height: calc(var(--ink-h) + 0.06em); pointer-events: auto; }
-.d-p span::before { content: ""; position: absolute; left: -0.05em; right: -0.05em; top: calc(var(--ink-t) - 0.04em); height: calc(var(--ink-h) + 0.08em); background: var(--green); z-index: -1; transform: scaleX(0); transform-origin: center; transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.d-p span:hover::before, .d-p.active span::before { transform: scaleX(1); }
+.d-p span::before { content: ""; position: absolute; left: -0.05em; right: -0.05em; top: calc(var(--ink-t) - 0.04em); height: calc(var(--ink-h) + 0.08em); background: var(--green); z-index: -1; transform: scaleX(0); transform-origin: center; transition: none; }
+/* the plate grows in; leaving, it is gone at once (no slow shrink behind the next one) */
+.d-p span:hover::before, .d-p.active span::before { transform: scaleX(1); transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .d-p.active { z-index: 6; }
 .d-p--boyz    { top: 283.07rem; font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 13.851rem; letter-spacing: -0.416rem; line-height: 19.1rem; }
 .d-p--only    { top: 297.27rem; font-family: "Bayon", sans-serif; font-size: 16.581rem; letter-spacing: -0.497rem; line-height: 13.3rem; }
