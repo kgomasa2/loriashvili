@@ -20,16 +20,18 @@
   ascent-override: 89.7%; descent-override: 25%; line-gap-override: 0%;
 }
 
-/* Wide heavy grotesque — "4 THE BOYZ", CHIKEN WING, BUY, $60.
+/* Wide bold grotesque — "4 THE BOYZ", CHIKEN WING, BUY, $60.
    Panchang (Fontshare, ITF Free Font License): free for commercial web use, but the
    licence forbids putting the font file in a public repository, so it is served from
    Fontshare's CDN instead of /fonts. If the URL ever 404s, take the current one from
-   https://api.fontshare.com/v2/css?f[]=panchang@800 */
+   https://api.fontshare.com/v2/css?f[]=panchang@700 */
 @font-face {
   font-family: "Panchang";
-  src: url("https://cdn.fontshare.com/wf/BBOB5VAX4DF6FK5U27HLFW2VBLISCNKC/MIAKLBXTHJJTUKTXLTZZ76B3RNR3JBSO/BYZ4XKAY33UX3C5BSZV4BEIU2HQF4PD7.woff2") format("woff2"),
-       url("https://cdn.fontshare.com/wf/BBOB5VAX4DF6FK5U27HLFW2VBLISCNKC/MIAKLBXTHJJTUKTXLTZZ76B3RNR3JBSO/BYZ4XKAY33UX3C5BSZV4BEIU2HQF4PD7.woff") format("woff");
-  font-weight: 800; font-display: swap;
+  src: url("https://cdn.fontshare.com/wf/47WQXPVBB5FZSBSKG7EM3GTGOVFM5BBT/ODED7M7ROA7KYKTD3MYSN4KKO6JVXBQE/EE3DYKUPHF3W5SWXFO53CRP5KMNTTNTH.woff2") format("woff2"),
+       url("https://cdn.fontshare.com/wf/47WQXPVBB5FZSBSKG7EM3GTGOVFM5BBT/ODED7M7ROA7KYKTD3MYSN4KKO6JVXBQE/EE3DYKUPHF3W5SWXFO53CRP5KMNTTNTH.woff") format("woff");
+  /* Panchang Bold (700): Extrabold's counters clog up at card sizes. Claims every
+     weight so the site's font-weight: 800 rules use it as-is, never synthesised. */
+  font-weight: 100 900; font-display: swap;
   /* Panchang is ~11% wider than Benzin: scaled to 90% so words take Benzin's width and
      every card, button and headline keeps its layout. The overrides are Benzin's
      vertical metrics (76.2 / 23.8 / 37.7) divided by 0.9, because size-adjust scales

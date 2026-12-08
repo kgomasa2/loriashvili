@@ -74,7 +74,7 @@ ul { list-style: none; }
 .d-head__link--proj    { --word: url("/assets/nav/projects.svg"); aspect-ratio: 4.2257; }
 .d-head__link--shop    { --word: url("/assets/nav/shop.svg");     aspect-ratio: 2.4271; }
 .d-head__link--about   { --word: url("/assets/nav/about.svg");    aspect-ratio: 2.433; }
-.d-head__link--contact { --word: url("/assets/nav/contact.svg");  aspect-ratio: 6.4495; }
+.d-head__link--contact { --word: url("/assets/nav/contact.svg");  aspect-ratio: 6.3273; }
 /* cart: bag icon in the top-right corner (button injected by js/cart.js);
    inherits the header's difference blend so it reads like the nav links */
 .d-head__cart { position: absolute; left: 136.4rem; top: 0.3rem; width: 4rem; height: 4rem; padding: 0; background: none; border: 0; color: var(--red); cursor: pointer; pointer-events: auto; z-index: 6; }
@@ -296,7 +296,7 @@ ul { list-style: none; }
   .m-ov__link--proj    { --word: url("/assets/nav/projects.svg"); aspect-ratio: 4.2257; }
   .m-ov__link--shop    { --word: url("/assets/nav/shop.svg");     aspect-ratio: 2.4271; }
   .m-ov__link--about   { --word: url("/assets/nav/about.svg");    aspect-ratio: 2.433; }
-  .m-ov__link--contact { --word: url("/assets/nav/contact.svg");  aspect-ratio: 6.4495; height: 5.25rem; } /* Panchang is wider: same width as before, fits 375px */
+  .m-ov__link--contact { --word: url("/assets/nav/contact.svg");  aspect-ratio: 6.3273; height: 5.25rem; } /* Panchang is wider: same width as before, fits 375px */
   .m-menu-overlay { gap: 0.6rem; }
   .m-ov__social { position: absolute; left: 0; right: 0; bottom: calc(3rem + env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 1.2rem; font-family: var(--arial); font-size: 1.7rem; color: var(--red); }
   .m-ov__social a { padding: 1rem 0.6rem; }

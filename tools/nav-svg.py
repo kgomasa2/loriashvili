@@ -1,5 +1,5 @@
 # Builds assets/nav/*.svg: header nav words as outlines on one shared baseline.
-# Usage: PANCHANG_TTF=/path/Panchang-Extrabold.ttf python3 tools/nav-svg.py . assets/nav
+# Usage: PANCHANG_TTF=/path/Panchang-Bold.ttf python3 tools/nav-svg.py . assets/nav
 #   (needs fontTools + hb-shape from harfbuzz). Panchang comes from fontshare.com and must
 #   NOT be committed (its licence forbids public repositories), hence the env var.
 # Prints the aspect ratios to copy into .d-head__link--* in css/style.css.
