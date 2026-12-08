@@ -144,7 +144,7 @@
     var url = esc(it.url || "#");
     return '<article class="s-card' + (soldOut(it) ? ' is-sold' : '') + '">' +
       '<a class="s-card__link" href="' + url + '">' +
-        '<div class="s-card__media"><img src="' + esc(abs(it.cover)) + '" alt="' + esc(it.name) + '" loading="lazy"><span class="s-card__ovals"></span></div>' +
+        '<div class="s-card__media"><img src="' + esc(abs(it.cover)) + '" alt="' + esc(it.name) + '" loading="lazy"></div>' +
         '<div class="s-card__row"><h3 class="s-card__name">' + esc(it.name) + '</h3><span class="s-card__price">' + esc(it.price) + '</span></div>' +
       '</a>' +
       '<div class="s-card__foot"><div class="s-card__meta">' +

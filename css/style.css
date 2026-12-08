@@ -18,10 +18,6 @@
 
   /* plate with two oval windows (hover on cards / project blocks).
      Vector SVG mask: crisp anti-aliased edges at any size. */
-  --ovals-card: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cmask id='m'%3E%3Crect width='1000' height='1000' fill='white'/%3E%3Cellipse cx='300' cy='500' rx='217' ry='452'/%3E%3Cellipse cx='700' cy='500' rx='217' ry='452'/%3E%3C/mask%3E%3Crect width='1000' height='1000' mask='url(%23m)'/%3E%3C/svg%3E");
-  --ovals-wide: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cmask id='m'%3E%3Crect width='1000' height='1000' fill='white'/%3E%3Cellipse cx='288' cy='500' rx='217' ry='453'/%3E%3Cellipse cx='719' cy='500' rx='217' ry='453'/%3E%3C/mask%3E%3Crect width='1000' height='1000' mask='url(%23m)'/%3E%3C/svg%3E");
-  --ovals-m-card: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cmask id='m'%3E%3Crect width='1000' height='1000' fill='white'/%3E%3Cellipse cx='300' cy='500' rx='280' ry='450'/%3E%3Cellipse cx='700' cy='500' rx='280' ry='450'/%3E%3C/mask%3E%3Crect width='1000' height='1000' mask='url(%23m)'/%3E%3C/svg%3E");
-  --ovals-m-wide: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cmask id='m'%3E%3Crect width='1000' height='1000' fill='white'/%3E%3Cellipse cx='290' cy='500' rx='220' ry='440'/%3E%3Cellipse cx='710' cy='500' rx='220' ry='440'/%3E%3C/mask%3E%3Crect width='1000' height='1000' mask='url(%23m)'/%3E%3C/svg%3E");
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -212,11 +208,6 @@ ul { list-style: none; }
 .d-card__media { position: relative; width: 100%; height: 39.8rem; overflow: hidden; flex: 0 0 auto; }
 .d-card__media img { width: 100%; height: 100%; object-fit: cover; }
 /* hover overlay: yellow plate with two oval windows cut through to the photo */
-.d-card__ovals { position: absolute; inset: 0; background: var(--yellow); opacity: 0; transition: opacity 0.25s ease; pointer-events: none;
-  -webkit-mask: var(--ovals-card) 0 0 / 100% 100% no-repeat;
-  mask: var(--ovals-card) 0 0 / 100% 100% no-repeat;
-}
-.d-card:hover .d-card__ovals { opacity: 1; }
 .d-card__row   { display: flex; justify-content: space-between; align-items: baseline; gap: 1.2rem; padding: 2.2rem 2.2rem 0; }
 .d-card__name  { min-width: 0; max-width: 30rem; font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 3.481rem; letter-spacing: -0.104rem; line-height: 0.78; color: var(--red); text-transform: uppercase; overflow-wrap: break-word; }
 .d-card__price { flex: 0 0 auto; font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 3.481rem; letter-spacing: -0.104rem; line-height: 0.78; color: var(--red); }
@@ -369,10 +360,6 @@ ul { list-style: none; }
   .m-card { flex: 0 0 82%; scroll-snap-align: start; background: var(--grey); }
   .m-card__media { position: relative; width: 100%; height: 26rem; overflow: hidden; }
   .m-card__media img { width: 100%; height: 100%; object-fit: cover; }
-  .m-card__media .d-card__ovals { position: absolute; inset: 0; background: var(--yellow); opacity: 0; transition: opacity 0.25s ease; pointer-events: none;
-    -webkit-mask: var(--ovals-m-card) 0 0 / 100% 100% no-repeat;
-  mask: var(--ovals-m-card) 0 0 / 100% 100% no-repeat; }
-  .m-card:active .d-card__ovals { opacity: 1; }
   .m-card__row { display: flex; justify-content: space-between; align-items: baseline; padding: 1.5rem 1.5rem 0; }
   .m-card__name, .m-card__price { font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 2.2rem; letter-spacing: -0.07rem; line-height: 0.78; color: var(--red); text-transform: uppercase; }
   .m-card__foot { display: flex; justify-content: space-between; align-items: flex-end; padding: 1rem 1.5rem 1.5rem; }

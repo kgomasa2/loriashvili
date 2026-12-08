@@ -22,12 +22,6 @@
 .s-card__media img { width: 100%; height: 100%; object-fit: cover; }
 
 /* hover: red plate with two oval windows over the cover */
-.s-card__ovals {
-  position: absolute; inset: 0; background: var(--red); opacity: 0; transition: opacity 0.25s ease; pointer-events: none;
-  -webkit-mask: var(--ovals-wide) 0 0 / 100% 100% no-repeat;
-  mask: var(--ovals-wide) 0 0 / 100% 100% no-repeat;
-}
-.s-card:hover .s-card__ovals { opacity: 1; }
 
 .s-card__link { display: flex; flex-direction: column; color: inherit; }
 .s-card__row  { display: flex; justify-content: space-between; align-items: baseline; gap: 1.4rem; padding: 2.2rem 2.2rem 0; }
@@ -92,11 +86,6 @@
 
   .s-card { width: 100%; height: auto; }
   .s-card__media { height: 26rem; }
-  .s-card__ovals {
-    -webkit-mask: var(--ovals-m-wide) 0 0 / 100% 100% no-repeat;
-  mask: var(--ovals-m-wide) 0 0 / 100% 100% no-repeat;
-  }
-  .s-card:active .s-card__ovals { opacity: 1; }
   .s-card__row  { padding: 1.5rem 1.5rem 0; }
   .s-card__foot { padding: 1rem 1.5rem 1.5rem; }
   .s-card__name, .s-card__price { font-size: 2.4rem; letter-spacing: -0.07rem; }
