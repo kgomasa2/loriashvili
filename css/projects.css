@@ -59,7 +59,8 @@
 /* ---- clickable listing block ---- */
 .p-block__link { display: block; color: inherit; }
 
-/* ---- individual project page ---- */
+/* ---- individual project page: no big PROJECTS title, the cover starts under the header ---- */
+.p-list.pd-top { margin-top: 0; padding-top: 10rem; }
 .pd-gallery { display: flex; flex-direction: column; align-items: center; gap: 3rem; margin-top: 6rem; }
 .pd-gallery img { display: block; width: 134.3rem; height: auto; }
 .pd-gallery img.port { width: 58rem; }
@@ -94,6 +95,7 @@
   .p-block__foot { display: flex; justify-content: space-between; gap: 1.5rem; margin-top: 1rem; }
   .p-block__bio { width: auto; flex: 1; line-height: 1.15; }
   .p-block__specs { position: static; width: 11rem; flex: 0 0 auto; line-height: 1.15; }
+  .p-list.pd-top { padding-top: 1.5rem; }
   /* individual project page: single column — bio, then specs below */
   .pd-hero .p-block__foot { flex-direction: column; align-items: flex-start; gap: 0.8rem; }
   .pd-hero .p-block__specs { width: auto; }
