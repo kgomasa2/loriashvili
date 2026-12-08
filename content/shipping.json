@@ -1,71 +1,204 @@
 {
   "currency": "EUR",
   "shipsFrom": "FR",
-  "defaultWeight": 300,
-  "packagingWeight": 50,
+  "defaultWeight": 200,
+  "packagingWeight": 0,
   "freeFrom": null,
-  "excludedCountries": ["RU", "BY"],
+  "excludedCountries": [
+    "RU",
+    "BY"
+  ],
   "zones": [
     {
       "name": "France",
-      "countries": ["FR", "MC"],
+      "countries": [
+        "FR",
+        "MC"
+      ],
       "methods": [
         {
-          "name": "La Poste — tracked letter",
-          "days": [2, 4],
+          "name": "Colissimo — home delivery",
+          "days": [
+            2,
+            4
+          ],
           "rates": [
-            { "upTo": 250, "price": 5 },
-            { "upTo": 500, "price": 7 },
-            { "upTo": 1000, "price": 9 },
-            { "upTo": 2000, "price": 11 }
+            {
+              "upTo": 250,
+              "price": 8.01
+            },
+            {
+              "upTo": 500,
+              "price": 9.02
+            },
+            {
+              "upTo": 750,
+              "price": 10.06
+            },
+            {
+              "upTo": 1000,
+              "price": 10.91
+            },
+            {
+              "upTo": 2000,
+              "price": 12.24
+            }
           ]
         }
       ]
     },
     {
       "name": "European Union",
-      "countries": ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"],
+      "countries": [
+        "AT",
+        "BE",
+        "BG",
+        "HR",
+        "CY",
+        "CZ",
+        "DK",
+        "EE",
+        "FI",
+        "DE",
+        "GR",
+        "HU",
+        "IE",
+        "IT",
+        "LV",
+        "LT",
+        "LU",
+        "MT",
+        "NL",
+        "PL",
+        "PT",
+        "RO",
+        "SK",
+        "SI",
+        "ES",
+        "SE"
+      ],
       "methods": [
         {
-          "name": "La Poste — tracked international",
-          "days": [4, 8],
+          "name": "Colissimo — international",
+          "days": [
+            4,
+            8
+          ],
           "rates": [
-            { "upTo": 250, "price": 9 },
-            { "upTo": 500, "price": 13 },
-            { "upTo": 1000, "price": 19 },
-            { "upTo": 2000, "price": 24 }
+            {
+              "upTo": 250,
+              "price": 10.93
+            },
+            {
+              "upTo": 500,
+              "price": 11.04
+            },
+            {
+              "upTo": 750,
+              "price": 13.38
+            },
+            {
+              "upTo": 1000,
+              "price": 13.43
+            },
+            {
+              "upTo": 2000,
+              "price": 14.36
+            }
           ]
         }
       ]
     },
     {
       "name": "Europe (non-EU)",
-      "countries": ["GB", "CH", "NO", "IS", "LI", "UA", "MD", "RS", "BA", "ME", "MK", "AL", "XK", "AD", "SM", "VA", "GI", "FO", "GG", "JE", "IM"],
+      "countries": [
+        "GB",
+        "CH",
+        "NO",
+        "IS",
+        "LI",
+        "UA",
+        "MD",
+        "RS",
+        "BA",
+        "ME",
+        "MK",
+        "AL",
+        "XK",
+        "AD",
+        "SM",
+        "VA",
+        "GI",
+        "FO",
+        "GG",
+        "JE",
+        "IM"
+      ],
       "methods": [
         {
-          "name": "La Poste — tracked international",
-          "days": [5, 12],
+          "name": "Colissimo — international",
+          "days": [
+            5,
+            12
+          ],
           "rates": [
-            { "upTo": 250, "price": 10 },
-            { "upTo": 500, "price": 15 },
-            { "upTo": 1000, "price": 22 },
-            { "upTo": 2000, "price": 28 }
+            {
+              "upTo": 250,
+              "price": 16.41
+            },
+            {
+              "upTo": 500,
+              "price": 16.52
+            },
+            {
+              "upTo": 750,
+              "price": 20.08
+            },
+            {
+              "upTo": 1000,
+              "price": 20.15
+            },
+            {
+              "upTo": 2000,
+              "price": 22.16
+            }
           ]
         }
       ]
     },
     {
       "name": "Rest of the world",
-      "countries": ["*"],
+      "countries": [
+        "*"
+      ],
       "methods": [
         {
-          "name": "La Poste — tracked international",
-          "days": [7, 20],
+          "name": "Colissimo — international",
+          "days": [
+            7,
+            20
+          ],
           "rates": [
-            { "upTo": 250, "price": 12 },
-            { "upTo": 500, "price": 18 },
-            { "upTo": 1000, "price": 30 },
-            { "upTo": 2000, "price": 40 }
+            {
+              "upTo": 250,
+              "price": 32.15
+            },
+            {
+              "upTo": 500,
+              "price": 32.28
+            },
+            {
+              "upTo": 750,
+              "price": 35.6
+            },
+            {
+              "upTo": 1000,
+              "price": 35.65
+            },
+            {
+              "upTo": 2000,
+              "price": 48.8
+            }
           ]
         }
       ]
