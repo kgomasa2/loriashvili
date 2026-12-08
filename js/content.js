@@ -231,15 +231,16 @@
         e.classList.add("is-sold");
         e.removeAttribute("href");
         e.removeAttribute("data-cart-add");
+      } else if (it.buyUrl) {
+        // sold by the publisher: BUY opens their shop (the price shown is theirs)
+        e.setAttribute("href", it.buyUrl);
+        e.setAttribute("target", "_blank");
+        e.setAttribute("rel", "noopener");
+        e.removeAttribute("data-cart-add");
       } else if (Number(it.amount) > 0) {
         // BUY adds to the cart (js/cart.js listens for [data-cart-add])
         e.setAttribute("href", "#cart");
         e.setAttribute("data-cart-add", it.slug);
-      } else if (it.buyUrl) {
-        // sold by the publisher: BUY opens their shop
-        e.setAttribute("href", it.buyUrl);
-        e.setAttribute("target", "_blank");
-        e.setAttribute("rel", "noopener");
       } else if (SITE_EMAIL) {
         // no price set yet: order by e-mail, as before
         e.setAttribute("href", "mailto:" + SITE_EMAIL + "?subject=" + encodeURIComponent("Order: " + it.name));

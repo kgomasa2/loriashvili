@@ -63,7 +63,8 @@
     return s !== null && s <= 0;
   }
   function isBuyable(item) {
-    return !!item && Number(item.amount) > 0 && !isSoldOut(item);
+    /* buyUrl = sold by the publisher on their own site, never through our cart */
+    return !!item && !item.buyUrl && Number(item.amount) > 0 && !isSoldOut(item);
   }
 
   function excluded(settings) {

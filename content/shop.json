@@ -56,8 +56,8 @@
     {
       "slug": "fairytales",
       "name": "FAIRYTALES FOR THE NIGHT",
-      "amount": null,
-      "price": "",
+      "amount": 50,
+      "price": "€50",
       "weight": 300,
       "stock": null,
       "available": true,
@@ -175,8 +175,8 @@
     {
       "slug": "only_u_and_me",
       "name": "ONLY U AND ME",
-      "amount": null,
-      "price": "",
+      "amount": 15,
+      "price": "€15",
       "weight": 300,
       "stock": null,
       "available": true,

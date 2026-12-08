@@ -433,7 +433,7 @@
           field("Вага, грамів", num(it, "weight", { nullable: true, placeholder: String(S.content.shipping.defaultWeight || 300), step: "1" }), "Від ваги залежить ціна доставки."),
           field("Залишок, шт.", num(it, "stock", { nullable: true, placeholder: "не рахувати", step: "1" }), "Порожньо — без обліку. 0 — «Sold out».")),
         h("label", { class: "chk" }, h("input", { type: "checkbox", checked: it.available !== false, onchange: function (e) { it.available = e.target.checked; touched(); } }), "Товар у продажу (зніміть галочку, щоб тимчасово прибрати кнопку BUY)"),
-        field("Купити у видавця (посилання)", text(it, "buyUrl", { placeholder: "https://…" }), "Якщо книжку продає видавець: лишіть ціну порожньою і вставте посилання — кнопка BUY відкриє його сайт.")),
+        field("Купити у видавця (посилання)", text(it, "buyUrl", { placeholder: "https://…" }), "Якщо книжку продає видавець: вставте посилання — кнопка BUY відкриє його сайт, а не корзину. Ціну можна вписати, як у видавця: вона лише показується.")),
       card("Опис",
         field("Видавець / підпис", text(it, "publisher", { placeholder: "published by PAPERWORK" })),
         field("Характеристики", area(it, "specs", 5, { placeholder: "100 pages\nPerfect Bound\n5.82 X 8.26\nEdition of 100 copies" }), "Кожна характеристика з нового рядка."),
