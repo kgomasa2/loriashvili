@@ -68,7 +68,7 @@
 .si-buy, .si-back { display: flex; align-items: center; justify-content: center; height: 6rem; padding: 0 2.4rem; font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 2.8rem; letter-spacing: -0.096rem; line-height: 1; text-transform: uppercase; transition: background 0.2s ease, color 0.2s ease; }
 .si-buy   { flex: 1 1 auto; background: #fff; color: var(--red); cursor: pointer; }
 .si-buy:hover { background: var(--red); color: #fff; }
-.si-back  { background: transparent; color: var(--red); font-size: 1.6rem; letter-spacing: -0.048rem; height: 6rem; box-shadow: inset 0 0 0 0.2rem var(--red); }
+.si-back  { background: transparent; color: var(--red); box-shadow: inset 0 0 0 0.2rem var(--red); }
 .si-back:hover { background: var(--red); color: var(--grey); }
 
 /* desktop scattered gallery — positions set inline per image */
@@ -109,7 +109,7 @@
   .si-desc { font-size: 1.6rem; }
   .si-buy { height: 5.6rem; font-size: 2.6rem; }
   .si-actions { flex-direction: column; }
-  .si-back { height: 4.4rem; font-size: 1.6rem; }
+  .si-back { height: 5.6rem; font-size: 2.6rem; }
   .s-foot-links a { padding: 1rem 0.6rem; }
   .s-foot-links { gap: 0.8rem; padding-top: 6rem; font-size: 1.7rem; }
   .si-m-gallery { display: flex; flex-direction: column; gap: 1.5rem; padding: 0 1.5rem; margin-top: 1.5rem; }
