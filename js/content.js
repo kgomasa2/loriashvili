@@ -161,19 +161,28 @@
     var html = items.map(shopCardHTML).join("");
     $all(".s-grid").forEach(function (g) { g.innerHTML = html; });
   }
-  /* decorative shop cards on the homepage: keep name + price in sync */
+  /* homepage book row: the whole catalogue (sold-out last), each card a link —
+     the cover cut out of its photo on grey, name / price / specs on red */
+  function homeCardHTML(it, k) {
+    var url = esc(it.url || "#");
+    return '<a class="' + k + '-card' + (soldOut(it) ? ' is-sold' : '') + '" href="' + url + '">' +
+      '<span class="' + k + '-card__media"><img src="' + esc(abs(it.cutout || it.cover || it.hero)) + '" alt="' + esc(it.name) + '" loading="lazy" draggable="false"></span>' +
+      '<span class="' + k + '-card__info">' +
+        '<span class="' + k + '-card__name">' + esc(it.name) + '</span>' +
+        '<span class="' + k + '-card__price">' + esc(it.price) + '</span>' +
+        '<span class="' + k + '-card__specs">' + specsHTML(it.specs || "") + '</span>' +
+        '<span class="' + k + '-card__buy">' + (soldOut(it) ? 'SOLD' : 'BUY') + '</span>' +
+      '</span></a>';
+  }
   function fillHomeCards(shop) {
     if (!shop || !shop.items) return;
-    $all(".d-card[data-href], .m-card[data-href]").forEach(function (card) {
-      var slug = (card.getAttribute("data-href") || "").split("/").filter(Boolean).pop();
-      var it = shop.items.filter(function (x) { return x.slug === slug; })[0];
-      if (!it) return;
-      setText($(".d-card__price, .m-card__price", card), it.price);
-      setText($(".d-card__name, .m-card__name", card), it.name);
-      setText($(".d-card__pub, .m-card__pub", card), it.publisher);
-      var sp = $(".d-card__specs, .m-card__specs", card);
-      if (sp && it.specs != null) sp.innerHTML = specsHTML(it.specs);
-      setText($(".d-card__buy, .m-card__buy", card), soldOut(it) ? "SOLD" : "BUY");
+    var items = shop.items.filter(function (it) { return !soldOut(it); })
+      .concat(shop.items.filter(soldOut));
+    [["d", ".d-cards"], ["m", ".m-cards"]].forEach(function (p) {
+      $all(p[1]).forEach(function (row) {
+        row.innerHTML = items.map(function (it) { return homeCardHTML(it, p[0]); }).join("");
+        row.dispatchEvent(new Event("scroll"));   // main.js re-checks its arrows
+      });
     });
   }
 

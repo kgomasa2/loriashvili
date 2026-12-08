@@ -201,24 +201,20 @@ ul { list-style: none; }
 .d-cards-nav[hidden] { display: none; }
 .d-cards-nav:disabled { opacity: 0.35; cursor: default; }
 .d-cards.is-dragging, .d-cards.is-dragging * { cursor: grabbing !important; user-select: none; }
-/* card layout mirrors the shop-page card (Figma 169-495): cover on top,
-   title + price row, then published/specs + white BUY pinned to the bottom */
-.d-card { position: relative; flex: 0 0 53.5rem; width: 53.5rem; height: 60rem; background: var(--grey); cursor: pointer; display: flex; flex-direction: column; }
-/* green ring drawn outside the box so the grey plate never shrinks on hover */
+/* book card: the cover, cut out of its photo, on a grey plate; name (serif),
+   price, specs and a full-width grey BUY on red. Four fill the row. */
+.d-card { position: relative; flex: 0 0 32.675rem; width: 32.675rem; height: 61rem; background: var(--red); color: var(--grey); display: flex; flex-direction: column; -webkit-user-drag: none; }
+/* green ring drawn outside the box so the card never shrinks on hover */
 .d-card:hover { box-shadow: 0 0 0 0.7rem var(--green); }
-.d-card__link { display: flex; flex-direction: column; color: inherit; }
-.d-card__media { position: relative; width: 100%; height: 39.8rem; overflow: hidden; flex: 0 0 auto; }
-.d-card__media img { width: 100%; height: 100%; object-fit: cover; }
-/* hover overlay: yellow plate with two oval windows cut through to the photo */
-.d-card__row   { display: flex; justify-content: space-between; align-items: baseline; gap: 1.2rem; padding: 2.2rem 2.2rem 0; }
-.d-card__name  { min-width: 0; max-width: 30rem; font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 3.481rem; letter-spacing: -0.104rem; line-height: 0.78; color: var(--red); text-transform: uppercase; overflow-wrap: break-word; }
-.d-card__price { flex: 0 0 auto; font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 3.481rem; letter-spacing: -0.104rem; line-height: 0.78; color: var(--red); }
-.d-card__foot  { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 1.2rem; padding: 1rem 2.2rem 2.2rem; }
-.d-card__meta  { display: flex; gap: 2.6rem; }
-.d-card__pub   { width: 12.3rem; font-family: var(--arial); font-size: 1.29rem; letter-spacing: -0.039rem; line-height: 1.2rem; color: var(--red); }
-.d-card__specs { width: 11rem;   font-family: var(--arial); font-size: 1.29rem; letter-spacing: -0.039rem; line-height: 1.2rem; color: var(--red); }
-.d-card__buy   { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; height: 5.6rem; padding: 0 2.6rem; background: #fff; color: var(--red); font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 2.6rem; letter-spacing: -0.078rem; line-height: 1; }
-.d-card__buy:hover { background: var(--red); color: #fff; }
+.d-card__media { flex: 0 0 35.8rem; display: flex; align-items: center; justify-content: center; padding: 3.2rem 3rem; background: var(--grey); overflow: hidden; }
+.d-card__media img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; -webkit-user-drag: none; }
+.d-card__info  { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; padding: 1.4rem 0.9rem 0.9rem; }
+.d-card__name  { font-family: "Quattrocento", serif; font-size: 2.75rem; letter-spacing: -0.06rem; line-height: 0.95; text-transform: uppercase; overflow-wrap: break-word; }
+.d-card__price { margin-top: 0.9rem; font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 3.1rem; letter-spacing: -0.1rem; line-height: 1; }
+.d-card__specs { margin-top: auto; padding-top: 1.2rem; font-family: var(--arial); font-size: 1.45rem; letter-spacing: -0.045rem; line-height: 1.05; }
+.d-card__buy   { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; height: 4.7rem; margin-top: 1rem; background: var(--grey); color: var(--red); font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 3rem; letter-spacing: -0.09rem; line-height: 1; transition: background 0.2s ease; }
+.d-card:hover .d-card__buy { background: #fff; }
+.d-card.is-sold .d-card__buy { opacity: 0.6; }
 
 /* ---------------- TELEGRAM ---------------- */
 .d-band--telegram { overflow: hidden; }
@@ -359,15 +355,17 @@ ul { list-style: none; }
   .m-marquee span:nth-child(2) { font-weight: 500; }
   .m-marquee span:nth-child(3) { font-weight: 300; }
   .m-cards { display: flex; gap: 1.5rem; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; margin: 0 -1.5rem; padding: 0 1.5rem; scroll-padding: 0 1.5rem; }
-  .m-card { flex: 0 0 82%; scroll-snap-align: start; background: var(--grey); }
-  .m-card__media { position: relative; width: 100%; height: 26rem; overflow: hidden; }
-  .m-card__media img { width: 100%; height: 100%; object-fit: cover; }
-  .m-card__row { display: flex; justify-content: space-between; align-items: baseline; padding: 1.5rem 1.5rem 0; }
-  .m-card__name, .m-card__price { font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 2.2rem; letter-spacing: -0.07rem; line-height: 0.78; color: var(--red); text-transform: uppercase; }
-  .m-card__foot { display: flex; justify-content: space-between; align-items: flex-end; padding: 1rem 1.5rem 1.5rem; }
-  .m-card__pub { display: block; font-family: var(--arial); font-size: 1.3rem; color: var(--red); }
-  .m-card__specs { display: block; font-family: var(--arial); font-size: 1.3rem; line-height: 1.25; color: var(--red); margin-top: 0.5rem; }
-  .m-card__buy { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; height: 4rem; padding: 0 1.6rem; background: #fff; color: var(--red); font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 1.9rem; line-height: 1; }
+  .m-cards { scrollbar-width: none; }
+  .m-cards::-webkit-scrollbar { display: none; }
+  .m-card { flex: 0 0 68%; scroll-snap-align: start; display: flex; flex-direction: column; background: var(--red); color: var(--grey); }
+  .m-card__media { height: 30rem; display: flex; align-items: center; justify-content: center; padding: 2.6rem 2.4rem; background: var(--grey); overflow: hidden; }
+  .m-card__media img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; }
+  .m-card__info { flex: 1 1 auto; display: flex; flex-direction: column; padding: 1.2rem 0.9rem 0.9rem; }
+  .m-card__name { font-family: "Quattrocento", serif; font-size: 2.3rem; letter-spacing: -0.05rem; line-height: 0.95; text-transform: uppercase; overflow-wrap: break-word; }
+  .m-card__price { margin-top: 0.7rem; font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 2.5rem; letter-spacing: -0.08rem; line-height: 1; }
+  .m-card__specs { margin-top: auto; padding-top: 1rem; font-family: var(--arial); font-size: 1.3rem; letter-spacing: -0.04rem; line-height: 1.05; }
+  .m-card__buy { display: flex; align-items: center; justify-content: center; height: 4.2rem; margin-top: 0.9rem; background: var(--grey); color: var(--red); font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 2.4rem; letter-spacing: -0.07rem; line-height: 1; }
+  .m-card.is-sold .m-card__buy { opacity: 0.6; }
   .m-tg-check { position: relative; z-index: 2; }
   .m-telegram .tg-trail { width: 22rem; }
 
