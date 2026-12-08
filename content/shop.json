@@ -17,12 +17,12 @@
       "url": "/shop/bangpussy/",
       "galleryLayout": "stack",
       "gallery": [
-        "/assets/shop/bangpussy/g2.jpg",
         "/assets/shop/bangpussy/g3.jpg",
         "/assets/shop/bangpussy/g4.jpg",
         "/assets/shop/bangpussy/g5.jpg",
         "/assets/shop/bangpussy/g6.jpg",
-        "/assets/shop/bangpussy/g7.jpg"
+        "/assets/shop/bangpussy/g7.jpg",
+        "/assets/shop/bangpussy/g2.jpg"
       ]
     },
     {
@@ -42,7 +42,6 @@
       "url": "/shop/chiken_wing/",
       "galleryLayout": "stack",
       "gallery": [
-        "/assets/shop/chiken_wing/g2.jpg",
         "/assets/shop/chiken_wing/g3.jpg",
         "/assets/shop/chiken_wing/g4.jpg",
         "/assets/shop/chiken_wing/g5.jpg",
@@ -50,7 +49,8 @@
         "/assets/shop/chiken_wing/g7.jpg",
         "/assets/shop/chiken_wing/g8.jpg",
         "/assets/shop/chiken_wing/g9.jpg",
-        "/assets/shop/chiken_wing/g10.jpg"
+        "/assets/shop/chiken_wing/g10.jpg",
+        "/assets/shop/chiken_wing/g2.jpg"
       ]
     },
     {
@@ -114,12 +114,12 @@
       "url": "/shop/motoyoshino/",
       "galleryLayout": "stack",
       "gallery": [
-        "/assets/shop/motoyoshino/g2.jpg",
         "/assets/shop/motoyoshino/g3.jpg",
         "/assets/shop/motoyoshino/g4.jpg",
         "/assets/shop/motoyoshino/g5.jpg",
         "/assets/shop/motoyoshino/g6.jpg",
-        "/assets/shop/motoyoshino/g7.jpg"
+        "/assets/shop/motoyoshino/g7.jpg",
+        "/assets/shop/motoyoshino/g2.jpg"
       ]
     },
     {
@@ -135,15 +135,15 @@
       "specs": "Japan zine",
       "description": "",
       "cover": "/assets/shop/motoyoshino_2.jpg",
-      "hero": "/assets/shop/motoyoshino_2/g1.jpg",
+      "hero": "/assets/shop/motoyoshino_2/g6.jpg",
       "url": "/shop/motoyoshino_2/",
       "galleryLayout": "stack",
       "gallery": [
+        "/assets/shop/motoyoshino_2/g1.jpg",
         "/assets/shop/motoyoshino_2/g2.jpg",
         "/assets/shop/motoyoshino_2/g3.jpg",
-        "/assets/shop/motoyoshino_2/g4.jpg",
         "/assets/shop/motoyoshino_2/g5.jpg",
-        "/assets/shop/motoyoshino_2/g6.jpg"
+        "/assets/shop/motoyoshino_2/g4.jpg"
       ]
     },
     {
@@ -163,13 +163,13 @@
       "url": "/shop/my_last_voyage/",
       "galleryLayout": "stack",
       "gallery": [
-        "/assets/shop/my_last_voyage/g2.jpg",
         "/assets/shop/my_last_voyage/g3.jpg",
         "/assets/shop/my_last_voyage/g4.jpg",
         "/assets/shop/my_last_voyage/g5.jpg",
         "/assets/shop/my_last_voyage/g6.jpg",
         "/assets/shop/my_last_voyage/g7.jpg",
-        "/assets/shop/my_last_voyage/g8.jpg"
+        "/assets/shop/my_last_voyage/g8.jpg",
+        "/assets/shop/my_last_voyage/g2.jpg"
       ]
     },
     {
@@ -189,14 +189,14 @@
       "url": "/shop/only_u_and_me/",
       "galleryLayout": "stack",
       "gallery": [
-        "/assets/shop/only_u_and_me/g2.jpg",
         "/assets/shop/only_u_and_me/g3.jpg",
         "/assets/shop/only_u_and_me/g4.jpg",
         "/assets/shop/only_u_and_me/g5.jpg",
         "/assets/shop/only_u_and_me/g6.jpg",
         "/assets/shop/only_u_and_me/g7.jpg",
         "/assets/shop/only_u_and_me/g8.jpg",
-        "/assets/shop/only_u_and_me/g9.jpg"
+        "/assets/shop/only_u_and_me/g9.jpg",
+        "/assets/shop/only_u_and_me/g2.jpg"
       ]
     },
     {
