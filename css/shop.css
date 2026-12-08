@@ -16,9 +16,9 @@
 
 /* proportions from Figma node 170-538: cover ~59% of the card, roomy grey
    info area (24.4rem) with title pinned to the top and published/specs/BUY to the bottom */
-.s-card { display: flex; flex-direction: column; width: 66.55rem; height: 64rem; background: var(--grey); }
+.s-card { display: flex; flex-direction: column; width: 66.55rem; height: 69rem; background: var(--grey); }
 
-.s-card__media { position: relative; width: 100%; height: 39.6rem; overflow: hidden; flex: 0 0 auto; }
+.s-card__media { position: relative; width: 100%; height: 44.6rem; overflow: hidden; flex: 0 0 auto; }
 .s-card__media img { width: 100%; height: 100%; object-fit: cover; }
 
 /* hover: red plate with two oval windows over the cover */
@@ -85,7 +85,7 @@
   .s-grid { grid-template-columns: 1fr; gap: 1.5rem; margin-top: 2rem; padding: 0 1.5rem; }
 
   .s-card { width: 100%; height: auto; }
-  .s-card__media { height: 21rem; }
+  .s-card__media { height: 23.5rem; }
   .s-card__row  { padding: 1.5rem 1.5rem 0; }
   .s-card__foot { padding: 1rem 1.5rem 1.5rem; }
   .s-card__name, .s-card__price { font-size: 2.4rem; letter-spacing: -0.07rem; }
