@@ -282,8 +282,8 @@ ul { list-style: none; }
   .m-nav__logo { flex: 0 0 auto; height: 5rem; }
   .m-nav__logo img { height: 100%; width: auto; }
   .m-burger { margin-left: auto; display: flex; flex-direction: column; justify-content: center; gap: 0.5rem; width: 4.4rem; height: 4.4rem; padding: 0.9rem 0.5rem; background: none; border: 0; cursor: pointer; }
-  .m-burger span { display: block; width: 100%; height: 0.4rem; background: var(--red); border-radius: 0.2rem; }
-  .m-nav__cart { position: relative; margin-left: auto; width: 3.8rem; height: 3.8rem; padding: 0; background: none; border: 0; color: var(--red); cursor: pointer; }
+  .m-burger span { display: block; width: 100%; height: 0.4rem; background: var(--red); border-radius: 0; }
+  .m-nav__cart { position: relative; margin-left: auto; width: 3.8rem; height: 3.8rem; padding: 0; background: none; border: 0; color: var(--red); cursor: pointer; top: -0.5rem; } /* bag body level with the burger lines (top, not transform: the bump animation owns transform) */
   .m-nav__cart b { font-size: 1.4rem; }
   .m-nav__cart + .m-burger { margin-left: 1rem; }
 
