@@ -7,8 +7,8 @@
    on Stripe's page afterwards.
 
    Anything that goes wrong here (no key, carrier not enabled, timeout, a
-   country without a sample address) returns null and the caller falls back
-   to the table in content/shipping.json.
+   country the carrier does not serve) returns an error and the caller falls
+   back to the table in content/shipping.json.
 
    Environment variables
      SHIPPO_API_KEY    shippo_live_…
@@ -66,8 +66,10 @@ function sender(env) {
   return DEFAULT_FROM;
 }
 
-function shipmentBody(env, { country, grams, lines, currency }) {
-  const d = DEST[country];
+function shipmentBody(env, { country, countryName, grams, lines, currency }) {
+  /* no sample address: the country's own name as the city, no postcode —
+     the carrier prices by country, and if it refuses, the table is used */
+  const d = DEST[country] || [countryName || country, ""];
   const from = sender(env);
   const body = {
     address_from: { ...from, state: from.state || "" },
@@ -103,9 +105,8 @@ function shipmentBody(env, { country, grams, lines, currency }) {
 }
 
 /* -> { methods: [{ name, days, price }] } or { error, detail } */
-export async function liveRates(env, { country, grams, lines, currency, fallbackDays }) {
+export async function liveRates(env, { country, countryName, grams, lines, currency, fallbackDays }) {
   if (!shippoConfigured(env)) return { error: "not_configured" };
-  if (!DEST[country]) return { error: "no_sample_address" };
   if (!(grams > 0) || grams > MAX_PARCEL_G) return { error: "weight_out_of_range" };
 
   const key = [country, Math.round(grams), currency].join("|");
@@ -120,7 +121,7 @@ export async function liveRates(env, { country, grams, lines, currency, fallback
     res = await fetch(API + "/shipments/", {
       method: "POST",
       headers: { Authorization: "ShippoToken " + env.SHIPPO_API_KEY, "Content-Type": "application/json" },
-      body: JSON.stringify(shipmentBody(env, { country, grams, lines, currency })),
+      body: JSON.stringify(shipmentBody(env, { country, countryName, grams, lines, currency })),
       signal: ctl.signal
     });
     data = await res.json().catch(() => ({}));

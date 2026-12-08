@@ -135,7 +135,7 @@ async function withLiveRates(env, settings, built) {
   if (!settings.liveRates || !shippoConfigured(env) || q.free) return { ...q, source: "table" };
   const tableDays = q.methods[0] && q.methods[0].days;
   const live = await liveRates(env, {
-    country: built.country, grams: q.weight, lines: built.lines,
+    country: built.country, countryName: core.countryName(built.country), grams: q.weight, lines: built.lines,
     currency: core.currencyOf(settings), fallbackDays: tableDays
   });
   if (live.methods) return { ...q, methods: live.methods, source: "shippo" };
