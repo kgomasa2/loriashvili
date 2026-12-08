@@ -149,11 +149,11 @@ ul { list-style: none; }
 [data-garden] .garden-slide { flex: 0 0 100%; width: 100%; height: 100%; scroll-snap-align: start; }
 [data-garden] .garden-slide img { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; -webkit-user-drag: none; }
 /* small, plate-less, semi-transparent chevrons */
-.garden-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; padding: 1.4rem; background: none; border: 0; color: rgba(255,255,255,0.7); cursor: pointer; opacity: 0; transition: opacity 0.25s ease, color 0.2s ease; }
+.garden-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; padding: 1.4rem; background: none; border: 0; color: var(--yellow); cursor: pointer; opacity: 0; transition: opacity 0.25s ease; }
 /* fletched arrows: Playfair Display's ← / → (OFL) as inline SVG outlines */
-.garden-nav svg { display: block; width: 8rem; height: auto; fill: currentColor; filter: drop-shadow(0 0.1rem 0.6rem rgba(0,0,0,0.45)); }
+.garden-nav svg { display: block; width: 6rem; height: auto; fill: currentColor; transition: opacity 0.2s ease; }
 .d-garden:hover .garden-nav { opacity: 1; }
-.garden-nav:hover { color: #fff; }
+.garden-nav:hover svg { opacity: 0.6; }
 .garden-nav--prev { left: 1.2rem; }
 .garden-nav--next { right: 1.2rem; }
 
