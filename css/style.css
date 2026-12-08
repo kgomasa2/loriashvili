@@ -443,9 +443,8 @@ ul { list-style: none; }
 /* ============================================================
    SHOP STATES (cart itself is styled in css/cart.css)
    ============================================================ */
-/* sold-out plate on the product page / greyed cover in the grid */
+/* sold-out plate on the product page (grid covers stay in colour) */
 .si-buy.is-sold { font-size: 2.6rem; opacity: 0.6; cursor: default; pointer-events: none; }
-.s-card.is-sold .s-card__media img { filter: grayscale(1); opacity: 0.75; }
 
 /* pages served from a template stay blank until their content is in */
 body[data-template] .desktop, body[data-template] .mobile { visibility: hidden; }

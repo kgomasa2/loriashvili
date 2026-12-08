@@ -155,7 +155,10 @@
   }
   function fillShopGrid(shop) {
     if (!shop || !shop.items) return;
-    var html = shop.items.map(shopCardHTML).join("");
+    // what can still be bought first, sold-out books at the end (each group keeps its order)
+    var items = shop.items.filter(function (it) { return !soldOut(it); })
+      .concat(shop.items.filter(soldOut));
+    var html = items.map(shopCardHTML).join("");
     $all(".s-grid").forEach(function (g) { g.innerHTML = html; });
   }
   /* decorative shop cards on the homepage: keep name + price in sync */
