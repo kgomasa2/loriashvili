@@ -140,7 +140,7 @@ ul { list-style: none; }
 .d-exh-list { position: absolute; left: 52.2rem; top: 154.9rem; width: 51.2rem; font-family: var(--arial); font-size: 1.8rem; letter-spacing: -0.054rem; color: var(--red); line-height: 1.5rem; text-align: center; }
 
 .d-h--about-label { left: 16.1rem; top: 178.4rem; font-family: "Staatliches Dots", cursive; font-size: 5.481rem; letter-spacing: -0.11rem; line-height: 5.5rem; color: var(--yellow); text-transform: uppercase; }
-.d-h--about-label i { left: 15rem; top: 0; color: var(--yellow); }
+.d-h--about-label i { left: 12.5rem; top: 0; color: var(--yellow); }
 
 /* ---------------- GARDEN (full-bleed swipeable carousel) ---------------- */
 .d-garden { position: absolute; left: -0.3rem; top: 189.52rem; width: 144.6rem; height: 83rem; overflow: hidden; }
