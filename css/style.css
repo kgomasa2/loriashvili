@@ -156,9 +156,8 @@ ul { list-style: none; }
 /* small, plate-less, semi-transparent chevrons */
 .garden-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; padding: 1.4rem; background: none; border: 0; color: var(--yellow); cursor: pointer; opacity: 0; transition: opacity 0.25s ease; }
 /* fletched arrows: Playfair Display's ← / → (OFL) as inline SVG outlines */
-.garden-nav svg { display: block; width: 6rem; height: auto; fill: currentColor; transition: opacity 0.2s ease; }
+.garden-nav svg { display: block; width: 6rem; height: auto; fill: currentColor; }
 .d-garden:hover .garden-nav { opacity: 1; }
-.garden-nav:hover svg { opacity: 0.6; }
 .garden-nav--prev { left: 1.2rem; }
 .garden-nav--next { right: 1.2rem; }
 
