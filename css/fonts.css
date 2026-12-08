@@ -15,7 +15,7 @@
 @font-face {
   font-family: "Quattrocento";
   src: url("../fonts/Quattrocento-Regular.ttf") format("truetype");
-  font-weight: 400 500; font-display: swap;
+  font-weight: 100 900; font-display: swap;
   /* Cochin's vertical metrics, so baselines stay where they were */
   ascent-override: 89.7%; descent-override: 25%; line-gap-override: 0%;
 }
@@ -57,8 +57,10 @@
    stroke by tools/dot-font.py. */
 @font-face {
   font-family: "Staatliches Dots";
-  src: url("../fonts/StaatlichesDots-Regular.woff2") format("woff2");
-  font-weight: 400; font-display: swap;
+  src: url("../fonts/StaatlichesDots-Regular.woff2?v=2") format("woff2");
+  /* one weight only: claim the whole range so headings (h1 = bold) never get
+     synthetic bold, which thickens the strokes and fills the bulb holes */
+  font-weight: 100 900; font-display: swap;
   /* Casino's vertical metrics, so baselines stay where they were */
   ascent-override: 75%; descent-override: 25%; line-gap-override: 0%;
 }

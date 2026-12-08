@@ -1,6 +1,6 @@
 # Builds fonts/StaatlichesDots-Regular.woff2: Staatliches (OFL) with a row of
 # marquee "bulb" holes punched along the centre of every stroke, Casino-style.
-# Usage: python3 tools/dot-font.py Staatliches-Regular.ttf fonts/StaatlichesDots-Regular.woff2
+# Usage: python3 tools/dot-font.py Staatliches-Regular.ttf fonts/StaatlichesDots-Regular.woff2 [dot_d spacing]
 # Needs: fonttools brotli skia-pathops numpy scipy scikit-image pillow
 import math, sys, unicodedata
 import numpy as np
@@ -16,9 +16,9 @@ from fontTools.pens.cu2quPen import Cu2QuPen
 from fontTools.pens.boundsPen import BoundsPen
 
 SRC, OUT = sys.argv[1], sys.argv[2]
-DOT_D   = 25     # bulb diameter, font units (Casino: 25 @ 683 cap)
-SPACING = 93     # centre-to-centre along the stroke (Casino: ~93)
-MIN_DIST = 38    # only where the stroke is at least this far from both edges
+DOT_D   = float(sys.argv[3]) if len(sys.argv) > 3 else 46   # bulb diameter, font units
+SPACING = float(sys.argv[4]) if len(sys.argv) > 4 else 110  # centre-to-centre along the stroke
+MIN_DIST = max(38, DOT_D / 2 + 16)   # only where the stroke is this far from both edges
 SPUR    = 30     # drop skeleton dead-ends shorter than this
 SCALE   = 2      # raster pixels per font unit
 SPACE_W = 236    # word space: Staatliches' 148 is too tight for Casino-style headlines
