@@ -191,8 +191,9 @@ ul { list-style: none; }
 .d-marquee span:nth-child(4) { left: 123.3rem; }
 
 /* horizontally scrollable card carousel */
-.d-cards { position: absolute; top: 387.2rem; left: 4.85rem; width: 134.3rem; height: 63rem; padding: 1rem 0; display: flex; align-items: flex-start; gap: 1.2rem; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.d-cards { position: absolute; top: 387.2rem; left: 4.85rem; width: 139.15rem;   /* runs out past the right edge of the page */ height: 63rem; padding: 1rem 0; display: flex; align-items: flex-start; gap: 1.2rem; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
 .d-cards::-webkit-scrollbar { display: none; }
+.d-cards::after { content: ""; flex: 0 0 3.65rem; }   /* scrolled to the end, the last card keeps the 4.85rem side margin (3.65 + 1.2 gap) */
 /* arrows under the cards (main.js), left and right — the garden carousel's glyphs */
 .d-cards-nav { position: absolute; top: 450.4rem; z-index: 2; padding: 0.6rem; background: none; border: 0; color: var(--yellow); cursor: pointer; transition: opacity 0.2s ease; }
 .d-cards-nav svg { display: block; width: 6rem; height: auto; fill: currentColor; }
