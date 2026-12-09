@@ -10,7 +10,7 @@
 /* ---------------- DESKTOP ---------------- */
 .s-frame { position: relative; width: 144rem; margin: 0 auto; background: var(--green); overflow: hidden; padding-bottom: 4rem; }
 
-.s-title { text-align: center; padding: 8.5rem 0 0; font-family: "Bitcount Prop Single", monospace; font-weight: 400; font-size: 29.1rem; letter-spacing: -0.874rem; line-height: 1; color: var(--red); text-transform: uppercase; }
+.s-title { text-align: center; padding: 8.5rem 0 0; font-family: "Bitcount Prop Single", monospace; font-weight: 400; font-size: 29.1rem; letter-spacing: -0.874rem; line-height: 1; color: var(--yellow); text-transform: uppercase; }
 
 .s-grid { display: grid; grid-template-columns: repeat(2, 66.55rem); gap: 1.2rem; justify-content: center; margin-top: 2rem; }
 
