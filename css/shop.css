@@ -26,8 +26,8 @@
 .s-card__link { display: flex; flex-direction: column; color: inherit; }
 .s-card__row  { display: flex; justify-content: space-between; align-items: baseline; gap: 1.4rem; padding: 2.2rem 2.2rem 0; }
 /* long titles wrap to a narrow column (up to ~3 lines) at full size — no shrinking */
-.s-card__name  { min-width: 0; max-width: 38rem; font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 4.34rem; letter-spacing: -0.13rem; line-height: 0.78; color: var(--red); text-transform: uppercase; overflow-wrap: break-word; }
-.s-card__price { flex: 0 0 auto; font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 4.34rem; letter-spacing: -0.13rem; line-height: 0.78; color: var(--red); }
+.s-card__name  { min-width: 0; max-width: 38rem; font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 4.34rem; letter-spacing: -0.13rem; line-height: 0.78; color: var(--yellow); text-transform: uppercase; overflow-wrap: break-word; }
+.s-card__price { flex: 0 0 auto; font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 4.34rem; letter-spacing: -0.13rem; line-height: 0.78; color: var(--yellow); }
 
 /* no price (sold by the publisher / sold out): the title may use the whole row */
 .s-card__price:empty { display: none; }
@@ -35,10 +35,10 @@
 
 .s-card__foot { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 1.4rem; padding: 1rem 2.2rem 2.2rem; }
 .s-card__meta { display: flex; gap: 8rem; }
-.s-card__pub   { width: 15.3rem; font-family: var(--arial); font-size: 1.61rem; letter-spacing: -0.048rem; line-height: 1.5rem; color: var(--red); }
-.s-card__specs { width: 12rem;   font-family: var(--arial); font-size: 1.61rem; letter-spacing: -0.048rem; line-height: 1.5rem; color: var(--red); }
-.s-card__buy   { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; height: 6.6rem; padding: 0 3.4rem; background: #fff; color: var(--red); font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 3.2rem; letter-spacing: -0.096rem; line-height: 1; }
-.s-card__buy:hover { background: var(--red); color: #fff; }
+.s-card__pub   { width: 15.3rem; font-family: var(--arial); font-size: 1.61rem; letter-spacing: -0.048rem; line-height: 1.5rem; color: var(--yellow); }
+.s-card__specs { width: 12rem;   font-family: var(--arial); font-size: 1.61rem; letter-spacing: -0.048rem; line-height: 1.5rem; color: var(--yellow); }
+.s-card__buy   { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; height: 6.6rem; padding: 0 3.4rem; background: var(--yellow); color: var(--grey); font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 3.2rem; letter-spacing: -0.096rem; line-height: 1; }
+.s-card__buy:hover { background: #fff; color: var(--grey); }
 
 /* footer (shared wordmarks) */
 .s-foot-links { display: flex; gap: 4.7rem; padding: 18rem 0 0 2.3rem; font-family: var(--arial); font-size: 1.6rem; letter-spacing: -0.048rem; color: var(--red); }
