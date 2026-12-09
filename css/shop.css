@@ -57,7 +57,7 @@
 .si-info  { min-width: 0; display: flex; flex-direction: column; gap: 2rem; padding: 2.2rem; background: var(--grey); }
 .si-head  { display: flex; flex-direction: column; gap: 1.6rem; }
 .si-name  { font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 6rem; letter-spacing: -0.18rem; line-height: 0.78; color: var(--red); text-transform: uppercase; overflow-wrap: break-word; }
-.si-price { font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 4.34rem; letter-spacing: -0.13rem; line-height: 1; color: var(--red); }
+.si-price { font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 6rem; letter-spacing: -0.18rem; line-height: 0.78; color: var(--red); }
 .si-meta  { display: flex; flex-direction: column; gap: 1rem; }
 .si-pub, .si-specs { font-family: var(--arial); font-size: 1.6rem; letter-spacing: -0.048rem; line-height: 1.12; color: var(--red); }
 .si-desc  { font-family: var(--arial); font-size: 1.4rem; letter-spacing: -0.02rem; line-height: 1.22; color: var(--red); }
@@ -104,7 +104,7 @@
   .si-info { gap: 2rem; padding: 1.5rem; }
   .si-head { gap: 1rem; }
   .si-name { font-size: 3.6rem; letter-spacing: -0.11rem; }
-  .si-price { font-size: 3rem; }
+  .si-price { font-size: 3.6rem; letter-spacing: -0.11rem; }
   .si-pub, .si-specs { font-size: 1.6rem; line-height: 1.2; }
   .si-desc { font-size: 1.6rem; }
   .si-buy { height: 5.6rem; font-size: 2.6rem; }
