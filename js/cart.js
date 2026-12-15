@@ -174,9 +174,16 @@
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
 
-    if (els.fab) document.body.appendChild(els.fab);
-    document.body.appendChild(els.backdrop);
-    document.body.appendChild(els.cart);
+    /* only once cart.css is in: before that the backdrop has no opacity: 0, so the
+       stylesheet arriving would fade a dark veil out over the whole page */
+    function attach() {
+      if (els.backdrop.parentNode) return;
+      if (els.fab) document.body.appendChild(els.fab);
+      document.body.appendChild(els.backdrop);
+      document.body.appendChild(els.cart);
+    }
+    if (css.sheet) attach();
+    else { css.addEventListener("load", attach); css.addEventListener("error", attach); }
   }
 
   function updateFab(bump) {
