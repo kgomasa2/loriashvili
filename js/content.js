@@ -34,6 +34,31 @@
       .map(function (p) { return "<p>" + specsHTML(p.trim()) + "</p>"; }).join("");
   }
   function setText(el, t) { if (el && t != null) el.textContent = t; }
+  /* Replace a list's markup without a flash between pages: leave it alone when
+     the JSON says the same as the HTML already on the page, and otherwise move
+     the <img> elements that are already loaded into the new markup, so the
+     browser never paints empty photo boxes while it decodes fresh copies. */
+  function swapHTML(el, html) {
+    var tpl = document.createElement("template");
+    tpl.innerHTML = html;
+    function squash(s) { return s.replace(/>\s+</g, "><").trim(); }
+    if (squash(tpl.innerHTML) === squash(el.innerHTML)) return;
+    var pool = {};
+    $all("img", el).forEach(function (im) { (pool[im.src] = pool[im.src] || []).push(im); });
+    $all("img", tpl.content).forEach(function (n) {
+      var list = pool[new URL(n.getAttribute("src") || "", location.href).href];
+      var old = list && list.shift();
+      if (!old) return;
+      Array.prototype.slice.call(old.attributes).forEach(function (a) {
+        if (!n.hasAttribute(a.name)) old.removeAttribute(a.name);
+      });
+      Array.prototype.slice.call(n.attributes).forEach(function (a) {
+        if (old.getAttribute(a.name) !== a.value) old.setAttribute(a.name, a.value);
+      });
+      n.parentNode.replaceChild(old, n);
+    });
+    el.replaceChildren(tpl.content);
+  }
   function itemText(t) {
     if (t && typeof t === "object") return t.text != null ? t.text : (t.item != null ? t.item : "");
     return t;
@@ -135,7 +160,7 @@
   function fillProjectList(projects) {
     if (!projects || !projects.items) return;
     var html = projects.items.map(projectBlockHTML).join("");
-    $all(".p-list").forEach(function (l) { l.innerHTML = html; });
+    $all(".p-list").forEach(function (l) { swapHTML(l, html); });
   }
 
   /* ---- shop grid (/shop/), desktop + mobile ---- */
@@ -159,7 +184,7 @@
     var items = shop.items.filter(function (it) { return !soldOut(it); })
       .concat(shop.items.filter(soldOut));
     var html = items.map(shopCardHTML).join("");
-    $all(".s-grid").forEach(function (g) { g.innerHTML = html; });
+    $all(".s-grid").forEach(function (g) { swapHTML(g, html); });
   }
   /* decorative shop cards on the homepage: keep name + price in sync */
   function fillHomeCards(shop) {

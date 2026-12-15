@@ -24,6 +24,12 @@
 
 html { font-size: calc(100vw / 144); }            /* 1rem = 10px @1440 */
 body { background: var(--yellow); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+
+/* page switches: a short cross-fade instead of a hard cut between differently
+   coloured pages (Safari 18.2+, Chrome 126+; other browsers just cut as before) */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.22s; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 a { text-decoration: none; color: inherit; }
 img { display: block; }
 ul { list-style: none; }
