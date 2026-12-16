@@ -63,6 +63,20 @@
     if (t && typeof t === "object") return t.text != null ? t.text : (t.item != null ? t.item : "");
     return t;
   }
+  /* media / exhibition lines: keep phrases whole when a line wraps —
+     dates ("22 october", "may 2026"), short quoted titles, "solo exhibition";
+     a dash never starts a line */
+  var NB = "\u00A0";
+  function nbsp(m) { return m.replace(/ /g, NB); }
+  function typeset(s) {
+    return String(s == null ? "" : s)
+      .replace(/(«[^»]{1,24}»|"[^"]{1,24}"|“[^”]{1,24}”)/g, nbsp)
+      .replace(/(\d{1,2} +)?\b(january|february|march|april|may|june|july|august|september|october|november|december)\b( +\d{4})?/gi, nbsp)
+      .replace(/\b((permanent +)?solo|collective) +exhibition\b/gi, nbsp)
+      .replace(/(\S) +(\S+ ?[»”])/g, "$1" + NB + "$2")   /* no lone word before a closing quote */
+      .replace(/ +& +/g, NB + "&" + NB)
+      .replace(/ +- +/g, NB + "- ");
+  }
   function fillListEl(ul, items) {
     if (!ul || !items) return;
     ul.innerHTML = "";
@@ -72,9 +86,9 @@
       if (url) {
         var a = document.createElement("a");
         a.href = url; a.target = "_blank"; a.rel = "noopener";
-        a.textContent = itemText(t);
+        a.textContent = typeset(itemText(t));
         li.appendChild(a);
-      } else li.textContent = itemText(t);
+      } else li.textContent = typeset(itemText(t));
       ul.appendChild(li);
     });
   }

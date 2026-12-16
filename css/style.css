@@ -143,6 +143,8 @@ ul { list-style: none; }
 .d-media-list { position: absolute; left: 99.9rem; top: 141.6rem; width: 41.6rem; font-family: var(--arial); font-size: 1.8rem; letter-spacing: -0.054rem; color: var(--red); line-height: 1.5rem; text-align: center; }
 .d-exh { position: absolute; left: 45.5rem; top: 137.7rem; font-family: "Beau Rivage", cursive; font-size: 17.002rem; letter-spacing: -0.51rem; line-height: 22.8rem; color: var(--red); }
 /* media / exhibition links: plain text until hovered */
+/* wrapped lines come out even (content.js keeps dates and titles whole) */
+.d-media-list li, .a-media-list li, .d-exh-list li, .a-exh-list li, .m-list li { text-wrap: balance; }
 .d-media-list a, .a-media-list a, .d-exh-list a, .a-exh-list a, .m-list a { color: inherit; text-decoration: none; }
 .d-media-list a:hover, .a-media-list a:hover, .d-exh-list a:hover, .a-exh-list a:hover, .m-list a:hover,
 .d-media-list a:focus-visible, .a-media-list a:focus-visible, .d-exh-list a:focus-visible, .a-exh-list a:focus-visible, .m-list a:focus-visible {
