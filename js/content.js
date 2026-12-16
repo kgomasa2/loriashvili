@@ -187,9 +187,8 @@
         '<div class="s-card__media"><img src="' + esc(abs(it.cover)) + '" alt="' + esc(it.name) + '" loading="lazy"></div>' +
         '<div class="s-card__row"><h3 class="s-card__name">' + esc(it.name) + '</h3><span class="s-card__price">' + esc(it.price) + '</span></div>' +
       '</a>' +
-      '<div class="s-card__foot"><div class="s-card__meta">' +
-        '<span class="s-card__pub">' + esc(it.publisher) + '</span>' +
-        '<span class="s-card__specs">' + specsHTML(it.specs) + '</span></div>' +
+      /* no publisher / specs here: the details live on the book's own page */
+      '<div class="s-card__foot">' +
         '<a class="s-card__buy" href="' + url + '">' + (soldOut(it) ? 'SOLD' : 'BUY') + '</a></div>' +
     '</article>';
   }
