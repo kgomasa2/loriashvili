@@ -73,6 +73,9 @@ ul { list-style: none; }
 .d-head__nav { position: absolute; left: 87.8rem; top: 1.4rem; display: flex; align-items: flex-start; gap: 0.8rem; z-index: 6; }
 .d-head__link { display: block; height: 2.85rem; font-size: 0; color: var(--red); background-color: currentColor; -webkit-mask: var(--word) 0 0 / 100% 100% no-repeat; mask: var(--word) 0 0 / 100% 100% no-repeat; }
 .d-head__link:hover { opacity: 0.6; }
+/* instagram / onlyfans / e-mail, in every footer and at the top of the homepage: underlined on hover */
+.d-foot-links a:hover, .m-foot-links a:hover, .a-foot-links a:hover, .p-foot-links a:hover, .s-foot-links a:hover, .d-hero-links a:hover,
+.d-foot-links a:focus-visible, .m-foot-links a:focus-visible, .a-foot-links a:focus-visible, .p-foot-links a:focus-visible, .s-foot-links a:focus-visible, .d-hero-links a:focus-visible { text-decoration: underline; text-underline-offset: 0.2em; }
 .d-head__link--proj    { --word: url("/assets/nav/projects.svg"); aspect-ratio: 4.2257; }
 .d-head__link--shop    { --word: url("/assets/nav/shop.svg");     aspect-ratio: 2.4271; }
 .d-head__link--about   { --word: url("/assets/nav/about.svg");    aspect-ratio: 2.433; }
@@ -182,7 +185,8 @@ ul { list-style: none; }
 .d-p--japan   { top: 309.47rem; font-family: "Babylonica", cursive; font-size: 16.581rem; letter-spacing: -0.497rem; line-height: 13.3rem; }
 /* two lines, set tight; the band is 14rem taller for it and everything below moved down */
 .d-p--ukraine { top: 321.37rem; font-family: "Quattrocento", serif; font-size: 16.5rem; letter-spacing: -0.495rem; line-height: 13rem; white-space: normal; }
-.d-p--ukraine span { max-width: 133rem; }
+/* 7.4em: "YOUNG WILD AND" never fits, "AND FULL OF °°°" always does — AND starts line two */
+.d-p--ukraine span { max-width: 7.4em; }
 .d-p--strip   { top: 349.16rem; font-family: "Staatliches Dots", cursive; font-size: 17.383rem; letter-spacing: -0.521rem; line-height: 13.9rem; }
 .d-p--feet    { top: 360.06rem; font-family: "Beau Rivage", cursive; font-size: 17rem; letter-spacing: -0.51rem; line-height: 14rem; text-transform: none; }
 
@@ -357,7 +361,7 @@ ul { list-style: none; }
   .m-p--boyz    { font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 4.4rem; letter-spacing: -0.13rem; }
   .m-p--only    { font-family: "Bayon", sans-serif; font-size: 4.9rem; letter-spacing: -0.15rem; }
   .m-p--japan   { font-family: "Babylonica", cursive; font-size: 6.5rem; }
-  .m-p--ukraine { font-family: "Quattrocento", serif; font-size: 4.1rem; letter-spacing: -0.14rem; line-height: 0.78; white-space: normal; margin-bottom: 1rem; }
+  .m-p--ukraine { font-family: "Quattrocento", serif; font-size: 4.1rem; letter-spacing: -0.14rem; line-height: 0.78; white-space: normal; max-width: 7.4em; margin-left: auto; margin-right: auto; margin-bottom: 1rem; }
   .m-p--strip   { font-family: "Staatliches Dots", cursive; font-size: 5.4rem; letter-spacing: -0.16rem; }
   .m-p--feet    { font-family: "Beau Rivage", cursive; font-size: 9.4rem; text-transform: none; margin-bottom: 0; }
 
