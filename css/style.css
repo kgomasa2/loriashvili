@@ -351,6 +351,8 @@ ul { list-style: none; }
   .m-about-oval { width: 15rem; height: 17.9rem; flex: 0 0 auto; border-radius: 50%; overflow: hidden; position: relative; }
   .m-bio { font-family: var(--arial); font-size: 1.7rem; line-height: 0.95; }
   .m-fbp { width: 22rem; height: auto; margin: 2rem auto; }
+  /* About block: the script line sits between the two ovals and the bio */
+  .m-about .m-fbp { margin: 0.4rem auto 1.6rem; }
   .m-media { font-family: "Bangers", cursive; font-size: 9rem; letter-spacing: -0.27rem; line-height: 0.88; color: var(--red); text-transform: uppercase; margin-top: 1.5rem; text-align: center; }
   .m-exh { font-family: "Beau Rivage", cursive; font-size: 9rem; line-height: 0.88; color: var(--red); margin-top: 1.8rem; text-align: center; }
   .m-list { font-family: var(--arial); font-size: 1.6rem; line-height: 0.92; margin-top: 0.6rem; text-align: center; }
