@@ -237,7 +237,8 @@ ul { list-style: none; }
 .d-card__buy:hover { background: var(--red); color: #fff; }
 
 /* ---------------- TELEGRAM ---------------- */
-.d-band--telegram { overflow: hidden; }
+.d-band--telegram { overflow: hidden; cursor: pointer; }
+.m-telegram { cursor: pointer; }
 .d-tg-check { position: absolute; left: 85rem; top: 490.83rem; width: 54.9rem; font-family: "Compagnon", sans-serif; font-weight: 300; font-size: 16.198rem; letter-spacing: -0.324rem; line-height: 12.1rem; color: var(--grey-d); text-transform: uppercase; text-align: center; z-index: 2; pointer-events: none; }
 .d-fbp--tg { left: 75.2rem; top: 511.04rem; width: 36.8rem; z-index: 2; pointer-events: none; }
 
@@ -347,8 +348,8 @@ ul { list-style: none; }
   .m-fbp { width: 22rem; height: auto; margin: 2rem auto; }
   .m-media { font-family: "Bangers", cursive; font-size: 9rem; letter-spacing: -0.27rem; line-height: 0.88; color: var(--red); text-transform: uppercase; margin-top: 1.5rem; text-align: center; }
   .m-exh { font-family: "Beau Rivage", cursive; font-size: 9rem; line-height: 0.88; color: var(--red); margin-top: 1.8rem; text-align: center; }
-  .m-list { font-family: var(--arial); font-size: 1.6rem; line-height: 1.02; margin-top: 0.6rem; text-align: center; }
-  .m-list li { margin-bottom: 0.3rem; }
+  .m-list { font-family: var(--arial); font-size: 1.6rem; line-height: 0.92; margin-top: 0.6rem; text-align: center; }
+  .m-list li { margin-bottom: 0.75rem; }
   /* GARDEN (swipeable carousel) */
   .m-garden { position: relative; width: 100%; height: 42rem; overflow: hidden; }
   .garden-dots { position: absolute; left: 0; right: 0; bottom: 1.4rem; display: flex; justify-content: center; gap: 0.8rem; pointer-events: none; }
@@ -362,14 +363,16 @@ ul { list-style: none; }
   .m-p sup { font-family: "e-Ukraine Head", sans-serif; font-weight: 500; font-size: 0.28em; vertical-align: 0.9em; margin-left: 0.15em; }
   .m-p--boyz    { font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 4.4rem; letter-spacing: -0.13rem; }
   .m-p--only    { font-family: "Bayon", sans-serif; font-size: 4.9rem; letter-spacing: -0.15rem; }
-  .m-p--japan   { font-family: "Babylonica", cursive; font-size: 6.5rem; }
+  .m-p--japan   { font-family: "Babylonica", cursive; font-size: 4.5rem; line-height: 0.78; white-space: normal; max-width: 7.6em; margin-left: auto; margin-right: auto; margin-bottom: 0.9rem; }
   .m-p--ukraine { font-family: "Quattrocento", serif; font-size: 4.1rem; letter-spacing: -0.14rem; line-height: 0.78; white-space: normal; max-width: 7.4em; margin-left: auto; margin-right: auto; margin-bottom: 1rem; }
   .m-p--strip   { font-family: "Staatliches Dots", cursive; font-size: 5.4rem; letter-spacing: -0.16rem; }
   .m-p--feet    { font-family: "Beau Rivage", cursive; font-size: 9.4rem; text-transform: none; margin-bottom: 0; }
 
   /* SHOP */
   .m-shop { background: var(--green); padding: 3rem 1.5rem 4rem; }
-  .m-marquee { display: flex; gap: 1.5rem; overflow: hidden; margin-bottom: 2.5rem; }
+  /* two words that fit, centred; no clipping, so the fat dots of a bold letter are never cut at the edges */
+  .m-marquee { display: flex; justify-content: center; gap: 1.5rem; overflow: visible; margin-bottom: 2.5rem; }
+  .m-marquee span:nth-child(3) { display: none; }
   .m-marquee span { font-family: "Bitcount Prop Single", monospace; font-size: 6rem; letter-spacing: -0.18rem; color: var(--yellow); text-transform: uppercase; white-space: nowrap; }
   .m-marquee span:nth-child(1) { font-weight: 900; }
   .m-marquee span:nth-child(2) { font-weight: 500; }

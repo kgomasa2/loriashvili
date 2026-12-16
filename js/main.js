@@ -126,6 +126,14 @@
   }
 
   /* ---- 4. telegram cursor trail ---- */
+  /* the whole telegram band opens the Telegram link (the address comes from site settings) */
+  function initTgLink(band) {
+    band.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.target.closest("a")) return;
+      var a = document.querySelector(band.classList.contains("m-telegram") ? ".m-tg-check" : ".d-tg-check");
+      if (a && a.href) window.open(a.href, "_blank", "noopener");
+    });
+  }
   function initTrail(band) {
     /* mouse only: on a phone a tap or swipe must not throw pictures around */
     if (!window.matchMedia || matchMedia("(hover: hover)").matches) preload(TG);
@@ -514,7 +522,7 @@
     initFooterStretch();
     initHeroHead();
     initEdgeColour();
-    document.querySelectorAll(".d-band--telegram, .m-telegram").forEach(initTrail);
+    document.querySelectorAll(".d-band--telegram, .m-telegram").forEach(function (b) { initTrail(b); initTgLink(b); });
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

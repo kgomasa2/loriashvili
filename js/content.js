@@ -157,7 +157,8 @@
         if (p.image) d.setAttribute("data-img", abs(p.image));
         d.setAttribute("data-href", href);
       }
-      if (mob) { mob.textContent = p.title; mob.setAttribute("data-href", href); }
+      /* phone headings that wrap: the last word never sits alone ("30 days / in japan") */
+      if (mob) { mob.textContent = String(p.title || "").replace(/ +(\S+)$/, "\u00A0$1"); mob.setAttribute("data-href", href); }
     });
   }
 
