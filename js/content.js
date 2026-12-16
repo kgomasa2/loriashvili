@@ -186,20 +186,28 @@
     var html = items.map(shopCardHTML).join("");
     $all(".s-grid").forEach(function (g) { swapHTML(g, html); });
   }
-  /* decorative shop cards on the homepage: keep name + price in sync */
+  /* homepage SHOP carousel: every book, what can still be bought first, sold-out after.
+     The photo is the item's "card" (an upright shot for the homepage), else its cover. */
+  function homeCardHTML(it, m) {
+    var url = esc(it.url || "/shop/"), p = m ? "m-card" : "d-card";
+    var media = '<div class="' + p + '__media"><img src="' + esc(abs(it.card || it.cover)) + '" alt="' + esc(it.name) + '"></div>';
+    var row = '<div class="' + p + '__row"><' + (m ? 'span' : 'h3') + ' class="' + p + '__name">' + esc(it.name) + '</' + (m ? 'span' : 'h3') + '>' +
+      '<span class="' + p + '__price">' + esc(it.price) + '</span></div>';
+    var buy = '<a class="' + p + '__buy" href="' + url + '">' + (soldOut(it) ? 'SOLD' : 'BUY') + '</a>';
+    var pub = '<span class="' + p + '__pub">' + esc(it.publisher) + '</span>', specs = '<span class="' + p + '__specs">' + specsHTML(it.specs) + '</span>';
+    if (m) {
+      return '<article class="m-card" data-href="' + url + '">' + media + row +
+        '<div class="m-card__foot"><div>' + pub + specs + '</div>' + buy + '</div></article>';
+    }
+    return '<article class="d-card" data-href="' + url + '"><a class="d-card__link" href="' + url + '">' + media + row + '</a>' +
+      '<div class="d-card__foot"><div class="d-card__meta">' + pub + specs + '</div>' + buy + '</div></article>';
+  }
   function fillHomeCards(shop) {
     if (!shop || !shop.items) return;
-    $all(".d-card[data-href], .m-card[data-href]").forEach(function (card) {
-      var slug = (card.getAttribute("data-href") || "").split("/").filter(Boolean).pop();
-      var it = shop.items.filter(function (x) { return x.slug === slug; })[0];
-      if (!it) return;
-      setText($(".d-card__price, .m-card__price", card), it.price);
-      setText($(".d-card__name, .m-card__name", card), it.name);
-      setText($(".d-card__pub, .m-card__pub", card), it.publisher);
-      var sp = $(".d-card__specs, .m-card__specs", card);
-      if (sp && it.specs != null) sp.innerHTML = specsHTML(it.specs);
-      setText($(".d-card__buy, .m-card__buy", card), soldOut(it) ? "SOLD" : "BUY");
-    });
+    var items = shop.items.filter(function (it) { return !soldOut(it); }).concat(shop.items.filter(soldOut));
+    $all(".d-cards").forEach(function (row) { swapHTML(row, items.map(function (it) { return homeCardHTML(it, false); }).join("")); });
+    $all(".m-cards").forEach(function (row) { swapHTML(row, items.map(function (it) { return homeCardHTML(it, true); }).join("")); });
+    window.dispatchEvent(new Event("resize")); // carousel arrows re-measure
   }
 
   /* ---- galleries (preset layouts, filled from JSON) ---- */

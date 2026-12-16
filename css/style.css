@@ -181,10 +181,10 @@ ul { list-style: none; }
 .d-p--only    { top: 297.27rem; font-family: "Bayon", sans-serif; font-size: 16.581rem; letter-spacing: -0.497rem; line-height: 13.3rem; }
 .d-p--japan   { top: 309.47rem; font-family: "Babylonica", cursive; font-size: 16.581rem; letter-spacing: -0.497rem; line-height: 13.3rem; }
 /* two lines, set tight; the band is 14rem taller for it and everything below moved down */
-.d-p--ukraine { top: 321.37rem; font-family: "Quattrocento", serif; font-size: 18.5rem; letter-spacing: -0.555rem; line-height: 14.4rem; white-space: normal; }
+.d-p--ukraine { top: 321.37rem; font-family: "Quattrocento", serif; font-size: 16.5rem; letter-spacing: -0.495rem; line-height: 13rem; white-space: normal; }
 .d-p--ukraine span { max-width: 133rem; }
-.d-p--strip   { top: 351.97rem; font-family: "Staatliches Dots", cursive; font-size: 17.383rem; letter-spacing: -0.521rem; line-height: 13.9rem; }
-.d-p--feet    { top: 362.87rem; font-family: "Beau Rivage", cursive; font-size: 17rem; letter-spacing: -0.51rem; line-height: 14rem; text-transform: none; }
+.d-p--strip   { top: 349.16rem; font-family: "Staatliches Dots", cursive; font-size: 17.383rem; letter-spacing: -0.521rem; line-height: 13.9rem; }
+.d-p--feet    { top: 360.06rem; font-family: "Beau Rivage", cursive; font-size: 17rem; letter-spacing: -0.51rem; line-height: 14rem; text-transform: none; }
 
 /* project preview photo (top-right, shown on heading hover) */
 .d-proj-photo { position: absolute; top: 280.87rem; right: 3rem; width: 34rem; height: 22.6rem; overflow: hidden; opacity: 0; transition: opacity 0.25s ease; pointer-events: none; z-index: 3; }
@@ -214,6 +214,7 @@ ul { list-style: none; }
    title + price row, then published/specs + white BUY pinned to the bottom */
 .d-card { position: relative; flex: 0 0 53.5rem; width: 53.5rem; height: 60rem; background: var(--grey); cursor: pointer; display: flex; flex-direction: column; }
 /* green ring drawn outside the box so the grey plate never shrinks on hover */
+[data-href] { cursor: pointer; }
 .d-card:hover { box-shadow: 0 0 0 0.7rem var(--green); }
 .d-card__link { display: flex; flex-direction: column; color: inherit; }
 .d-card__media { position: relative; width: 100%; height: 39.8rem; overflow: hidden; flex: 0 0 auto; }
@@ -356,7 +357,7 @@ ul { list-style: none; }
   .m-p--boyz    { font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 4.4rem; letter-spacing: -0.13rem; }
   .m-p--only    { font-family: "Bayon", sans-serif; font-size: 4.9rem; letter-spacing: -0.15rem; }
   .m-p--japan   { font-family: "Babylonica", cursive; font-size: 6.5rem; }
-  .m-p--ukraine { font-family: "Quattrocento", serif; font-size: 4.6rem; letter-spacing: -0.14rem; line-height: 0.78; white-space: normal; margin-bottom: 1rem; }
+  .m-p--ukraine { font-family: "Quattrocento", serif; font-size: 4.1rem; letter-spacing: -0.14rem; line-height: 0.78; white-space: normal; margin-bottom: 1rem; }
   .m-p--strip   { font-family: "Staatliches Dots", cursive; font-size: 5.4rem; letter-spacing: -0.16rem; }
   .m-p--feet    { font-family: "Beau Rivage", cursive; font-size: 9.4rem; text-transform: none; margin-bottom: 0; }
 

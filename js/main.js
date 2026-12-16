@@ -383,14 +383,13 @@
   }
 
   /* ---- 8. data-href: headings / cards navigate on click ---- */
+  /* one listener for the whole page, so cards js/content.js redraws keep working */
   function initClickThrough() {
-    document.querySelectorAll("[data-href]").forEach(function (el) {
-      el.style.cursor = "pointer";
-      el.addEventListener("click", function (e) {
-        if (e.target.closest("a")) return;   // let real links win
-        var href = el.getAttribute("data-href");
-        if (href) location.href = href;
-      });
+    document.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.target.closest("a")) return;   // let real links win
+      var el = e.target.closest("[data-href]");
+      var href = el && el.getAttribute("data-href");
+      if (href) location.href = href;
     });
   }
 
