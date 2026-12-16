@@ -417,6 +417,118 @@
              upward (SOFIYA + links ride on top of it); letting go springs it
              back with a damped spring. One rAF loop drives everything, so the
              motion stays continuous whatever the wheel / trackpad sends. ---- */
+  /* ---- full-screen viewer: a click on a photo or video of a project or a book
+     opens it over the page; arrows / keys / swipe go through the rest of that
+     page's pictures; Esc, the cross or a click beside it closes ---- */
+  var LB_SEL = ".pd-hero .p-block__media img, .pd-gallery img, .pd-gallery video, " +
+               ".si-media img, .si-gallery img, .si-gallery video, .si-m-gallery img, .si-m-gallery video";
+  function lbUsable(el) {
+    var src = el.currentSrc || el.getAttribute("src") || "";
+    return src && src.indexOf("data:") !== 0 && el.getClientRects().length > 0;
+  }
+  function initLightbox() {
+    var lb, stage, counter, items = [], idx = 0, lastFocus = null, paused = [];
+    function build() {
+      lb = document.createElement("div");
+      lb.className = "lb";
+      lb.setAttribute("role", "dialog");
+      lb.setAttribute("aria-modal", "true");
+      lb.setAttribute("aria-label", "Picture");
+      lb.innerHTML =
+        '<div class="lb__stage"></div>' +
+        '<button class="lb__btn lb__close" type="button" aria-label="Close">' +
+          '<svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 2l18 18M20 2L2 20" stroke="currentColor" stroke-width="2.2"/></svg></button>' +
+        '<button class="lb__btn lb__prev" type="button" aria-label="Previous">' +
+          '<svg viewBox="0 0 22 22" aria-hidden="true"><path d="M15 2L6 11l9 9" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>' +
+        '<button class="lb__btn lb__next" type="button" aria-label="Next">' +
+          '<svg viewBox="0 0 22 22" aria-hidden="true"><path d="M7 2l9 9-9 9" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>' +
+        '<p class="lb__count" aria-live="polite"></p>';
+      document.body.appendChild(lb);
+      stage = lb.querySelector(".lb__stage");
+      counter = lb.querySelector(".lb__count");
+      lb.querySelector(".lb__close").addEventListener("click", close);
+      lb.querySelector(".lb__prev").addEventListener("click", function () { go(-1); });
+      lb.querySelector(".lb__next").addEventListener("click", function () { go(1); });
+      lb.addEventListener("click", function (e) { if (e.target === lb || e.target === stage) close(); });
+      /* swipe: sideways = next / previous, down = close */
+      var x0 = null, y0 = 0;
+      lb.addEventListener("touchstart", function (e) {
+        if (e.touches.length !== 1) { x0 = null; return; }
+        x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+      }, { passive: true });
+      lb.addEventListener("touchend", function (e) {
+        if (x0 === null) return;
+        var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+        x0 = null;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
+        else if (dy > 90 && dy > Math.abs(dx)) close();
+      }, { passive: true });
+    }
+    function show() {
+      var src = items[idx], el;
+      stage.innerHTML = "";
+      if (/\.(mp4|webm|mov)(?:[?#]|$)/i.test(src)) {
+        el = document.createElement("video");
+        el.src = src;
+        el.poster = src.replace(/\.(mp4|webm|mov)(?=[?#]|$)/i, ".jpg");
+        el.controls = true; el.autoplay = true; el.loop = true;
+        el.setAttribute("playsinline", "");
+        var p = el.play && el.play(); if (p && p.catch) p.catch(function () {});
+      } else {
+        el = document.createElement("img");
+        el.src = src; el.alt = "";
+        /* the neighbours load in the background so the next swipe is instant */
+        [idx - 1, idx + 1].forEach(function (k) {
+          var s = items[(k + items.length) % items.length];
+          if (s && !/\.(mp4|webm|mov)/i.test(s)) { var im = new Image(); im.src = s; }
+        });
+      }
+      el.className = "lb__media";
+      stage.appendChild(el);
+      counter.textContent = items.length > 1 ? (idx + 1) + " / " + items.length : "";
+      lb.classList.toggle("lb--single", items.length < 2);
+    }
+    function go(d) { if (items.length > 1) { idx = (idx + d + items.length) % items.length; show(); } }
+    function onKey(e) {
+      if (e.key === "Escape") close();
+      else if (e.key === "ArrowRight") go(1);
+      else if (e.key === "ArrowLeft") go(-1);
+    }
+    function open(target) {
+      var root = target.closest(".desktop, .mobile") || document;
+      var els = Array.prototype.filter.call(root.querySelectorAll(LB_SEL), lbUsable);
+      items = els.map(function (el) { return el.currentSrc || el.getAttribute("src"); });
+      idx = Math.max(0, els.indexOf(target));
+      if (!lb) build();
+      /* the page's own clips rest while the viewer is open */
+      paused = Array.prototype.filter.call(document.querySelectorAll("video"), function (v) { return !v.paused && !lb.contains(v); });
+      paused.forEach(function (v) { v.pause(); });
+      lastFocus = document.activeElement;
+      show();
+      document.body.style.overflow = "hidden";
+      document.addEventListener("keydown", onKey);
+      void lb.offsetWidth;            /* start the fade from the hidden state */
+      lb.classList.add("open");
+      lb.querySelector(".lb__close").focus({ preventScroll: true });
+    }
+    function close() {
+      if (!lb || !lb.classList.contains("open")) return;
+      lb.classList.remove("open");
+      document.body.style.overflow = "";
+      document.removeEventListener("keydown", onKey);
+      setTimeout(function () { stage.innerHTML = ""; }, 220);
+      paused.forEach(function (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); });
+      paused = [];
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    }
+    document.addEventListener("click", function (e) {
+      var el = e.target.closest && e.target.closest("img, video");
+      if (!el || !el.matches(LB_SEL) || !lbUsable(el)) return;
+      e.preventDefault();
+      open(el);
+    });
+  }
+
   /* the big SOFIYA / LORIASHVILI words at the foot of every page lead home
      (on the home page itself they scroll back to the top) */
   function initFooterHome() {
@@ -544,6 +656,7 @@
     initClickThrough();
     initFooterStretch();
     initFooterHome();
+    initLightbox();
     initHeroHead();
     initEdgeColour();
     document.querySelectorAll(".d-band--telegram, .m-telegram").forEach(function (b) { initTrail(b); initTgLink(b); });

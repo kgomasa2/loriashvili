@@ -465,3 +465,27 @@ body[data-template] .desktop, body[data-template] .mobile { visibility: hidden; 
 body[data-template].is-ready .desktop, body[data-template].is-ready .mobile { visibility: visible; }
 
 @media (max-width: 767px) { .si-buy.is-sold { font-size: 1.9rem; } }
+
+/* ---------------- full-screen viewer (js/main.js, initLightbox) ---------------- */
+.pd-hero .p-block__media img, .pd-gallery img, .pd-gallery video,
+.si-media img, .si-gallery img, .si-gallery video, .si-m-gallery img, .si-m-gallery video { cursor: zoom-in; }
+.lb { position: fixed; inset: 0; z-index: 300; background: #000; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
+.lb.open { opacity: 1; pointer-events: auto; }
+.lb__stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 56px 72px; }
+.lb__media { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; user-select: none; -webkit-user-select: none; }
+video.lb__media { background: #000; }
+.lb__btn { position: absolute; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 13px; background: none; border: 0; color: #fff; cursor: pointer; opacity: 0.85; z-index: 1; }
+.lb__btn:hover, .lb__btn:focus-visible { opacity: 1; }
+.lb__btn svg { width: 100%; height: 100%; }
+.lb__close { top: 8px; right: 8px; }
+.lb__prev { left: 12px; top: 50%; transform: translateY(-50%); }
+.lb__next { right: 12px; top: 50%; transform: translateY(-50%); }
+.lb--single .lb__prev, .lb--single .lb__next { display: none; }
+.lb__count { position: absolute; left: 0; right: 0; bottom: 16px; margin: 0; text-align: center; font-family: Arial, sans-serif; font-size: 13px; color: rgba(255, 255, 255, 0.7); pointer-events: none; }
+@media (max-width: 767px) {
+  /* phone: picture edge to edge, swipe instead of arrows */
+  .lb__stage { padding: 52px 0 40px; }
+  .lb__prev, .lb__next { display: none; }
+  .lb__close { top: calc(4px + env(safe-area-inset-top)); right: 4px; }
+  .lb__count { bottom: calc(12px + env(safe-area-inset-bottom)); }
+}

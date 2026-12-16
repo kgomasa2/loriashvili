@@ -238,8 +238,7 @@
   function mediaHTML(src) {
     src = abs(src);
     if (isVideo(src)) {
-      return '<video src="' + esc(src) + '" poster="' + esc(posterOf(src)) + '" muted loop playsinline preload="none"' +
-        ' title="Sound on / off"></video>';
+      return '<video src="' + esc(src) + '" poster="' + esc(posterOf(src)) + '" muted loop playsinline preload="none"></video>';
     }
     return '<img src="' + esc(src) + '" alt="" loading="lazy">';
   }
@@ -254,10 +253,7 @@
     $all("video", el).forEach(function (v) {
       if (videoSeen) videoSeen.observe(v);
       else { v.autoplay = true; v.preload = "auto"; }
-      v.addEventListener("click", function () {
-        v.muted = !v.muted;
-        if (v.paused) v.play();
-      });
+      /* a click opens it full screen, with sound (js/main.js, initLightbox) */
     });
   }
   function renderDesktopGallery(el, images, layout) {
