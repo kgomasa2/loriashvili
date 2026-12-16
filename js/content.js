@@ -206,13 +206,15 @@
   function homeCardHTML(it, m) {
     var url = esc(it.url || "/shop/"), p = m ? "m-card" : "d-card";
     var media = '<div class="' + p + '__media"><img src="' + esc(abs(it.card || it.cover)) + '" alt="' + esc(it.name) + '"></div>';
+    var price = '<span class="' + p + '__price">' + esc(it.price) + '</span>';
+    /* phone: the price moves down beside BUY (bottom-left / bottom-right) */
     var row = '<div class="' + p + '__row"><' + (m ? 'span' : 'h3') + ' class="' + p + '__name">' + esc(it.name) + '</' + (m ? 'span' : 'h3') + '>' +
-      '<span class="' + p + '__price">' + esc(it.price) + '</span></div>';
+      (m ? '' : price) + '</div>';
     /* home previews: picture, name, price, button — the details live on the book's own page */
     var buy = '<a class="' + p + '__buy" href="' + url + '">' + (soldOut(it) ? 'SOLD' : 'BUY') + '</a>';
     if (m) {
       return '<article class="m-card" data-href="' + url + '">' + media + row +
-        '<div class="m-card__foot">' + buy + '</div></article>';
+        '<div class="m-card__foot">' + price + buy + '</div></article>';
     }
     return '<article class="d-card" data-href="' + url + '"><a class="d-card__link" href="' + url + '">' + media + row + '</a>' +
       '<div class="d-card__foot">' + buy + '</div></article>';
