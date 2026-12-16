@@ -319,7 +319,9 @@ ul { list-style: none; }
   .m-ov__link--shop    { --word: url("/assets/nav/shop.svg");     aspect-ratio: 2.4271; }
   .m-ov__link--about   { --word: url("/assets/nav/about.svg");    aspect-ratio: 2.433; }
   .m-ov__link--contact { --word: url("/assets/nav/contact.svg");  aspect-ratio: 6.3273; height: 5.25rem; } /* Panchang is wider: same width as before, fits 375px */
-  .m-menu-overlay { gap: 0.6rem; }
+  /* the word pictures carry empty room above and below the letters: pull them closer */
+  .m-menu-overlay { gap: 0; }
+  .m-ov__link + .m-ov__link { margin-top: -1.3rem; }
   .m-ov__social { position: absolute; left: 0; right: 0; bottom: calc(3rem + env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 1.2rem; font-family: var(--arial); font-size: 1.7rem; color: var(--red); }
   .m-ov__social a { padding: 1rem 0.6rem; }
 
