@@ -148,6 +148,7 @@
     return S.previews[key] || key;
   }
   function thumb(p, cls) {
+    if (/\.(mp4|webm|mov)$/i.test(p || "")) return h("video", { class: cls || "thumb", src: imgSrc(p), muted: true, preload: "metadata" });
     var img = h("img", { class: cls || "thumb", src: imgSrc(p), alt: "", loading: "lazy" });
     // just published and the site has not redeployed yet: read it from storage
     img.addEventListener("error", function once() {

@@ -80,10 +80,13 @@
       var mk = document.createElement("b");
       mk.style.cssText = "display:inline-block;width:0;height:0;margin:0;padding:0;vertical-align:baseline";
       s.appendChild(mk);
-      var base = mk.offsetTop;             /* baseline, from the span's top edge */
+      var base = mk.offsetTop;             /* baseline of the last line, from the span's top edge */
       s.removeChild(mk);
-      var top = base - m.actualBoundingBoxAscent;
-      var h = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
+      /* a heading set on two lines: the plate runs from the first line's letters to the last's */
+      var lh = parseFloat(cs.lineHeight) || fs;
+      var extra = (Math.max(1, Math.round(s.offsetHeight / lh)) - 1) * lh;
+      var top = base - extra - m.actualBoundingBoxAscent;
+      var h = extra + m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
       s.style.setProperty("--ink-t", (top / fs).toFixed(4) + "em");
       s.style.setProperty("--ink-h", (h / fs).toFixed(4) + "em");
     });
@@ -99,6 +102,8 @@
 
     fitInk(spans);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitInk(spans); });
+    /* js/content.js renamed or resized a heading */
+    document.addEventListener("lor:titles", function () { fitInk(spans); });
 
     heads.forEach(function (h, k) {
       var target = spans[k];

@@ -65,10 +65,24 @@ http.createServer(async (req, res) => {
     for (const [re, to] of REWRITES) if (re.test(url.pathname)) { file = resolveFile(to); break; }
   }
   if (!file) { res.writeHead(404, { "Content-Type": "text/plain" }); return res.end("404"); }
-  res.writeHead(200, {
-    "Content-Type": TYPES[path.extname(file).slice(1).toLowerCase()] || "application/octet-stream",
-    "Cache-Control": "no-cache"
-  });
+  const type = TYPES[path.extname(file).slice(1).toLowerCase()] || "application/octet-stream";
+  /* byte ranges: Safari will not play a video without them */
+  const size = fs.statSync(file).size;
+  const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || "");
+  if (range && (range[1] || range[2])) {
+    const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+    const end = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+    if (start > end || start >= size) {
+      res.writeHead(416, { "Content-Range": `bytes */${size}` });
+      return res.end();
+    }
+    res.writeHead(206, {
+      "Content-Type": type, "Cache-Control": "no-cache", "Accept-Ranges": "bytes",
+      "Content-Range": `bytes ${start}-${end}/${size}`, "Content-Length": end - start + 1
+    });
+    return fs.createReadStream(file, { start, end }).pipe(res);
+  }
+  res.writeHead(200, { "Content-Type": type, "Cache-Control": "no-cache", "Accept-Ranges": "bytes", "Content-Length": size });
   fs.createReadStream(file).pipe(res);
 }).listen(PORT, () => {
   console.log(`LORIASHVILI dev server  http://localhost:${PORT}`);

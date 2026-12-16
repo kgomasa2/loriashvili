@@ -15,6 +15,67 @@
 # Products / projects created in the admin have no HTML file of their own:
 # any /shop/<slug>/ or /projects/<slug>/ without a real page gets the template,
 # which js/content.js fills from content/*.json. Real files always win.
+# Projects renamed 2026-12: old addresses go to the new pages
+[[redirects]]
+  from = "/projects/4the_boyz/*"
+  to = "/projects/4_the_boys/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/projects/4the_boyz"
+  to = "/projects/4_the_boys/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/projects/japan/*"
+  to = "/projects/30_days_in_japan/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/projects/japan"
+  to = "/projects/30_days_in_japan/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/projects/strip/*"
+  to = "/projects/9_inches/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/projects/strip"
+  to = "/projects/9_inches/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/projects/ukraine/*"
+  to = "/projects/young_wild_and_full_of/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/projects/ukraine"
+  to = "/projects/young_wild_and_full_of/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/projects/only_you_and_me/*"
+  to = "/projects/only_u_and_me/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/projects/only_you_and_me"
+  to = "/projects/only_u_and_me/"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/shop/*"
   to = "/shop/item/index.html"

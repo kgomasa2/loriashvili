@@ -207,6 +207,35 @@
     if (x && typeof x === "object") return x.image || x.src || x.path || "";
     return x;
   }
+  /* a gallery entry can be a video (.mp4): it shows its poster — the same
+     path with .jpg — and only loads and plays while it is on screen */
+  function isVideo(src) { return /\.(mp4|webm|mov)(?:[?#]|$)/i.test(src || ""); }
+  function posterOf(src) { return src.replace(/\.(mp4|webm|mov)(?=[?#]|$)/i, ".jpg"); }
+  function mediaHTML(src) {
+    src = abs(src);
+    if (isVideo(src)) {
+      return '<video src="' + esc(src) + '" poster="' + esc(posterOf(src)) + '" muted loop playsinline preload="none"' +
+        ' title="Sound on / off"></video>';
+    }
+    return '<img src="' + esc(src) + '" alt="" loading="lazy">';
+  }
+  var videoSeen = window.IntersectionObserver ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      else v.pause();
+    });
+  }, { threshold: 0.25 }) : null;
+  function initVideos(el) {
+    $all("video", el).forEach(function (v) {
+      if (videoSeen) videoSeen.observe(v);
+      else { v.autoplay = true; v.preload = "auto"; }
+      v.addEventListener("click", function () {
+        v.muted = !v.muted;
+        if (v.paused) v.play();
+      });
+    });
+  }
   function renderDesktopGallery(el, images, layout) {
     if (!el) return;
     images = (images || []).map(imgPath).filter(Boolean);
@@ -216,29 +245,63 @@
     el.setAttribute("data-layout", layout);
     el.removeAttribute("style"); // drop any hand-tuned inline height
     el.innerHTML = images.map(function (src) {
-      return '<div class="cms-g"><img src="' + esc(abs(src)) + '" alt="" loading="lazy"></div>';
+      return '<div class="cms-g">' + mediaHTML(src) + '</div>';
     }).join("");
     if (layout === "standard") classifyStandard(el);
+    initVideos(el);
   }
   /* standard preset: tag each cell landscape/portrait once its image loads
      so CSS can lay portraits out 2-up and landscapes full-width */
   function classifyStandard(el) {
+    function mark(cell, w, h) {
+      cell.classList.add(h > w * 1.05 ? "cms-g--port" : "cms-g--land");
+    }
     $all(".cms-g img", el).forEach(function (img) {
-      function mark() {
-        var cell = img.parentNode;
-        if (!cell) return;
-        cell.classList.add(img.naturalHeight > img.naturalWidth * 1.05 ? "cms-g--port" : "cms-g--land");
-      }
-      if (img.complete && img.naturalWidth) mark();
-      else img.addEventListener("load", mark);
+      function done() { if (img.parentNode) mark(img.parentNode, img.naturalWidth, img.naturalHeight); }
+      if (img.complete && img.naturalWidth) done();
+      else img.addEventListener("load", done);
+    });
+    /* a video is measured by its poster (it has no frames loaded yet) */
+    $all(".cms-g video", el).forEach(function (v) {
+      var probe = new Image();
+      probe.onload = function () { if (v.parentNode) mark(v.parentNode, probe.naturalWidth, probe.naturalHeight); };
+      v.addEventListener("loadedmetadata", function () {
+        if (v.parentNode && !/cms-g--(port|land)/.test(v.parentNode.className)) mark(v.parentNode, v.videoWidth, v.videoHeight);
+      });
+      probe.src = v.getAttribute("poster");
     });
   }
   function renderMobileGallery(el, images) {
     if (!el) return;
-    el.innerHTML = (images || []).map(imgPath).filter(Boolean).map(function (src) {
-      return '<img src="' + esc(abs(src)) + '" alt="" loading="lazy">';
-    }).join("");
+    el.innerHTML = (images || []).map(imgPath).filter(Boolean).map(mediaHTML).join("");
+    initVideos(el);
   }
+
+  /* ---- titles that must stay on one line: a long name gets a smaller size
+     instead of running off the page (home headings, project list, project page) ---- */
+  var FIT = ".d-p span, .m-p, .p-item__name, .p-block__name";
+  function fitTitles() {
+    var rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    $all(FIT).forEach(function (el) {
+      el.style.fontSize = ""; el.style.letterSpacing = "";
+      if (getComputedStyle(el).whiteSpace !== "nowrap") return;
+      var box = el.parentNode.classList.contains("d-p") ? el.parentNode : el;
+      var bs = getComputedStyle(box);
+      var avail = (box.clientWidth - parseFloat(bs.paddingLeft) - parseFloat(bs.paddingRight)) * 0.92;
+      var r = document.createRange();
+      r.selectNodeContents(el);
+      var need = r.getBoundingClientRect().width;
+      if (!avail || !need || need <= avail) return;
+      var k = avail / need, cs = getComputedStyle(el);
+      el.style.fontSize = (parseFloat(cs.fontSize) * k / rem).toFixed(3) + "rem";
+      var ls = parseFloat(cs.letterSpacing);
+      if (ls) el.style.letterSpacing = (ls * k / rem).toFixed(4) + "rem";
+    });
+    /* js/main.js re-measures the green plates under the home headings */
+    document.dispatchEvent(new Event("lor:titles"));
+  }
+  var fitTimer;
+  window.addEventListener("resize", function () { clearTimeout(fitTimer); fitTimer = setTimeout(fitTitles, 150); });
 
   /* ---- shop item detail (/shop/<slug>/) ---- */
   function slugFromPath() {
@@ -328,6 +391,8 @@
     if ($(".si-name")) fillShopItem(shop);
     if ($(".pd-gallery")) fillProjectItem(projects);
     else if ($(".p-list")) fillProjectList(projects);
+    fitTitles();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitles);
     return { site: site, projects: projects, shop: shop };
   });
   /* the cart (js/cart.js) reuses the already-fetched catalogue */

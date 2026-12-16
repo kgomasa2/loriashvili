@@ -107,5 +107,6 @@
 
   .pd-gallery { gap: 1.5rem; margin-top: 3rem; padding: 0 1.5rem; }
   .pd-gallery img { width: 100%; }
+  .pd-gallery video { display: block; width: 100%; height: auto; }
   .pd-gallery img.port { width: 82%; }
 }

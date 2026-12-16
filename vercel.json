@@ -6,6 +6,56 @@
       "source": "/server/:path*",
       "destination": "/404.html",
       "permanent": false
+    },
+    {
+      "source": "/projects/4the_boyz/:rest*",
+      "destination": "/projects/4_the_boys/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/4the_boyz",
+      "destination": "/projects/4_the_boys/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/japan/:rest*",
+      "destination": "/projects/30_days_in_japan/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/japan",
+      "destination": "/projects/30_days_in_japan/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/strip/:rest*",
+      "destination": "/projects/9_inches/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/strip",
+      "destination": "/projects/9_inches/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/ukraine/:rest*",
+      "destination": "/projects/young_wild_and_full_of/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/ukraine",
+      "destination": "/projects/young_wild_and_full_of/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/only_you_and_me/:rest*",
+      "destination": "/projects/only_u_and_me/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/only_you_and_me",
+      "destination": "/projects/only_u_and_me/",
+      "permanent": true
     }
   ],
   "rewrites": [
