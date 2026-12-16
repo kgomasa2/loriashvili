@@ -231,8 +231,16 @@
   }
 
   /* ---- 6. newsletter popup (first visit per session, all pages) ---- */
+  /* the e-mail popup comes up a few seconds after the page opens, not at once;
+     if the menu or the cart is open just then, it waits a little longer */
+  var NL_DELAY = 3000;
   function initNewsletter() {
     try { if (sessionStorage.getItem("nl_seen")) return; } catch (e) {}
+    setTimeout(showNewsletter, NL_DELAY);
+  }
+  function showNewsletter() {
+    try { if (sessionStorage.getItem("nl_seen")) return; } catch (e) {}
+    if (document.querySelector(".m-menu-overlay.open, .cart.open")) { setTimeout(showNewsletter, NL_DELAY); return; }
     var wrap = document.createElement("div");
     wrap.className = "nl-backdrop";
     wrap.setAttribute("role", "dialog");
