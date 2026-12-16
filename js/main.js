@@ -127,9 +127,11 @@
 
   /* ---- 4. telegram cursor trail ---- */
   function initTrail(band) {
-    preload(TG);
+    /* mouse only: on a phone a tap or swipe must not throw pictures around */
+    if (!window.matchMedia || matchMedia("(hover: hover)").matches) preload(TG);
     var idx = 0, last = 0;
     band.addEventListener("pointermove", function (e) {
+      if (e.pointerType && e.pointerType !== "mouse") return;
       var now = e.timeStamp || Date.now();
       if (now - last < 85) return;
       last = now;
