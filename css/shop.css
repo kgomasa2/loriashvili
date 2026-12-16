@@ -91,7 +91,8 @@
   .s-card__name, .s-card__price { font-size: 2.4rem; letter-spacing: -0.07rem; }
   .s-card__meta { gap: 1.5rem; }
   .s-card__pub, .s-card__specs { width: auto; text-align: left; }
-  .s-card__buy { height: 4.4rem; padding: 0 1.8rem; font-size: 2.1rem; }
+  /* phone: BUY spans the card, the card's side padding stays as the margins */
+  .s-card__buy { flex: 1 1 auto; height: 4.4rem; padding: 0 1.8rem; font-size: 2.1rem; }
 
   .s-foot-links { justify-content: center; gap: 2rem; padding: 8rem 0 0; }
   .s-foot-sofiya { width: 55%; margin: 3rem auto 0.5rem; }
