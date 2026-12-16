@@ -383,6 +383,9 @@
     $all(".pd-hero").forEach(function (hero) {
       var img = $(".p-block__media img", hero), name = $(".p-block__name", hero);
       if (img && it.image) { img.src = abs(it.image); img.alt = it.title; }
+      /* "hideCover": the cover stays on the project lists, but the project page starts with the title */
+      var media = $(".p-block__media", hero);
+      if (media) media.hidden = !!it.hideCover;
       if (name) { name.className = "p-block__name p-block__name--" + fontOf(it); name.textContent = it.title; }
       if (it.bio != null) setText($(".p-block__bio", hero), it.bio);
       var specs = $(".p-block__specs", hero);

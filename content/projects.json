@@ -192,6 +192,7 @@
       "font": "feet",
       "homeSlot": "feet",
       "image": "/assets/proj/feet/cover.jpg",
+  "hideCover": true,
       "bio": "",
       "specs": "",
       "url": "/projects/feet/",

@@ -53,6 +53,7 @@
 .p-block__specs:empty { display: none; }
 .p-block__bio:empty { display: none; }
 /* project page with no description and no specs: no empty strip under the title */
+.pd-hero .p-block__media[hidden] { display: none; }
 .pd-hero .p-block__foot:has(> .p-block__bio:empty):has(> .p-block__specs:empty) { display: none; }
 
 /* footer (same wordmarks as home/about) */
