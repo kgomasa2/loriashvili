@@ -409,6 +409,21 @@
              upward (SOFIYA + links ride on top of it); letting go springs it
              back with a damped spring. One rAF loop drives everything, so the
              motion stays continuous whatever the wheel / trackpad sends. ---- */
+  /* the big SOFIYA / LORIASHVILI words at the foot of every page lead home
+     (on the home page itself they scroll back to the top) */
+  function initFooterHome() {
+    document.querySelectorAll('img[class$="-foot-sofiya"], img[class$="-foot-word"]').forEach(function (img) {
+      img.setAttribute("role", "link");
+      img.setAttribute("tabindex", "0");
+      img.style.cursor = "pointer";
+      function go() {
+        if (location.pathname === "/" || location.pathname === "/index.html") window.scrollTo({ top: 0, behavior: "smooth" });
+        else location.href = "/";
+      }
+      img.addEventListener("click", go);
+      img.addEventListener("keydown", function (e) { if (e.key === "Enter") go(); });
+    });
+  }
   function initFooterStretch() {
     var word = document.querySelector('[class$="foot-word"]');       /* LORIASHVILI */
     var risers = document.querySelectorAll('[class$="foot-sofiya"], [class$="foot-links"]');
@@ -520,6 +535,7 @@
     initHScroll();
     initClickThrough();
     initFooterStretch();
+    initFooterHome();
     initHeroHead();
     initEdgeColour();
     document.querySelectorAll(".d-band--telegram, .m-telegram").forEach(function (b) { initTrail(b); initTgLink(b); });
