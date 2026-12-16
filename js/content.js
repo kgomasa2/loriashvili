@@ -97,7 +97,7 @@
   /* ---- global: social + contact links (every page) ---- */
   function applyLinks(links) {
     if (!links) return;
-    var byText = { instagram: links.instagram, onlyfans: links.onlyfans };
+    var byText = { instagram: links.instagram, onlyfans: links.onlyfans, telegram: links.telegram };
     $all("a").forEach(function (a) {
       var key = (a.textContent || "").trim().toLowerCase();
       if (byText[key]) a.setAttribute("href", byText[key]);

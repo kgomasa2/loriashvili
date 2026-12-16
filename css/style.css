@@ -345,7 +345,10 @@ ul { list-style: none; }
   /* ABOUT */
   .m-about { background: var(--blue); padding: 3rem 2rem 4rem; color: var(--red); text-align: center; }
   .m-sofiya { font-family: "Staatliches Dots", cursive; font-size: 12rem; letter-spacing: -0.24rem; line-height: 0.85; color: var(--red); text-transform: uppercase; }
-  .m-about-oval { width: 14rem; height: 16.8rem; border-radius: 50%; overflow: hidden; margin: 1.5rem auto; position: relative; }
+  /* red SL oval + photo oval side by side, as on the desktop */
+  .m-about-ovals { display: flex; justify-content: center; margin: 1.5rem auto; }
+  .m-about-s { display: block; width: 15rem; height: 17.9rem; flex: 0 0 auto; }
+  .m-about-oval { width: 15rem; height: 17.9rem; flex: 0 0 auto; border-radius: 50%; overflow: hidden; position: relative; }
   .m-bio { font-family: var(--arial); font-size: 1.7rem; line-height: 0.95; }
   .m-fbp { width: 22rem; height: auto; margin: 2rem auto; }
   .m-media { font-family: "Bangers", cursive; font-size: 9rem; letter-spacing: -0.27rem; line-height: 0.88; color: var(--red); text-transform: uppercase; margin-top: 1.5rem; text-align: center; }

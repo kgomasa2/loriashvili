@@ -45,6 +45,6 @@
   /* single-column About; yellow background to match the desktop frame */
   .am-about { background: var(--yellow); }
   .am-about .m-sofiya { text-align: center; }
-  .am-about .m-about-oval { margin: 2rem auto; }
+  .am-about .m-about-ovals { margin: 2rem auto; }
   .am-contact { display: flex; align-items: center; justify-content: center; width: 26rem; height: 6.4rem; margin: 3.5rem auto 0; background: var(--red); border-radius: 0; font-family: "Panchang", sans-serif; word-spacing: 0.1em; font-weight: 800; font-size: 2.6rem; letter-spacing: -0.08rem; color: var(--yellow); text-transform: uppercase; }
 }
