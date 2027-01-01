@@ -303,8 +303,8 @@
     });
   }
 
-  /* ---- 7. homepage card carousel: dragged with the mouse or moved by its arrows ----
-     - wheel / trackpad only scrolls the page, never the cards
+  /* ---- 7. homepage card carousel: dragged, swiped sideways or moved by its arrows ----
+     - a sideways trackpad swipe moves the cards (native), up / down only the page
      - mouse: grab-and-drag with momentum; a drag never fires a card click
      - touch screens keep the native swipe */
   function initHScroll() {
@@ -325,11 +325,11 @@
         target = clamp(v);
         if (!raf) { pos = row.scrollLeft; raf = requestAnimationFrame(tick); }
       }
-      /* the wheel never moves the cards (css: overflow hidden): up / down goes on
-         scrolling the page; a sideways swipe does nothing, not even "back" */
+      /* sideways swipes are native; one that starts while the cards still glide takes over */
       row.addEventListener("wheel", function (e) {
-        if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && getComputedStyle(row).overflowX === "hidden") e.preventDefault();
-      }, { passive: false });
+        if (!raf || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+        cancelAnimationFrame(raf); raf = 0; target = row.scrollLeft;
+      }, { passive: true });
       /* native swipes: keep the target in step when we're idle */
       row.addEventListener("scroll", function () { if (!raf && !drag) target = row.scrollLeft; }, { passive: true });
 
