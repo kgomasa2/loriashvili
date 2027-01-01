@@ -206,6 +206,8 @@ ul { list-style: none; }
 /* horizontally scrollable card carousel */
 .d-cards { position: absolute; top: 389.1rem; left: 4.85rem; width: 139.15rem;   /* runs out past the right edge of the page */ height: 63rem; padding: 1rem 0; display: flex; align-items: flex-start; gap: 1.2rem; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
 .d-cards::-webkit-scrollbar { display: none; }
+/* with a mouse: drag and arrows only, the wheel goes to the page (main.js, initHScroll) */
+@media (hover: hover) and (pointer: fine) { .d-cards { overflow-x: hidden; } }
 .d-cards::after { content: ""; flex: 0 0 3.65rem; }   /* scrolled to the end, the last card keeps the 4.85rem side margin (3.65 + 1.2 gap) */
 /* arrows under the cards (main.js), left and right — the garden carousel's glyphs */
 .d-cards-nav { position: absolute; top: 452.3rem; z-index: 2; padding: 0.6rem; background: none; border: 0; color: var(--yellow); cursor: pointer; transition: opacity 0.2s ease; }

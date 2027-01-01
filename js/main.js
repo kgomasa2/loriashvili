@@ -303,11 +303,10 @@
     });
   }
 
-  /* ---- 7. homepage card carousel: smooth horizontal scrolling ----
-     - vertical wheel / trackpad is turned into horizontal motion, eased with
-       a lerp instead of 100px jumps; at either end the page scrolls on
-     - sideways trackpad swipes and the scrollbar stay native
-     - mouse: grab-and-drag with momentum; a drag never fires a card click */
+  /* ---- 7. homepage card carousel: dragged with the mouse or moved by its arrows ----
+     - wheel / trackpad only scrolls the page, never the cards
+     - mouse: grab-and-drag with momentum; a drag never fires a card click
+     - touch screens keep the native swipe */
   function initHScroll() {
     document.querySelectorAll(".d-cards").forEach(function (row) {
       var target = row.scrollLeft, pos = target, raf = 0, drag = null, moved = false;
@@ -326,19 +325,17 @@
         target = clamp(v);
         if (!raf) { pos = row.scrollLeft; raf = requestAnimationFrame(tick); }
       }
+      /* the wheel never moves the cards (css: overflow hidden): up / down goes on
+         scrolling the page; a sideways swipe does nothing, not even "back" */
       row.addEventListener("wheel", function (e) {
-        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { target = row.scrollLeft; return; }   /* native sideways */
-        var dy = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? row.clientWidth : 1);
-        if (!dy || max() <= 1) return;
-        if (!raf) target = row.scrollLeft;
-        if ((dy < 0 && target <= 0.5) || (dy > 0 && target >= max() - 0.5)) return;      /* let the page go on */
-        e.preventDefault();
-        go(target + dy * 1.1);
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && getComputedStyle(row).overflowX === "hidden") e.preventDefault();
       }, { passive: false });
       /* native swipes: keep the target in step when we're idle */
       row.addEventListener("scroll", function () { if (!raf && !drag) target = row.scrollLeft; }, { passive: true });
 
-      row.querySelectorAll("img, a").forEach(function (el) { el.draggable = false; });
+      /* no native picture / link dragging: it would cut ours short. On the row, so
+         the cards js/content.js redraws are covered too */
+      row.addEventListener("dragstart", function (e) { e.preventDefault(); });
       row.addEventListener("pointerdown", function (e) {
         if (e.pointerType !== "mouse" || e.button !== 0) return;
         if (raf) { cancelAnimationFrame(raf); raf = 0; }
@@ -355,13 +352,16 @@
         drag.lastX = e.clientX; drag.lastT = e.timeStamp;
         row.scrollLeft = clamp(drag.left - dx);
       });
-      window.addEventListener("pointerup", function () {
+      function release(e) {
         if (!drag) return;
-        var v = drag.v; drag = null;
+        var v = e.timeStamp - drag.lastT > 80 ? 0 : drag.v; drag = null;   /* held still before letting go: stays put */
         row.classList.remove("is-dragging");
         target = row.scrollLeft;
-        if (moved) go(row.scrollLeft + v * 260);                        /* momentum */
-      });
+        /* momentum, one card at most: a quick flick must not run through the whole row */
+        if (moved) go(row.scrollLeft + Math.max(-step(), Math.min(step(), v * 260)));
+      }
+      window.addEventListener("pointerup", release);
+      window.addEventListener("pointercancel", release);
       /* swallow the click that ends a drag */
       row.addEventListener("click", function (e) {
         if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
