@@ -11,7 +11,8 @@
   /* ---- image sets ---- */
   var CYCLE = {
     hero:  ["/assets/art/couch.jpg", "/assets/art/kingkong.jpg", "/assets/art/mune.jpg", "/assets/art/staffie.jpg", "/assets/art/whisper.jpg"],
-    about: ["/assets/art/couch.jpg", "/assets/art/dogs.jpg", "/assets/art/couple.jpg", "/assets/art/whisper.jpg", "/assets/art/mune.jpg"]
+    /* project photos cropped to the oval; none of them repeats the hero set */
+    about: [1, 2, 3, 4, 5, 6, 7, 8].map(function (n) { return "/assets/oval/o" + n + ".jpg"; })
   };
   var TG = [];
   for (var t = 1; t <= 18; t++) TG.push("/assets/tg/t" + t + ".jpg");
