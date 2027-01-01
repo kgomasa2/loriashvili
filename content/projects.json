@@ -184,26 +184,6 @@
         "/assets/proj/portraits/g11.jpg",
         "/assets/proj/portraits/g12.jpg"
       ]
-    },
-    {
-      "key": "feet",
-      "slug": "feet",
-      "title": "Feet",
-      "font": "feet",
-      "homeSlot": "feet",
-      "image": "/assets/proj/feet/cover.jpg",
-  "hideCover": true,
-      "bio": "",
-      "specs": "",
-      "url": "/projects/feet/",
-      "galleryLayout": "standard",
-      "gallery": [
-        "/assets/proj/feet/f1.mp4",
-        "/assets/proj/feet/f2.mp4",
-        "/assets/proj/feet/f3.mp4",
-        "/assets/proj/feet/f4.mp4",
-        "/assets/proj/feet/f5.mp4"
-      ]
     }
   ]
 }

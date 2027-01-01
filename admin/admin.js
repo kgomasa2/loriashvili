@@ -27,6 +27,8 @@
     { id: "boyz", label: "Panchang" }, { id: "only", label: "Bayon" }, { id: "japan", label: "Babylonica" },
     { id: "ukraine", label: "Quattrocento" }, { id: "strip", label: "Staatliches Dots" }, { id: "feet", label: "Beau Rivage" }
   ];
+  /* hand-placed headings on the home collage (same list as HOME_SLOTS in js/content.js) */
+  var HOME_SLOTS = ["boyz", "only", "japan", "ukraine", "strip"];
   var LAYOUTS_SHOP = [["stack", "Стрічка — фото одне під одним"], ["grid", "Сітка — дві колонки"], ["offset", "Колаж зі зсувом"], ["standard", "Авто — вертикальні по два в ряд"]];
   var CURRENCIES = ["EUR", "USD", "GBP", "CHF", "PLN", "UAH", "JPY"];
 
@@ -495,7 +497,7 @@
     }
     drawFonts();
 
-    var slotOptions = [["", "Не показувати на головній"]].concat(FONTS.map(function (f, i) {
+    var slotOptions = [["", "Не показувати на головній"]].concat(FONTS.filter(function (f) { return HOME_SLOTS.indexOf(f.id) >= 0; }).map(function (f, i) {
       var holder = items.filter(function (x) { return x !== p && (x.homeSlot == null ? x.key : x.homeSlot) === f.id; })[0];
       return [f.id, "Місце " + (i + 1) + " — шрифт " + f.label + (holder ? " (зараз: " + holder.title + ")" : " (вільне)")];
     }));
@@ -518,7 +520,7 @@
         field("Заголовок у колажі проєктів", select(p, "homeSlot", slotOptions, { onchange: function (v) {
           // one project per place: whoever held it steps down
           if (v) items.forEach(function (x) { if (x !== p && (x.homeSlot == null ? x.key : x.homeSlot) === v) x.homeSlot = ""; });
-        } }), "На головній шість намальованих місць для заголовків — кожне зі своїм шрифтом і позицією.")));
+        } }), "На головній п’ять намальованих місць для заголовків — кожне зі своїм шрифтом і позицією.")));
 
     var right = h("div", { class: "col" },
       card("Фото",

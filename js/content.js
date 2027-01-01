@@ -135,9 +135,9 @@
   }
 
   /* ---- homepage project headings (title + hover preview image) ----
-     The home collage has six hand-placed headings ("slots"); a project
+     The home collage has five hand-placed headings ("slots"); a project
      claims one through its homeSlot. Unclaimed slots are hidden. */
-  var HOME_SLOTS = ["boyz", "only", "japan", "ukraine", "strip", "feet"];
+  var HOME_SLOTS = ["boyz", "only", "japan", "ukraine", "strip"];
   function fillProjects(projects) {
     if (!projects || !projects.items) return;
     if (!$(".d-p") && !$(".m-p")) return;
