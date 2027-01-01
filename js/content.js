@@ -391,8 +391,12 @@
       var specs = $(".p-block__specs", hero);
       if (specs && it.specs != null) specs.innerHTML = specsHTML(it.specs);
     });
-    renderDesktopGallery($(".desktop .pd-gallery"), it.gallery, it.galleryLayout);
-    renderMobileGallery($(".mobile .pd-gallery"), it.gallery);
+    /* the cover already opens the page: the same photo is not repeated in the gallery */
+    var gallery = (it.gallery || []).filter(function (g) {
+      return it.hideCover || !it.image || abs(imgPath(g)) !== abs(it.image);
+    });
+    renderDesktopGallery($(".desktop .pd-gallery"), gallery, it.galleryLayout);
+    renderMobileGallery($(".mobile .pd-gallery"), gallery);
     document.body.classList.add("is-ready");
   }
 
