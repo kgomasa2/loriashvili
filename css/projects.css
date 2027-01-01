@@ -10,7 +10,8 @@
 /* ---------------- DESKTOP ---------------- */
 .p-frame { position: relative; width: 144rem; margin: 0 auto; background: var(--grey); overflow: hidden; padding-bottom: 4rem; }
 
-.p-title { text-align: center; padding: 12.5rem 0 0; font-family: "EB Garamond SC", serif; font-size: 19.6rem; letter-spacing: -1.568rem; line-height: 1; color: var(--red); text-transform: uppercase; }
+/* the tight letter-spacing also trims the space after the last letter and pushes the word right: pulled back so the letters themselves are centred */
+.p-title { position: relative; left: -0.0385em; text-align: center; padding: 12.5rem 0 0; font-family: "EB Garamond SC", serif; font-size: 19.6rem; letter-spacing: -1.568rem; line-height: 1; color: var(--red); text-transform: uppercase; }
 
 .p-list { margin-top: 3rem; }
 
@@ -75,7 +76,7 @@
    ============================================================ */
 @media (max-width: 767px) {
   .p-frame { width: 100%; padding-bottom: 2rem; }
-  .p-title { padding-top: 3rem; font-size: 8rem; letter-spacing: -0.32rem; }
+  .p-title { left: -0.0185em; padding-top: 3rem; font-size: 8rem; letter-spacing: -0.32rem; }
   .p-list { margin-top: 1.5rem; }
   .p-item { width: auto; margin: 0 1.5rem; }
   .p-item + .p-item { margin-top: 1.5rem; }
